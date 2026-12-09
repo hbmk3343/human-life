@@ -1582,6 +1582,9 @@
   var cloudHadLocal = !!(load(KEY.clock, null) || load(KEY.career, null));
 
   function cloudReady() { return !!(CLOUD_CFG.url && CLOUD_CFG.key); }
+  /* 피클 앱 안의 미니앱 화면은 바깥 네트워크가 막혀 있어 클라우드 서버에 닿지 못한다. */
+  function cloudEmbedded() { try { return window.self !== window.top; } catch (e) { return true; } }
+  var CLOUD_WEB_ADDR = 'hbmk3343.github.io/human-life';
   function cloudNow() { try { return Date.now(); } catch (e) { return 0; } }
   function cloudNormId(v) { return String(v === undefined || v === null ? '' : v).replace(/^\s+|\s+$/g, ''); }
   function cloudIdValid(v) { return /^[a-zA-Z0-9가-힣_]{2,16}$/.test(String(v || '')); }
@@ -2010,7 +2013,10 @@
     opts = opts || {};
     var mode = opts.mode === 'register' ? 'register' : 'login';
     var err = opts.err ? '<p class="cerr">' + escHtml(opts.err) + '</p>' : '';
-    var body = cloudFieldsHtml({ mode: mode, id: opts.id }) + err +
+    var embedNote = cloudEmbedded()
+      ? '<p class="muted" style="text-align:left">📱 앱 안에서는 클라우드 서버에 연결되지 않아요. 브라우저에서 <b>' + CLOUD_WEB_ADDR + '</b>를 열고 같은 아이디+PIN으로 로그인하면 기기를 바꿔도 이어져요. 앱 안에서는 이 기기에 자동 저장돼요.</p>'
+      : '';
+    var body = cloudFieldsHtml({ mode: mode, id: opts.id }) + err + embedNote +
       '<p class="muted" style="text-align:left">' +
       (mode === 'register'
         ? '아이디와 PIN만 정하면 돼요. 지금 이 기기의 기록이 클라우드에 그대로 올라가요. PIN은 잊지 않게 적어 두세요.'
@@ -2077,7 +2083,9 @@
       }
       if (err) {
         sfx('no');
-        openCloudLoginModal({ mode: 'login', id: id, err: '연결하지 못했어요. 네트워크를 확인하고 다시 해 주세요.' });
+        openCloudLoginModal({ mode: 'login', id: id, err: cloudEmbedded()
+          ? '앱 안에서는 클라우드에 연결되지 않아요. 브라우저에서 ' + CLOUD_WEB_ADDR + ' 를 열어 로그인해 주세요.'
+          : '연결하지 못했어요. 네트워크를 확인하고 다시 해 주세요.' });
         return;
       }
       sfx('ok');
