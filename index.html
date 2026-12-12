@@ -4613,6 +4613,7 @@
       (on ? ('켜짐 · ' + autoRemaining() + '초 뒤') : '꺼짐') + '</button></div>';
     html += '<p class="muted" style="text-align:left;margin:0 0 8px">켜 둔 항목의 게이지가 <b>' + AUTO_LOW +
       '% 이하</b>로 떨어지면 알아서 그 행동을 해요.' + (on ? (' 다음 점검까지 <b>' + autoRemaining() + '초</b>.') : '') + '</p>';
+    if (on) html += '<p class="muted" style="text-align:left;margin:0 0 8px">🎲 오토 중에 뜨는 <b>이벤트·레벨업 알림</b>은 알아서 골라 넘겨요(돈이 드는 선택지는 고르지 않아요). 오토를 끄면 창은 직접 고를 때까지 기다려요.</p>';
     html += autoPanelRow('rest', '🛏️', '휴식', st.energy, '체력 · 잠자기');
     html += autoPanelRow('eat', '🍚', '식사', st.hunger, '배고픔 · 형편에 맞게');
     html += autoPanelRow('shower', '🚿', '샤워', st.hygiene, '청결');
