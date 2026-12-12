@@ -7251,8 +7251,8 @@
 
   function renderMall() {
     var html = '<div class="mallhead"><div class="mtt"><b>🛒 쇼핑몰 · 만족도 ' + Math.round(mallSat()) + '</b>' +
-      '수집 <b>' + mallCollCount() + '종</b> · 근로소득 +' + mallWorkPct() + '%' +
-      '<br><span style="color:var(--ink2)">사면 기분·체력·만족도가 올라요. 수집 1종마다 수입 +1% (최대 +10%)</span></div>' +
+      '수집 <b>' + mallCollCount() + '종</b> · 근로소득 보너스 +' + mallWorkPct() + '%' +
+      '<br><span style="color:var(--ink2)">사면 기분·체력·만족도가 올라요. 수집 1종·만족도가 수입 보너스가 돼요 (최대 +15%)</span></div>' +
       '<button class="btn sm soft" data-do="tab" data-kind="bank">🏦 은행</button></div>';
 
     html += '<div class="mallcat">';
@@ -8389,15 +8389,17 @@
   }
   function taxSlipHtml(slip) {
     if (!slip) return '<p class="muted">아직 급여 명세가 없어요. 일을 하면 여기에 원천징수 내역이 쌓여요.</p>';
+    var minus = function (n) { return (n > 0 ? '-' : '') + won(n); };
+    var plus = function (n) { return (n > 0 ? '+' : '') + won(n); };
     var html = '<div class="bankcard">';
     html += '<div class="bankrow first"><b>🧾 ' + escHtml(slip.jobName) + ' 급여 명세</b><span class="bval">Day ' + slip.day + '</span></div>';
     html += slipLine('근로소득(총액)', won(slip.gross));
-    if (slip.jobLv > 1) html += slipLine('직업 Lv.' + slip.jobLv + ' 수당', '+' + won(slip.jobLvBonus || 0), 'pos');
-    if (slip.slip.deduct) html += slipLine('근로소득공제 (30%)', '-' + won(slip.slip.deduct));
+    if (slip.jobLv > 1) html += slipLine('직업 Lv.' + slip.jobLv + ' 수당', plus(slip.jobLvBonus || 0), 'pos');
+    if (slip.slip.deduct) html += slipLine('근로소득공제 (30%)', minus(slip.slip.deduct));
     html += slipLine('과세표준', won(slip.slip.taxable));
-    html += slipLine('소득세', '-' + won(slip.slip.income));
-    if (slip.slip.cut) html += slipLine('절세 감각', '+' + won(slip.slip.cut), 'pos');
-    html += slipLine('지방소득세 (10%)', '-' + won(slip.slip.local));
+    html += slipLine('소득세', minus(slip.slip.income));
+    if (slip.slip.cut) html += slipLine('절세 감각', plus(slip.slip.cut), 'pos');
+    html += slipLine('지방소득세 (10%)', minus(slip.slip.local));
     html += slipLine('<b>세후 실수령액</b>', '<b>' + won(slip.slip.net) + '</b>', 'pos');
     html += '</div>';
     html += '<p class="muted" style="text-align:left">한국 기준 간략 모델이에요. 근로소득공제 30% 후 누진세율(6·15·24·35%)과 지방소득세 10%를 적용해요.</p>';
