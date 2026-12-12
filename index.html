@@ -2923,6 +2923,12 @@
   }
 
   function cloudCopyText(txt) {
+    var el = $('saveCodeBox');
+    /* 앱 화면(iframe)에는 클립보드가 없다 → 코드를 선택해 두고 직접 복사하게 안내 */
+    if (cloudEmbedded()) {
+      try { if (el && typeof el.select === 'function') el.select(); } catch (e) {}
+      return false;
+    }
     try {
       if (typeof navigator !== 'undefined' && navigator && navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt)['catch'](function () {});
@@ -2930,11 +2936,9 @@
       }
     } catch (e) {}
     try {
-      var el = $('saveCodeBox');
       if (el && typeof el.select === 'function') {
         el.select();
-        if (document.execCommand) document.execCommand('copy');
-        return true;
+        if (document.execCommand) return !!document.execCommand('copy');
       }
     } catch (e) {}
     return false;
