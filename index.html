@@ -4517,7 +4517,8 @@
     return autoExecute(plan);
   }
 
-  /* 이벤트 모달은 돈이 들지 않는 기본 선택지(참고용). 자동으로 누르지는 않는다. */
+  /* 이벤트 모달에서 오토가 대신 고를 선택지: 돈이 들지 않는 기본 선택지(₩ 없는 선택지).
+     전부 돈이 드는 이벤트라면 '닫기'로 넘긴다(오토가 멋대로 결제하지 않게). */
   function autoChoiceIdx() {
     for (var i = 0; i < modalActions.length; i++) {
       var lab = modalActions[i].label || '';
@@ -4525,19 +4526,60 @@
       if (lab === '닫기') continue;
       return i;
     }
+    for (var j = 0; j < modalActions.length; j++) {
+      if ((modalActions[j].label || '') === '닫기') return j;
+    }
     return 0;
   }
-  /* 모달(이벤트·미션·레벨업·승진·안내)은 언제나 사용자가 직접 고를 때까지 대기한다.
-     오토모드는 모달을 대신 눌러 닫지 않는다. */
+  /* 안내(알림) 모달에서 오토가 대신 고를 선택지: 설정 창을 여는 버튼 대신 닫는 쪽
+     ('나중에'·'닫기'처럼 run이 없는 마지막 선택지)을 골라 오토가 계속 흐르게 한다. */
+  function autoDismissIdx() {
+    for (var i = modalActions.length - 1; i >= 0; i--) {
+      var a = modalActions[i];
+      var lab = a.label || '';
+      if (lab === '나중에' || lab === '닫기' || lab === '확인') return i;
+      if (!a.run) return i;
+    }
+    return 0;
+  }
+  /* 오토 중 자동으로 처리하는 모달은 이벤트(event)·안내(notice) 두 가지다.
+     그 밖의 모달(상점·직원·은행·능력치 트리·오토 설정·업데이트 안내 …)은
+     이용자가 직접 고를 때까지 기다린다. 오토가 꺼져 있으면 아무 모달도 대신 누르지 않는다. */
   function autoShouldWaitModal() {
-    return modalOpen();
+    if (!autoModeOn()) return true;
+    if (!modalOpen()) return true;
+    return modalKind !== 'event' && modalKind !== 'notice';
+  }
+
+  /* 오토 중에 뜬 이벤트·안내 모달을 대신 골라 처리한다(오토가 팝업에서 멈추지 않게). */
+  function autoAnswerModal() {
+    if (!autoModeOn()) return false;
+    if (!modalOpen()) return false;
+    var isEvent = (modalKind === 'event');
+    var idx = isEvent ? autoChoiceIdx() : autoDismissIdx();
+    var a = modalActions[idx] || modalActions[0];
+    var title = $('modalTitle') ? $('modalTitle').textContent : '';
+    closeModal();
+    toast('🤖 오토: ' + (isEvent ? '이벤트' : '알림') + (title ? " '" + title + "'" : '') + ' → ' + (a ? a.label : '닫기'));
+    if (a && a.run) {
+      autoRunning = true;
+      try { a.run(); } finally { autoRunning = false; }
+    }
+    return true;
   }
 
   function autoTick(nowArg) {
     var t = typeof nowArg === 'number' ? nowArg : Date.now();
     if (!autoModeOn()) { stopAutoTimer(); updateAutoButton(t); return false; }
     if (modalOpen()) {
-      /* ⚠️ 모달은 절대 자동으로 누르지 않는다 — 이용자가 선택할 때까지 쉰다.
+      if (!autoShouldWaitModal()) {
+        /* 오토 중 이벤트·안내 모달은 자동으로 선택해 닫고, 다음 점검까지 기다린다. */
+        autoAnswerModal();
+        autoDeadline = t + autoEvery();
+        updateAutoButton(t);
+        return true;
+      }
+      /* 이용자가 골라야 하는 모달은 닫을 때까지 쉰다.
          대기하는 동안 다음 걸음의 시계도 뒤로 밀어, 닫자마자 바로 실행되지 않게 한다. */
       autoDeadline = t + autoEvery();
       updateAutoButton(t);
