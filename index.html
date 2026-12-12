@@ -176,16 +176,20 @@
   .tabs{
     display:flex;gap:3px;padding:8px 8px 6px;
     border-bottom:1px solid var(--line);flex:0 0 auto;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
   }
+  .tabs::-webkit-scrollbar{display:none}
   .tab{
     flex:1 1 0;min-width:0;
-    display:flex;align-items:center;justify-content:center;gap:4px;
+    display:flex;align-items:center;justify-content:center;gap:3px;
     padding:7px 2px;border-radius:11px;
-    font-size:11.5px;font-weight:800;color:var(--ink2);
+    font-size:11px;font-weight:800;color:var(--ink2);
+    white-space:nowrap;
     transition:background .18s,color .18s;
   }
-  .tab .ti{font-size:12.5px}
+  .tab .ti{font-size:12px}
   .tab.active{background:var(--accent-soft);color:var(--accent)}
+  @media (max-width:430px){ .tab .ti{display:none} .tab{font-size:10.5px} }
   .panes{position:relative;flex:1 1 auto;min-height:0}
   .pane{
     position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
@@ -589,6 +593,83 @@
     padding:7px 9px;font-size:10.5px;font-weight:700;margin:0 0 8px;text-align:left;line-height:1.45;
   }
 
+  /* ---------- 직업 계열 트리 ---------- */
+  .jtline{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 9px;margin-bottom:7px}
+  .jtlt{font-size:11px;font-weight:800;margin-bottom:6px}
+  .jtflow{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .jtflow::-webkit-scrollbar{display:none}
+  .jtier{
+    flex:0 0 96px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;
+    background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    padding:6px 5px;text-align:center;
+  }
+  .jtier .jtico{font-size:16px;line-height:1.1}
+  .jtier b{font-size:10px;line-height:1.2;word-break:keep-all}
+  .jtier span{font-size:8.5px;color:var(--ink2);font-weight:700;line-height:1.3}
+  .jtier em{font-style:normal;font-size:8px;font-weight:800;color:var(--ink2);line-height:1.3}
+  .jtier em.ok{color:var(--mint)}
+  .jtier em.lk{color:var(--danger)}
+  .jtier.ok{border-color:rgba(111,167,138,.7)}
+  .jtier.lock{opacity:.62;border-style:dashed}
+  .jtier.cur{border-color:var(--accent);background:var(--accent-soft)}
+  .jtarrow{flex:0 0 auto;align-self:center;font-size:11px;color:var(--ink2);font-weight:800}
+
+  /* ---------- 능력치 트리 ---------- */
+  .treewrap{display:flex;flex-direction:column;gap:7px}
+  .treebranch{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 9px}
+  .tbhead{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800}
+  .tbhead em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink2)}
+  .tbhead b{margin-left:auto;font-size:10px;color:var(--accent);white-space:nowrap}
+  .tnode{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:6px 7px;margin-top:5px;min-width:0}
+  .tnode.locked{opacity:.55;border-style:dashed}
+  .tnode.maxed{border-color:var(--mint)}
+  .tnode .tic{width:26px;height:26px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;font-size:14px;background:var(--panel2);border:1px solid var(--line)}
+  .tnode .ttt{flex:1 1 auto;min-width:0}
+  .tnode .ttt b{display:block;font-size:11.5px;line-height:1.2}
+  .tnode .ttt span{display:block;font-size:9.5px;color:var(--ink2);margin-top:1px;line-height:1.3}
+  .tnode .btn{flex:0 0 auto;padding:5px 8px;font-size:10.5px}
+  .rankdots{display:flex;gap:2px;margin-top:3px}
+  .rankdots i{width:11px;height:4px;border-radius:2px;background:var(--track);display:block}
+  .rankdots i.on{background:var(--accent)}
+  .treepoints{display:flex;align-items:center;gap:6px;background:linear-gradient(150deg,var(--accent-soft),var(--panel2));border:1px solid var(--accent);border-radius:12px;padding:8px 10px;font-size:11.5px;font-weight:800;margin-bottom:8px}
+  .treepoints b{color:var(--accent);margin-left:auto}
+
+  /* ---------- 쇼핑몰 ---------- */
+  .mallhead{display:flex;align-items:center;gap:8px;background:linear-gradient(150deg,var(--accent-soft),var(--panel2));border:1px solid var(--line);border-radius:13px;padding:8px 10px;margin-bottom:8px;font-size:10.5px;line-height:1.45}
+  .mallhead .mtt{flex:1 1 auto;min-width:0}
+  .mallhead b{display:block;font-size:12px}
+  .mallitem{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:8px 9px;margin-bottom:6px;min-width:0}
+  .mallitem.locked{opacity:.6;border-style:dashed}
+  .mallitem .mico{width:32px;height:32px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--panel);border:1px solid var(--line)}
+  .mallitem .mtt{flex:1 1 auto;min-width:0}
+  .mallitem .mtt b{display:block;font-size:11.5px;line-height:1.25}
+  .mallitem .mtt span{display:block;font-size:9.5px;color:var(--ink2);margin-top:1px;line-height:1.35}
+  .mallitem .mprice{flex:0 0 auto;text-align:right;font-size:11px;font-weight:800;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .mallitem .mprice em{display:block;font-style:normal;font-size:8.5px;color:var(--mint);font-weight:800}
+  .mallitem .btn{flex:0 0 auto}
+
+  /* ---------- 은행 ---------- */
+  .bankcard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:9px 10px;margin-bottom:8px}
+  .bankrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px dashed var(--line);font-size:10.5px;min-width:0}
+  .bankrow.first{border-top:0;padding-top:2px}
+  .bankrow b{font-size:11.5px}
+  .bankrow span{color:var(--ink2);min-width:0}
+  .bankrow .bval{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+  .bankrow .bval.neg{color:var(--danger)}
+  .bankrow .bval.pos{color:var(--mint)}
+  .bankrow .btn{flex:0 0 auto}
+  .perkbanner{background:linear-gradient(150deg,var(--accent-soft),var(--panel2));border:1px solid var(--accent);border-radius:13px;padding:8px 10px;font-size:10.5px;line-height:1.5;margin-bottom:8px;word-break:keep-all}
+  .perkbanner b{font-size:11.5px}
+  .upggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .upg{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:7px 8px;min-width:0}
+  .upg b{display:block;font-size:11px;line-height:1.25}
+  .upg span{display:block;font-size:9px;color:var(--ink2);margin-top:2px;line-height:1.3}
+  .upg .btn{width:100%;margin-top:5px;padding:5px 4px;font-size:10px}
+  .gradepill{display:inline-block;font-size:9.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 7px;margin-left:4px}
+  .mallcat{display:flex;gap:4px;overflow-x:auto;padding:0 0 7px;margin-bottom:2px;scrollbar-width:none;min-width:0}
+  .mallcat::-webkit-scrollbar{display:none}
+  .mallcat .fchip{font-size:10.5px;padding:5px 9px}
+
   /* ---------- wide ---------- */
   @media (orientation:landscape) and (max-height:520px){
     #app{
@@ -693,6 +774,8 @@
       <button class="tab" data-tab="career"><span class="ti">💼</span>직업</button>
       <button class="tab" data-tab="staff"><span class="ti">👥</span>직원</button>
       <button class="tab" data-tab="shop"><span class="ti">🛍️</span>상점</button>
+      <button class="tab" data-tab="mall"><span class="ti">🛒</span>쇼핑몰</button>
+      <button class="tab" data-tab="bank"><span class="ti">🏦</span>은행</button>
       <button class="tab" data-tab="deco"><span class="ti">🧩</span>꾸미기</button>
     </div>
     <div class="panes">
@@ -700,6 +783,8 @@
       <div class="pane" id="pane-career"></div>
       <div class="pane" id="pane-staff"></div>
       <div class="pane" id="pane-shop"></div>
+      <div class="pane" id="pane-mall"></div>
+      <div class="pane" id="pane-bank"></div>
       <div class="pane" id="pane-deco"></div>
     </div>
   </section>
@@ -747,7 +832,10 @@
     staff: 'hl_staff',
     inv: 'hl_inventory',
     settings: 'hl_settings',
-    skills: 'hl_skills'
+    skills: 'hl_skills',
+    mall: 'hl_mall',
+    bank: 'hl_bank',
+    tax: 'hl_tax'
   };
 
   function load(key, fallback) {
@@ -901,11 +989,189 @@
       bubble: '🚀', pose: 'stand', mastery: ['code', 'design', 'cook', 'biz'],
       note: '무엇이든 직접 하는 대표',
       spot: ['whiteboard', 'big_bookshelf', 'desk']
+    },
+
+    /* ---- 2026-12-12 확장: 전문직·유통·생산 ---- */
+    hairdresser: {
+      id: 'hairdresser', name: '헤어 디자이너', short: '미용사', icon: '✂️', kind: '전문직',
+      req: { level: 2, skills: { design: 25 } }, pay: 48000, hours: 4, xp: 44, energy: 22, mood: 6,
+      bubble: '✂️', pose: 'stand', mastery: ['design'], gain: { skill: 'design', n: 2 },
+      note: '손님의 머리를 디자인한다 · 디자인 +2',
+      spot: ['styling_chair', 'beauty_mirror', 'tablet_desk', 'table']
+    },
+    athlete: {
+      id: 'athlete', name: '프로 운동선수', short: '운동선수', icon: '🏅', kind: '전문직',
+      req: { level: 3, fit: 40 }, pay: 92000, hours: 5, xp: 70, energy: 30, mood: 4,
+      bubble: '🏅', pose: 'stand', mastery: ['fit'], gain: { skill: 'fit', n: 3 },
+      note: '훈련과 경기로 몸을 단련한다 · 운동 +3',
+      spot: ['gym_rack', 'treadmill', 'yoga_mat', 'table']
+    },
+    banker: {
+      id: 'banker', name: '은행원', short: '은행원', icon: '🏦', kind: '전문직',
+      req: { level: 3, skills: { biz: 35 } }, pay: 76000, hours: 5, xp: 58, energy: 22, mood: 5,
+      bubble: '🏦', pose: 'sit', mastery: ['biz'], gain: { skill: 'biz', n: 2 },
+      note: '창구·여신·투자 상담 · 은행 직원우대',
+      spot: ['bank_desk', 'safe', 'table']
+    },
+    retail: {
+      id: 'retail', name: '유통업 사장님', short: '유통업', icon: '📦', kind: '사업',
+      req: { level: 4, skills: { biz: 40 } }, pay: 106000, hours: 5, xp: 80, energy: 28, mood: 5,
+      bubble: '📦', pose: 'stand', mastery: ['biz'], gain: { skill: 'biz', n: 2 },
+      note: '매장과 물류를 함께 운영한다',
+      spot: ['retail_shelf', 'pos_counter', 'table']
+    },
+    manufacture: {
+      id: 'manufacture', name: '생산업 사장님', short: '생산업', icon: '🏭', kind: '사업',
+      req: { level: 5, skills: { biz: 50, code: 30 } }, pay: 132000, hours: 6, xp: 92, energy: 34, mood: 4,
+      bubble: '🏭', pose: 'stand', mastery: ['biz', 'code'],
+      note: '공장 라인을 돌려 물건을 만든다',
+      spot: ['workbench', 'conveyor', 'qa_station']
+    },
+
+    /* ---- 계열 1차(기초) 직업 ---- */
+    beauty_assist: {
+      id: 'beauty_assist', name: '미용 보조', short: '미용보조', icon: '💇', kind: '전문직',
+      req: { level: 1, skills: { design: 5 } }, pay: 26000, hours: 4, xp: 26, energy: 20, mood: 4,
+      bubble: '💇', pose: 'stand', mastery: ['design'], gain: { skill: 'design', n: 2 },
+      note: '샴푸·도구 준비로 손을 익힌다 · 디자인 +2',
+      spot: ['washing_basin', 'beauty_trolley', 'table']
+    },
+    trainer: {
+      id: 'trainer', name: '헬스 트레이너', short: '트레이너', icon: '🤸', kind: '전문직',
+      req: { level: 1, fit: 10 }, pay: 30000, hours: 4, xp: 30, energy: 24, mood: 5,
+      bubble: '🤸', pose: 'stand', mastery: ['fit'], gain: { skill: 'fit', n: 3 },
+      note: '회원을 가르치며 몸을 만든다 · 운동 +3',
+      spot: ['gym_rack', 'yoga_mat', 'table']
+    },
+    shop_staff: {
+      id: 'shop_staff', name: '판매 사원', short: '판매사원', icon: '🛍️', kind: '아르바이트',
+      req: { level: 1, skills: { biz: 10 } }, pay: 24000, hours: 4, xp: 26, energy: 20, mood: 3,
+      bubble: '🛍️', pose: 'stand', mastery: ['biz'], gain: { skill: 'biz', n: 2 },
+      note: '매장에서 손님을 응대한다 · 경영 +2',
+      spot: ['retail_shelf', 'pos_counter', 'table']
+    },
+    factory_worker: {
+      id: 'factory_worker', name: '생산직 사원', short: '생산직', icon: '🔧', kind: '아르바이트',
+      req: { level: 2, skills: { code: 10 } }, pay: 32000, hours: 5, xp: 32, energy: 30, mood: 2,
+      bubble: '🔧', pose: 'stand', mastery: ['code'], gain: { skill: 'code', n: 2 },
+      note: '라인에서 물건을 만든다 · 코딩 +2',
+      spot: ['workbench', 'qa_station', 'table']
+    },
+    bank_intern: {
+      id: 'bank_intern', name: '은행 인턴', short: '은행인턴', icon: '🏦', kind: '전문직',
+      req: { level: 2, skills: { biz: 15 } }, pay: 34000, hours: 5, xp: 34, energy: 20, mood: 3,
+      bubble: '🏦', pose: 'sit', mastery: ['biz'], gain: { skill: 'biz', n: 2 },
+      note: '창구 업무를 배운다 · 경영 +2',
+      spot: ['bank_desk', 'atm', 'table']
+    },
+
+    /* ---- 계열 3차(상위) 직업 ---- */
+    salon_owner: {
+      id: 'salon_owner', name: '헤어살롱 원장', short: '살롱원장', icon: '💈', kind: '사업',
+      req: { level: 6, skills: { design: 60, biz: 40 } }, pay: 210000, hours: 5, xp: 130, energy: 26, mood: 6,
+      bubble: '💈', pose: 'stand', mastery: ['design', 'biz'],
+      note: '직원과 함께 살롱을 운영한다',
+      spot: ['styling_chair', 'reception_counter', 'table']
+    },
+    national_athlete: {
+      id: 'national_athlete', name: '국가대표 선수', short: '국가대표', icon: '🏆', kind: '전문직',
+      req: { level: 6, fit: 70 }, pay: 240000, hours: 6, xp: 140, energy: 34, mood: 4,
+      bubble: '🏆', pose: 'stand', mastery: ['fit'], gain: { skill: 'fit', n: 3 },
+      note: '국제 무대에서 뛰는 선수 · 운동 +3',
+      spot: ['treadmill', 'gym_rack', 'table']
+    },
+    mart_owner: {
+      id: 'mart_owner', name: '유통 그룹 대표', short: '유통대표', icon: '🏬', kind: '사업',
+      req: { level: 6, skills: { biz: 60 } }, pay: 220000, hours: 5, xp: 130, energy: 28, mood: 5,
+      bubble: '🏬', pose: 'stand', mastery: ['biz'], gain: { skill: 'biz', n: 2 },
+      note: '여러 매장을 묶어 운영한다',
+      spot: ['showroom', 'retail_shelf', 'table']
+    },
+    smart_factory: {
+      id: 'smart_factory', name: '스마트팩토리 대표', short: '스마트팩토리', icon: '🏭', kind: '사업',
+      req: { level: 6, skills: { biz: 60, code: 45 } }, pay: 250000, hours: 6, xp: 140, energy: 30, mood: 4,
+      bubble: '🏭', pose: 'stand', mastery: ['biz', 'code'],
+      note: '자동화 라인을 설계해 돌린다',
+      spot: ['robot_arm', 'conveyor', 'table']
+    },
+    branch_manager: {
+      id: 'branch_manager', name: '은행 지점장', short: '지점장', icon: '🏛️', kind: '사업',
+      req: { level: 6, skills: { biz: 65 } }, pay: 230000, hours: 5, xp: 135, energy: 26, mood: 6,
+      bubble: '🏛️', pose: 'sit', mastery: ['biz'], gain: { skill: 'biz', n: 2 },
+      note: '지점 실적과 사람을 맡는다',
+      spot: ['bank_desk', 'safe', 'table']
     }
   };
+
+  /* ---- 직업 계열(1차 → 2차 → 3차 전직 트리) ---- */
+  var JOB_LINE = {
+    freelance_web:   { line: 'it', tier: 1 },
+    indie_dev:       { line: 'it', tier: 2, prev: 'freelance_web', reqJobLv: 2 },
+    app_studio:      { line: 'it', tier: 3, prev: 'indie_dev', reqJobLv: 3 },
+    freelance_design:{ line: 'design', tier: 1 },
+    creator:         { line: 'design', tier: 2, prev: 'freelance_design', reqJobLv: 2 },
+    design_studio:   { line: 'design', tier: 3, prev: 'creator', reqJobLv: 3 },
+    cafe_alba:       { line: 'food', tier: 1 },
+    dessert_cafe:    { line: 'food', tier: 2, prev: 'cafe_alba', reqJobLv: 2 },
+    roastery:        { line: 'food', tier: 3, prev: 'dessert_cafe', reqJobLv: 3 },
+    beauty_assist:   { line: 'beauty', tier: 1 },
+    hairdresser:     { line: 'beauty', tier: 2, prev: 'beauty_assist', reqJobLv: 2 },
+    salon_owner:     { line: 'beauty', tier: 3, prev: 'hairdresser', reqJobLv: 3 },
+    trainer:         { line: 'sport', tier: 1 },
+    athlete:         { line: 'sport', tier: 2, prev: 'trainer', reqJobLv: 2 },
+    national_athlete:{ line: 'sport', tier: 3, prev: 'athlete', reqJobLv: 3 },
+    shop_staff:      { line: 'retail', tier: 1 },
+    retail:          { line: 'retail', tier: 2, prev: 'shop_staff', reqJobLv: 2 },
+    mart_owner:      { line: 'retail', tier: 3, prev: 'retail', reqJobLv: 3 },
+    factory_worker:  { line: 'factory', tier: 1 },
+    manufacture:     { line: 'factory', tier: 2, prev: 'factory_worker', reqJobLv: 2 },
+    smart_factory:   { line: 'factory', tier: 3, prev: 'manufacture', reqJobLv: 3 },
+    bank_intern:     { line: 'bank', tier: 1 },
+    banker:          { line: 'bank', tier: 2, prev: 'bank_intern', reqJobLv: 2 },
+    branch_manager:  { line: 'bank', tier: 3, prev: 'banker', reqJobLv: 3 }
+  };
+  (function applyJobLines() {
+    for (var id in JOB_LINE) {
+      if (!Object.prototype.hasOwnProperty.call(JOB_LINE, id)) continue;
+      var jb = JOBS[id];
+      if (!jb) continue;
+      for (var k in JOB_LINE[id]) {
+        if (Object.prototype.hasOwnProperty.call(JOB_LINE[id], k)) jb[k] = JOB_LINE[id][k];
+      }
+    }
+  })();
+
+  var LINES = {
+    it:      { name: 'IT·개발',    icon: '💻' },
+    design:  { name: '창작·미디어', icon: '🎨' },
+    food:    { name: '요리·카페',  icon: '🍳' },
+    beauty:  { name: '미용·뷰티',  icon: '✂️' },
+    sport:   { name: '운동·스포츠', icon: '🏅' },
+    retail:  { name: '유통·상업',  icon: '📦' },
+    factory: { name: '생산·제조',  icon: '🏭' },
+    bank:    { name: '금융·은행',  icon: '🏦' }
+  };
+  var LINE_ORDER = ['it', 'design', 'food', 'beauty', 'sport', 'retail', 'factory', 'bank'];
+  var RANKS = {
+    it:      ['주니어', '개발자', '시니어', '리드', 'CTO'],
+    design:  ['주니어', '디자이너', '시니어', '아트디렉터', '크리에이티브 디렉터'],
+    food:    ['보조', '스태프', '매니저', '점장', '총괄'],
+    beauty:  ['보조', '디자이너', '실장', '원장', '총괄'],
+    sport:   ['연습생', '신인', '주전', '올스타', '국가대표'],
+    retail:  ['판매사원', '매니저', '점장', '지점장', '총괄'],
+    factory: ['작업자', '기사', '반장', '공장장', '총괄'],
+    bank:    ['인턴', '텔러', '대리', '과장', '지점장']
+  };
+  var RANKS_DEFAULT = ['사원', '주니어', '대리', '과장', '부장'];
+
   var JOB_ORDER = [
-    'alba', 'cafe_alba', 'freelance_design', 'freelance_web', 'indie_dev', 'creator',
-    'dessert_cafe', 'design_studio', 'roastery', 'marketer', 'dev_agency', 'app_studio', 'startup_ceo'
+    'alba', 'cafe_alba', 'beauty_assist', 'trainer', 'shop_staff',
+    'freelance_design', 'freelance_web', 'hairdresser', 'indie_dev', 'creator',
+    'factory_worker', 'bank_intern', 'athlete', 'banker',
+    'dessert_cafe', 'design_studio', 'roastery', 'marketer', 'retail',
+    'dev_agency', 'app_studio', 'manufacture',
+    'salon_owner', 'national_athlete', 'mart_owner', 'smart_factory', 'branch_manager',
+    'startup_ceo'
   ];
 
   /* =========================================================
@@ -1023,6 +1289,134 @@
     office_plant: {
       name: '사무실 화분', icon: '🪴', price: 22000, cat: 'office', office: true,
       desc: '사무실에 숨을 더하는 화분', ofx: { pay: 3, cond: 6 }
+    },
+
+    /* ---- 2026-12-12 확장: 운동 ---- */
+    yoga_mat: {
+      name: '운동 매트', icon: '🧘', price: 18000, cat: 'fitness',
+      desc: '집에서 시작하는 맨몸 운동', fx: { mood: 3 }, fb: 2,
+      jobs: ['athlete'], jobsPct: 8
+    },
+    gym_rack: {
+      name: '홈짐 바벨랙', icon: '🏋️', price: 78000, cat: 'fitness', reqLv: 2,
+      desc: '무게를 견디는 몸을 만든다', fx: { mood: 4 }, fb: 4,
+      jobs: ['athlete'], jobsPct: 14
+    },
+    treadmill: {
+      name: '러닝머신', icon: '🏃', price: 96000, cat: 'fitness', reqLv: 3,
+      desc: '비 오는 날에도 달린다', fb: 5, jobs: ['athlete'], jobsPct: 16
+    },
+    recovery_bed: {
+      name: '회복 마사지 베드', icon: '🛌', price: 64000, cat: 'fitness', reqLv: 3,
+      desc: '운동 뒤 몸을 풀어 주는 베드', fx: { sleep: 8 }, jobs: ['athlete'], jobsPct: 10
+    },
+
+    /* ---- 확장: 뷰티(미용) ---- */
+    styling_chair: {
+      name: '스타일링 체어', icon: '💈', price: 74000, cat: 'beauty', reqLv: 2,
+      desc: '손님이 앉는 미용 체어', sk: { design: 3 }, seats: 1,
+      jobs: ['hairdresser'], jobsPct: 16
+    },
+    beauty_mirror: {
+      name: 'LED 뷰티 거울', icon: '🪞', price: 58000, cat: 'beauty', reqLv: 2,
+      desc: '조명이 곱게 비추는 거울', sk: { design: 2 }, fx: { mood: 3 },
+      jobs: ['hairdresser'], jobsPct: 14
+    },
+    beauty_trolley: {
+      name: '미용 트롤리', icon: '🧰', price: 42000, cat: 'beauty', reqLv: 2,
+      desc: '시술 도구를 가지런히', jobs: ['hairdresser'], jobsPct: 10
+    },
+    dryer_station: {
+      name: '드라이 스테이션', icon: '💨', price: 86000, cat: 'beauty', reqLv: 3,
+      desc: '드라이와 세팅을 한 자리에서', seats: 1, ofx: { pay: 8 },
+      jobs: ['hairdresser'], jobsPct: 18
+    },
+    washing_basin: {
+      name: '샴푸 세면대', icon: '🚿', price: 68000, cat: 'beauty', reqLv: 3,
+      desc: '손님 머리를 감기는 세면대', fx: { hygiene: 4 },
+      jobs: ['hairdresser'], jobsPct: 12
+    },
+
+    /* ---- 확장: 유통 ---- */
+    retail_shelf: {
+      name: '매장 진열 매대', icon: '🗄️', price: 56000, cat: 'retail', office: true, reqLv: 3,
+      desc: '상품을 펼쳐 놓는 매대', ofx: { pay: 6 }
+    },
+    pos_counter: {
+      name: '계산대 POS', icon: '💳', price: 72000, cat: 'retail', office: true, reqLv: 3,
+      desc: '결제와 재고를 한 번에', seats: 1, ofx: { pay: 8 }
+    },
+    warehouse_rack: {
+      name: '창고 랙', icon: '📦', price: 48000, cat: 'retail', office: true, reqLv: 4,
+      desc: '재고를 쌓아 두는 랙', ofx: { wage: 3 }
+    },
+    show_window: {
+      name: '쇼윈도 마네킹', icon: '🧍', price: 36000, cat: 'retail', office: true, reqLv: 4,
+      desc: '길에서 눈길을 끄는 진열', ofx: { pay: 4 }
+    },
+    delivery_van: {
+      name: '배송 밴', icon: '🚚', price: 120000, cat: 'retail', office: true, reqLv: 4, reqGrade: 2,
+      reqJob: { id: 'retail', lv: 2 },
+      desc: '매장과 집을 잇는 배송', ofx: { pay: 10 }
+    },
+
+    /* ---- 확장: 생산 ---- */
+    workbench: {
+      name: '작업 벤치', icon: '🪚', price: 66000, cat: 'factory', office: true, reqLv: 4,
+      desc: '손으로 만드는 작업대', seats: 1, ofx: { pay: 7 }
+    },
+    conveyor: {
+      name: '컨베이어 벨트', icon: '⚙️', price: 138000, cat: 'factory', office: true, reqLv: 4, reqGrade: 2,
+      desc: '라인을 돌려 생산량을 올린다', ofx: { pay: 12 }
+    },
+    robot_arm: {
+      name: '자동화 로봇팔', icon: '🤖', price: 260000, cat: 'factory', office: true, reqLv: 5, reqGrade: 3,
+      reqJob: { id: 'manufacture', lv: 2 },
+      desc: '스스로 반복하는 자동화 설비', ofx: { pay: 18 }
+    },
+    qa_station: {
+      name: '품질 검사대', icon: '🔍', price: 84000, cat: 'factory', office: true, reqLv: 4,
+      desc: '불량을 거르는 검사 자리', seats: 1, ofx: { pay: 6, cond: 4 }
+    },
+
+    /* ---- 확장: 금융(은행) ---- */
+    bank_desk: {
+      name: '은행 상담 데스크', icon: '🏦', price: 92000, cat: 'bank', office: true, reqLv: 4,
+      desc: '상담과 창구 업무를 보는 데스크', seats: 1, ofx: { pay: 9 }
+    },
+    safe: {
+      name: '금고', icon: '🔐', price: 180000, cat: 'bank', office: true, reqLv: 4, reqGrade: 2,
+      desc: '현금과 서류를 지키는 금고', ofx: { pay: 12 }
+    },
+    atm: {
+      name: 'ATM 기기', icon: '🏧', price: 96000, cat: 'bank', office: true, reqLv: 4,
+      desc: '손님이 직접 찾아가는 기기', ofx: { pay: 8 }
+    },
+    bank_server: {
+      name: '금융 전산 서버', icon: '🗄️', price: 150000, cat: 'bank', office: true, reqLv: 5, reqGrade: 2,
+      desc: '거래를 돌리는 전산 장비', ofx: { pay: 10 }
+    },
+
+    /* ---- 확장: 사업장 성장(수익 상승 수단) ---- */
+    training_room: {
+      name: '직원 교육실', icon: '🎓', price: 140000, cat: 'office', office: true, reqLv: 4, reqGrade: 2,
+      desc: '직원이 배우고 자라는 공간', ofx: { pay: 8, cap: 1 }
+    },
+    marketing_banner: {
+      name: '마케팅 현수막', icon: '📣', price: 32000, cat: 'office', office: true, reqLv: 3,
+      desc: '지나가는 손님을 부르는 홍보물', ofx: { pay: 5 }
+    },
+    quality_board: {
+      name: '품질관리 보드', icon: '⭐', price: 54000, cat: 'office', office: true, reqLv: 3,
+      desc: '품질과 서비스 기준을 세운다', ofx: { pay: 6, cond: 4 }
+    },
+    lounge: {
+      name: '직원 휴게실', icon: '🛋️', price: 110000, cat: 'office', office: true, reqLv: 4, reqGrade: 2,
+      desc: '쉬어야 오래 일한다', ofx: { cond: 10, wage: 3 }
+    },
+    showroom: {
+      name: '쇼룸', icon: '🏬', price: 220000, cat: 'office', office: true, reqLv: 5, reqGrade: 3,
+      desc: '매장 규모를 키우는 쇼룸', ofx: { pay: 15 }
     }
   };
 
@@ -1033,18 +1427,33 @@
     { id: 'design', name: '디자인', icon: '🎨' },
     { id: 'cook', name: '요리', icon: '🍳' },
     { id: 'biz', name: '경영', icon: '📈' },
-    { id: 'office', name: '사무실', icon: '🏢' }
+    { id: 'fitness', name: '운동', icon: '💪' },
+    { id: 'beauty', name: '뷰티', icon: '✂️' },
+    { id: 'retail', name: '유통', icon: '📦' },
+    { id: 'factory', name: '생산', icon: '🏭' },
+    { id: 'bank', name: '금융', icon: '🏦' },
+    { id: 'office', name: '사업장', icon: '🏢' }
   ];
   var SHOP_ORDER = [
     'bed', 'rug', 'lamp', 'mirror', 'plant', 'table', 'cat', 'sofa', 'fridge', 'desk', 'tv',
     'dual_desk', 'server_rack', 'tablet_desk', 'ring_light', 'espresso_bar', 'oven',
     'bookshelf', 'big_bookshelf', 'whiteboard',
+    'yoga_mat', 'gym_rack', 'treadmill', 'recovery_bed',
+    'styling_chair', 'beauty_mirror', 'beauty_trolley', 'dryer_station', 'washing_basin',
     'work_desk', 'meeting_table', 'team_whiteboard', 'office_coffee', 'cafe_table',
-    'server_wall', 'copier', 'reception_counter', 'office_plant'
+    'server_wall', 'copier', 'reception_counter', 'office_plant',
+    'retail_shelf', 'pos_counter', 'warehouse_rack', 'show_window', 'delivery_van',
+    'workbench', 'conveyor', 'robot_arm', 'qa_station',
+    'bank_desk', 'safe', 'atm', 'bank_server',
+    'training_room', 'marketing_banner', 'quality_board', 'lounge', 'showroom'
   ];
   var OFFICE_ORDER = [
     'exec_desk', 'work_desk', 'meeting_table', 'team_whiteboard', 'office_coffee',
-    'cafe_table', 'server_wall', 'copier', 'reception_counter', 'office_plant'
+    'cafe_table', 'server_wall', 'copier', 'reception_counter', 'office_plant',
+    'training_room', 'marketing_banner', 'quality_board', 'lounge', 'showroom',
+    'retail_shelf', 'pos_counter', 'warehouse_rack', 'show_window', 'delivery_van',
+    'workbench', 'conveyor', 'robot_arm', 'qa_station',
+    'bank_desk', 'safe', 'atm', 'bank_server'
   ];
 
   /* ---- 직원 (역할 · 업무 · 특기) ---- */
@@ -1055,9 +1464,13 @@
     barista:  { name: '바리스타',      short: '바리스타', icon: '☕', color: '#cf8a3a', skill: 'cook',   rev: 48000, wage: 32000, hire: 38000 },
     baker:    { name: '제빵사',        short: '제빵', icon: '🧁', color: '#d98a72', skill: 'cook',   rev: 52000, wage: 34000, hire: 40000 },
     manager:  { name: '매니저',        short: '매니저', icon: '📋', color: '#7b6aa8', skill: 'biz',    rev: 66000, wage: 52000, hire: 70000 },
-    sales:    { name: '영업 담당',     short: '영업', icon: '🤝', color: '#6b8f9b', skill: 'biz',    rev: 56000, wage: 36000, hire: 46000 }
+    sales:    { name: '영업 담당',     short: '영업', icon: '🤝', color: '#6b8f9b', skill: 'biz',    rev: 56000, wage: 36000, hire: 46000 },
+    clerk:    { name: '판매원',        short: '판매', icon: '🛍️', color: '#c98b52', skill: 'biz',    rev: 52000, wage: 34000, hire: 44000 },
+    engineer: { name: '생산기술자',    short: '생산', icon: '🔧', color: '#6b8f9b', skill: 'code',   rev: 70000, wage: 46000, hire: 64000 },
+    teller:   { name: '텔러(은행원)',  short: '텔러', icon: '🏦', color: '#5c9a7a', skill: 'biz',    rev: 64000, wage: 42000, hire: 58000 },
+    trainer:  { name: '트레이너',      short: '트레이닝', icon: '💪', color: '#5f9e7f', skill: 'fit', rev: 56000, wage: 36000, hire: 48000 }
   };
-  var ROLE_ORDER = ['dev', 'designer', 'marketer', 'barista', 'baker', 'manager', 'sales'];
+  var ROLE_ORDER = ['dev', 'designer', 'marketer', 'barista', 'baker', 'manager', 'sales', 'clerk', 'engineer', 'teller', 'trainer'];
 
   var TASKS = {
     project: { name: '매출 프로젝트', short: '프로젝트', icon: '💼', desc: '매출을 만든다', rev: 1.0, cond: -12, xp: 2 },
@@ -1077,6 +1490,174 @@
   };
   var TRAIT_ORDER = ['sincere', 'detail', 'social', 'chill', 'owl', 'veteran'];
 
+  /* =========================================================
+     4b. 2026-12-12 확장 데이터
+         운동 능력 · 능력치 트리 · 사업장 성장 · 쇼핑몰 · 은행 · 직업 특전 · 세금
+  ========================================================= */
+  var FIT = { name: '운동 능력', short: '운동', icon: '💪', color: '#5f9e7f' };
+
+  function skillName(k) { return k === 'fit' ? FIT.name : (SKILLS[k] ? SKILLS[k].name : k); }
+  function skillShort(k) { return k === 'fit' ? FIT.short : (SKILLS[k] ? SKILLS[k].short : k); }
+  function skillIcon(k) { return k === 'fit' ? FIT.icon : (SKILLS[k] ? SKILLS[k].icon : '•'); }
+  function skillColor(k) { return k === 'fit' ? FIT.color : (SKILLS[k] ? SKILLS[k].color : '#8a7466'); }
+
+  /* ---- 능력치 트리 (레벨업마다 1포인트, 분기형) ---- */
+  var TREE = {
+    body: {
+      name: '신체·체력', icon: '💪', desc: '최대 체력 · 수면 · 운동',
+      nodes: [
+        { id: 'endurance', name: '지구력', icon: '🫀', max: 5, cost: 1, desc: '최대 체력 +8', fx: { maxEnergy: 8 } },
+        { id: 'deep_sleep', name: '깊은 잠', icon: '😴', max: 5, cost: 1, desc: '수면 회복 +6', fx: { sleepRec: 6 }, req: { node: 'endurance', rank: 1 } },
+        { id: 'long_sleep', name: '긴 잠', icon: '🌙', max: 1, cost: 2, desc: '수면 시간 +1시간', fx: { sleepH: 1 }, req: { node: 'deep_sleep', rank: 2 }, reqLv: 4 },
+        { id: 'athletic', name: '운동 신경', icon: '🏃', max: 5, cost: 1, desc: '운동 효과 +1', fx: { fitGain: 1 }, req: { node: 'endurance', rank: 2 } },
+        { id: 'stamina', name: '체력 안배', icon: '🔋', max: 3, cost: 2, desc: '일할 때 체력 소모 -6%', fx: { workEnergyCut: 6 }, reqLv: 3 }
+      ]
+    },
+    career: {
+      name: '커리어·전문성', icon: '📈', desc: '수입 · 스킬 · 경력',
+      nodes: [
+        { id: 'expert', name: '전문성', icon: '🎯', max: 5, cost: 1, desc: '수입 +4%', fx: { payPct: 4 } },
+        { id: 'learner', name: '학습력', icon: '📚', max: 5, cost: 1, desc: '스킬 습득 +10%', fx: { skillPct: 10 }, req: { node: 'expert', rank: 1 } },
+        { id: 'career_plan', name: '경력 설계', icon: '🧭', max: 3, cost: 2, desc: '경력 획득 +8%', fx: { xpPct: 8 }, req: { node: 'learner', rank: 2 }, reqLv: 3 },
+        { id: 'job_master', name: '직업 숙련', icon: '🥇', max: 3, cost: 2, desc: '직업 경험 +10%', fx: { jobXpPct: 10 }, reqLv: 4 }
+      ]
+    },
+    biz: {
+      name: '비즈니스·재테크', icon: '🏦', desc: '사업 · 금융 · 할인',
+      nodes: [
+        { id: 'staff_care', name: '직원 케어', icon: '🤝', max: 5, cost: 1, desc: '직원 매출 +4%', fx: { staffPay: 4 } },
+        { id: 'tax_sense', name: '절세 감각', icon: '🧾', max: 3, cost: 2, desc: '세금 -5%', fx: { taxCut: 5 }, req: { node: 'staff_care', rank: 1 }, reqLv: 3 },
+        { id: 'interest', name: '이자 감각', icon: '💰', max: 5, cost: 1, desc: '예금·적금 금리 +0.3%p', fx: { interest: 3 }, req: { node: 'staff_care', rank: 2 } },
+        { id: 'bargain', name: '협상력', icon: '🏷️', max: 3, cost: 2, desc: '상점·쇼핑몰 2% 할인', fx: { discount: 2 }, reqLv: 3 },
+        { id: 'loan_eye', name: '신용 관리', icon: '📉', max: 3, cost: 2, desc: '대출 금리 -0.4%p', fx: { loanRate: -4 }, req: { node: 'interest', rank: 2 }, reqLv: 4 }
+      ]
+    }
+  };
+  var TREE_ORDER = ['body', 'career', 'biz'];
+
+  /* 직업 레벨: 그 직업으로 일해 쌓은 경험치 [0,120,400,900,1600] → Lv.1~5 */
+  var JOB_LV_STEPS = [0, 120, 400, 900, 1600];
+
+  /* 사업장 성장 트랙 (수익 상승 수단) */
+  var SITE_UPG = {
+    facility:  { name: '설비 투자', icon: '🏗️', desc: '직원 매출 +8%씩', costs: [60000, 120000, 220000, 360000, 560000] },
+    marketing: { name: '마케팅', icon: '📣', desc: '평판 +3 · 매출 +6%씩', costs: [40000, 80000, 150000, 260000, 400000] },
+    quality:   { name: '품질·평판', icon: '⭐', desc: '평판 +6 · 매출 +5%씩', costs: [50000, 100000, 180000, 300000, 460000] }
+  };
+  var UPG_ORDER = ['facility', 'marketing', 'quality'];
+
+  var CAMPAIGNS = {
+    sns:   { name: 'SNS 홍보', icon: '📱', cost: 20000,  pct: 12, days: 3, rep: 1 },
+    flyer: { name: '전단·현수막', icon: '📣', cost: 50000, pct: 20, days: 3, rep: 2 },
+    event: { name: '오픈 이벤트', icon: '🎉', cost: 120000, pct: 35, days: 5, rep: 3 }
+  };
+  var CAMPAIGN_ORDER = ['sns', 'flyer', 'event'];
+
+  /* ---- 쇼핑몰 (소비 카테고리) ---- */
+  var MALL_CATS = [
+    { id: 'all', name: '전체', icon: '✨' },
+    { id: 'fashion', name: '패션·뷰티', icon: '👗' },
+    { id: 'tech', name: '전자기기', icon: '📱' },
+    { id: 'food', name: '식품·음료', icon: '🍰' },
+    { id: 'sport', name: '스포츠·취미', icon: '🏂' },
+    { id: 'luxury', name: '럭셔리·리빙', icon: '💎' }
+  ];
+  var MALL = {
+    sneakers:   { name: '한정판 스니커즈', icon: '👟', cat: 'fashion', price: 99000,   lv: 2, d: { mood: 8 }, coll: 1 },
+    coat:       { name: '캐시미어 코트', icon: '🧥', cat: 'fashion', price: 180000,  lv: 3, d: { mood: 12 }, coll: 1 },
+    perfume:    { name: '시그니처 향수', icon: '🧴', cat: 'fashion', price: 74000,   lv: 2, d: { mood: 6, hygiene: 6 }, coll: 1 },
+    hair_care:  { name: '프리미엄 헤어케어', icon: '💇', cat: 'fashion', price: 42000, lv: 1, d: { hygiene: 10, mood: 5 }, coll: 0, use: 1 },
+    earbuds:    { name: '노이즈캔슬링 이어폰', icon: '🎧', cat: 'tech', price: 129000, lv: 2, d: { mood: 10 }, coll: 1 },
+    phone:      { name: '플래그십 스마트폰', icon: '📱', cat: 'tech', price: 1200000, lv: 4, d: { mood: 18 }, coll: 1 },
+    console:    { name: '게임 콘솔', icon: '🎮', cat: 'tech', price: 560000,  lv: 3, d: { mood: 16 }, coll: 1 },
+    laptop:     { name: '초경량 노트북', icon: '💻', cat: 'tech', price: 1450000, lv: 5, d: { mood: 14 }, coll: 1, work: 4 },
+    cake:       { name: '케이크 한 조각', icon: '🍰', cat: 'food', price: 7000,    lv: 1, d: { hunger: 18, mood: 8 }, coll: 0, use: 1 },
+    coffee:     { name: '스페셜티 커피', icon: '☕', cat: 'food', price: 6500,    lv: 1, d: { hunger: 8, energy: 6, mood: 4 }, coll: 0, use: 1 },
+    fruit_box:  { name: '과일 선물세트', icon: '🍎', cat: 'food', price: 39000,   lv: 2, d: { hunger: 14, mood: 6, hygiene: 4 }, coll: 0, use: 1 },
+    hanwoo:     { name: '한우 등심', icon: '🥩', cat: 'food', price: 89000,       lv: 3, d: { hunger: 24, mood: 14 }, coll: 0, use: 1 },
+    gym_gloves: { name: '트레이닝 글러브', icon: '🥊', cat: 'sport', price: 39000, lv: 2, d: { mood: 5 }, fit: 3, coll: 1 },
+    bike:       { name: '로드 자전거', icon: '🚴', cat: 'sport', price: 780000,   lv: 4, d: { mood: 12 }, fit: 5, coll: 1 },
+    camping:    { name: '캠핑 세트', icon: '🏕️', cat: 'sport', price: 240000,   lv: 3, d: { mood: 14, energy: 6 }, coll: 1 },
+    golf:       { name: '골프 클럽 세트', icon: '⛳', cat: 'sport', price: 980000, lv: 5, d: { mood: 10 }, coll: 1 },
+    sofa_modern:{ name: '모던 소파', icon: '🛋️', cat: 'luxury', price: 890000,   lv: 4, d: { mood: 12, energy: 6 }, coll: 1 },
+    art_piece:  { name: '갤러리 아트', icon: '🖼️', cat: 'luxury', price: 1200000, lv: 5, d: { mood: 16 }, coll: 1 },
+    watch:      { name: '명품 시계', icon: '⌚', cat: 'luxury', price: 4500000,   lv: 6, d: { mood: 20 }, coll: 1 },
+    hotel_night:{ name: '호텔 1박', icon: '🏨', cat: 'luxury', price: 260000,    lv: 3, d: { mood: 20, energy: 8, hygiene: 8 }, coll: 0, use: 1 }
+  };
+  var MALL_ORDER = [
+    'sneakers', 'coat', 'perfume', 'hair_care',
+    'earbuds', 'phone', 'console', 'laptop',
+    'cake', 'coffee', 'fruit_box', 'hanwoo',
+    'gym_gloves', 'bike', 'camping', 'golf',
+    'sofa_modern', 'art_piece', 'watch', 'hotel_night'
+  ];
+
+  /* ---- 은행 상품 ---- */
+  var BANK_PRODUCTS = {
+    deposit: { name: '정기예금', icon: '🏦', kind: 'deposit', rate: 0.040, term: 30, min: 100000, lv: 1, desc: '30일 만기 · 만기에 이자 지급' },
+    savings: { name: '적금', icon: '🐷', kind: 'savings', rate: 0.052, term: 30, min: 10000, lv: 2, desc: '매일 납입 · 30일 만기' },
+    loan:    { name: '신용대출', icon: '💳', kind: 'loan', rate: 0.085, lv: 2, desc: '한도 안에서 빌리고 매일 이자' },
+    bond:    { name: '안정형 채권', icon: '📜', kind: 'invest', rate: 0.035, vol: 0.004, lv: 2, desc: '변동 작음 · 매일 수익/손실' },
+    fund:    { name: '적립식 펀드', icon: '📊', kind: 'invest', rate: 0.060, vol: 0.012, lv: 3, desc: '중간 변동 · 매일 수익/손실' },
+    stock:   { name: '변동성 주식', icon: '📈', kind: 'invest', rate: 0.100, vol: 0.040, lv: 4, desc: '변동 큼 · 매일 수익/손실' }
+  };
+  var BANK_ORDER = ['deposit', 'savings', 'loan', 'bond', 'fund', 'stock'];
+
+  /* ---- 직업 특전 / 직원 복지 ---- */
+  var PERKS = {
+    alba:             { name: '편의점 복지', icon: '🧾', shop: { cat: 'living', pct: 8 }, mall: { cat: 'food', pct: 5 }, note: '생활용품 8% · 식품 5% 할인' },
+    cafe_alba:        { name: '카페 복지', icon: '☕', shop: { cat: 'cook', pct: 10 }, mall: { cat: 'food', pct: 8 }, welfare: { hunger: 4 }, note: '요리 장비 10% · 식품 8% 할인 · 매일 식대' },
+    freelance_design: { name: '디자인 복지', icon: '🎨', shop: { cat: 'design', pct: 12 }, mall: { cat: 'fashion', pct: 8 }, note: '디자인 장비 12% · 패션 8% 할인' },
+    freelance_web:    { name: '개발 복지', icon: '💻', shop: { cat: 'code', pct: 12 }, mall: { cat: 'tech', pct: 10 }, note: '코딩 장비 12% · 전자기기 10% 할인' },
+    indie_dev:        { name: '인디 개발 복지', icon: '🕹️', shop: { cat: 'code', pct: 14 }, mall: { cat: 'tech', pct: 10 }, note: '코딩 장비 14% · 전자기기 10% 할인' },
+    creator:          { name: '크리에이터 복지', icon: '📸', shop: { cat: 'design', pct: 12 }, mall: { cat: 'tech', pct: 8 }, note: '촬영 장비 12% · 전자기기 8% 할인' },
+    hairdresser:      { name: '미용 복지', icon: '✂️', shop: { cat: 'beauty', pct: 20 }, mall: { cat: 'fashion', pct: 15 }, welfare: { mood: 4 }, note: '뷰티 장비 20% · 패션 15% 할인 · 매일 기분 +4' },
+    athlete:          { name: '선수 복지', icon: '🏅', shop: { cat: 'fitness', pct: 20 }, mall: { cat: 'sport', pct: 15 }, welfare: { energy: 8 }, note: '운동 장비 20% · 스포츠 15% 할인 · 매일 체력 +8' },
+    banker:           { name: '은행원 우대', icon: '🏦', shop: { cat: 'bank', pct: 20 }, mall: { cat: 'tech', pct: 10 }, bank: { deposit: 0.5, loan: -1.0, fee: true }, welfare: { mood: 3 }, note: '예금 +0.5%p · 대출 -1%p · 투자 수수료 면제 · 금융 장비 20% 할인' },
+    dessert_cafe:     { name: '카페 사장 복지', icon: '🧁', shop: { cat: 'cook', pct: 12 }, mall: { cat: 'food', pct: 10 }, welfare: { hunger: 6 }, note: '요리 장비 12% · 식품 10% 할인 · 매일 식대' },
+    roastery:         { name: '로스터리 복지', icon: '☕', shop: { cat: 'cook', pct: 12 }, mall: { cat: 'food', pct: 10 }, welfare: { hunger: 6 }, note: '요리 장비 12% · 식품 10% 할인 · 매일 식대' },
+    design_studio:    { name: '스튜디오 복지', icon: '🏷️', shop: { cat: 'design', pct: 15 }, mall: { cat: 'luxury', pct: 8 }, note: '디자인 장비 15% · 리빙 8% 할인' },
+    marketer:         { name: '마케팅 복지', icon: '📊', shop: { cat: 'biz', pct: 15 }, mall: { cat: 'luxury', pct: 8 }, note: '경영 장비 15% · 리빙 8% 할인' },
+    retail:           { name: '유통 복지', icon: '📦', shop: { cat: 'retail', pct: 18 }, mall: { cat: 'food', pct: 12 }, welfare: { energy: 4 }, note: '유통 장비 18% · 식품 12% 할인 · 매일 체력 +4' },
+    dev_agency:       { name: '에이전시 복지', icon: '🏢', shop: { cat: 'code', pct: 15 }, mall: { cat: 'tech', pct: 12 }, note: '코딩 장비 15% · 전자기기 12% 할인' },
+    app_studio:       { name: '앱스튜디오 복지', icon: '📱', shop: { cat: 'code', pct: 18 }, mall: { cat: 'tech', pct: 15 }, note: '코딩 장비 18% · 전자기기 15% 할인' },
+    manufacture:      { name: '생산 복지', icon: '🏭', shop: { cat: 'factory', pct: 18 }, mall: { cat: 'luxury', pct: 12 }, welfare: { hunger: 8 }, note: '생산 장비 18% · 리빙 12% 할인 · 매일 식대' },
+    startup_ceo:      { name: '대표 복지', icon: '🚀', shop: { cat: 'office', pct: 12 }, mall: { cat: 'luxury', pct: 15 }, welfare: { energy: 6, mood: 4 }, note: '사업장 장비 12% · 리빙 15% 할인 · 매일 체력 +6' },
+    beauty_assist:    { name: '미용 보조 복지', icon: '💇', shop: { cat: 'beauty', pct: 15 }, mall: { cat: 'fashion', pct: 10 }, welfare: { mood: 2 }, note: '뷰티 장비 15% · 패션 10% 할인' },
+    salon_owner:      { name: '살롱 원장 복지', icon: '💈', shop: { cat: 'beauty', pct: 25 }, mall: { cat: 'fashion', pct: 20 }, welfare: { mood: 6 }, note: '뷰티 장비 25% · 패션 20% 할인 · 매일 기분 +6' },
+    trainer:          { name: '트레이너 복지', icon: '🤸', shop: { cat: 'fitness', pct: 15 }, mall: { cat: 'sport', pct: 10 }, welfare: { energy: 6 }, note: '운동 장비 15% · 스포츠 10% 할인 · 매일 체력 +6' },
+    national_athlete: { name: '국가대표 복지', icon: '🏆', shop: { cat: 'fitness', pct: 25 }, mall: { cat: 'sport', pct: 20 }, welfare: { energy: 12 }, note: '운동 장비 25% · 스포츠 20% 할인 · 매일 체력 +12' },
+    shop_staff:       { name: '판매 복지', icon: '🛍️', shop: { cat: 'retail', pct: 12 }, mall: { cat: 'food', pct: 8 }, welfare: { energy: 3 }, note: '유통 장비 12% · 식품 8% 할인' },
+    mart_owner:       { name: '유통 대표 복지', icon: '🏬', shop: { cat: 'retail', pct: 25 }, mall: { cat: 'food', pct: 18 }, welfare: { energy: 6 }, note: '유통 장비 25% · 식품 18% 할인 · 매일 체력 +6' },
+    factory_worker:   { name: '생산직 복지', icon: '🔧', shop: { cat: 'factory', pct: 12 }, mall: { cat: 'luxury', pct: 8 }, welfare: { hunger: 5 }, note: '생산 장비 12% · 리빙 8% 할인 · 매일 식대' },
+    smart_factory:    { name: '스마트팩토리 복지', icon: '🏭', shop: { cat: 'factory', pct: 25 }, mall: { cat: 'luxury', pct: 18 }, welfare: { hunger: 10, energy: 4 }, note: '생산 장비 25% · 리빙 18% 할인 · 매일 식대·체력' },
+    bank_intern:      { name: '은행 인턴 우대', icon: '🏦', shop: { cat: 'bank', pct: 15 }, mall: { cat: 'tech', pct: 8 }, bank: { deposit: 0.2, loan: -0.3, fee: true }, note: '예금 +0.2%p · 대출 -0.3%p · 수수료 면제' },
+    branch_manager:   { name: '지점장 우대', icon: '🏛️', shop: { cat: 'bank', pct: 25 }, mall: { cat: 'tech', pct: 15 }, bank: { deposit: 0.8, loan: -1.5, fee: true }, welfare: { mood: 5 }, note: '예금 +0.8%p · 대출 -1.5%p · 수수료 면제 · 금융 장비 25% 할인' }
+  };
+
+  /* ---- 한국 기준 간략 세금 모델 ---- */
+  var TAX = {
+    wageDeduct: 0.3,          /* 근로소득공제 30% (간략) */
+    local: 0.1,               /* 지방소득세 = 소득세의 10% */
+    brackets: [               /* 근로소득세 누진 구간(과세표준 기준) */
+      { up: 30000, rate: 0 },
+      { up: 100000, rate: 0.06 },
+      { up: 300000, rate: 0.15 },
+      { up: 1000000, rate: 0.24 },
+      { up: Infinity, rate: 0.35 }
+    ],
+    vat: 0.015,               /* 부가세: 간이과세 부가율 15% × 10% = 매출의 1.5% */
+    bizBrackets: [            /* 사업소득세 누진 구간 */
+      { up: 1000000, rate: 0.06 },
+      { up: 3000000, rate: 0.15 },
+      { up: 10000000, rate: 0.24 },
+      { up: Infinity, rate: 0.35 }
+    ],
+    upkeepRate: 0.06,         /* 사업장 유지비: 매출의 6% (간략) */
+    upkeepPerStaff: 2000,     /* + 직원 1명당 2,000원 */
+    interestTax: 0.154        /* 이자소득세 15.4% */
+  };
+
   var STAFF_SURNAME = ['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임', '한', '오', '서', '신', '권', '황', '안', '송'];
   var STAFF_GIVEN = ['민준', '서연', '도윤', '하은', '지호', '수아', '예준', '지우', '시우', '하준', '다은', '유진', '준서', '소율', '건우', '채원', '현우', '지민'];
 
@@ -1087,6 +1668,13 @@
     if (id === 'design_studio') return ['designer', 'marketer', 'designer', 'sales', 'manager'];
     if (id === 'marketer') return ['marketer', 'designer', 'sales', 'marketer', 'manager'];
     if (id === 'dev_agency' || id === 'app_studio') return ['dev', 'designer', 'dev', 'marketer', 'manager'];
+    if (id === 'retail') return ['clerk', 'sales', 'clerk', 'manager', 'marketer'];
+    if (id === 'manufacture') return ['engineer', 'engineer', 'manager', 'sales', 'dev'];
+    if (id === 'banker') return ['teller', 'teller', 'sales', 'manager', 'marketer'];
+    if (id === 'salon_owner') return ['designer', 'clerk', 'designer', 'sales', 'manager'];
+    if (id === 'mart_owner') return ['clerk', 'sales', 'clerk', 'manager', 'marketer'];
+    if (id === 'smart_factory') return ['engineer', 'engineer', 'manager', 'dev', 'sales'];
+    if (id === 'branch_manager') return ['teller', 'teller', 'manager', 'sales', 'marketer'];
     return ROLE_ORDER.slice();
   }
 
@@ -1274,7 +1862,7 @@
     stats: { hunger: 74, energy: 84, mood: 72, hygiene: 90 },
     clock: { day: 1, hour: 7 },
     wallet: { money: 42000 },
-    career: { xp: 0, job: 'alba', officeUnlocked: false },
+    career: { xp: 0, job: 'alba', officeUnlocked: false, fit: 0, tree: {}, jobXp: {} },
     skills: { code: 0, design: 0, cook: 0, biz: 0 },
     room: { '1,2': 'bed', '3,3': 'rug' },
     office: {},
@@ -1287,6 +1875,9 @@
     staffReport: null,
     staffSeq: 1,
     inv: { bed: 1, rug: 1 },
+    mall: { own: {}, sat: 30 },
+    bank: null,
+    tax: { last: null, slips: [], paid: { income: 0, biz: 0 } },
     settings: { sound: true, seen: false, ver: 0, space: 'home', siteId: null, autoMode: false, autoEvery: 60000, autoCfg: { rest: true, eat: true, shower: true, mood: true, work: true }, cloudSeen: false }
   };
 
@@ -1300,9 +1891,11 @@
      S.office 는 '지금 보고 있는 사업장'의 가구를 가리키는 옛 이름(호환용)이다.
   ========================================================= */
   var SITE_TONES = {
-    cafe:   { name: '카페',       desc: '따뜻한 우드 톤',   accent: '#c98b52' },
-    studio: { name: '스튜디오',   desc: '밝고 감각적인 톤', accent: '#b07aa8' },
-    office: { name: '오피스',     desc: '차분한 사무실 톤', accent: '#7b6aa8' }
+    cafe:    { name: '카페',       desc: '따뜻한 우드 톤',   accent: '#c98b52' },
+    studio:  { name: '스튜디오',   desc: '밝고 감각적인 톤', accent: '#b07aa8' },
+    office:  { name: '오피스',     desc: '차분한 사무실 톤', accent: '#7b6aa8' },
+    retail:  { name: '매장',       desc: '밝은 민트 톤',     accent: '#5f9e7f' },
+    factory: { name: '공장',       desc: '스틸 그레이 톤',   accent: '#6b8f9b' }
   };
   var SITE_BASE_FURN = { '3,2': 'exec_desk', '2,4': 'work_desk', '4,4': 'office_plant' };
   var _officeFallback = {};
@@ -1311,6 +1904,8 @@
     if (!job) return 'office';
     if (job.id === 'dessert_cafe' || job.id === 'roastery') return 'cafe';
     if (job.id === 'design_studio' || job.id === 'marketer' || job.id === 'creator') return 'studio';
+    if (job.id === 'retail') return 'retail';
+    if (job.id === 'manufacture') return 'factory';
     return 'office';
   }
   function siteById(id) {
@@ -1375,6 +1970,10 @@
       icon: job.icon || '🏢',
       tone: jobSiteTone(job),
       size: siteSizeBase(),
+      upg: { facility: 0, marketing: 0, quality: 0 },
+      rep: 50,
+      boostDays: 0,
+      boostPct: 0,
       furn: {}
     };
     ensureSiteBase(site);
@@ -1393,6 +1992,10 @@
       icon: job ? job.icon : '🏢',
       tone: jobSiteTone(job),
       size: siteSizeBase(),
+      upg: { facility: 0, marketing: 0, quality: 0 },
+      rep: 50,
+      boostDays: 0,
+      boostPct: 0,
       furn: f || {}
     };
     ensureSiteBase(site);
@@ -1417,6 +2020,14 @@
         icon: (typeof x.icon === 'string' && x.icon) ? x.icon : (job ? job.icon : '🏢'),
         tone: SITE_TONES[x.tone] ? x.tone : (job ? jobSiteTone(job) : 'office'),
         size: clamp(size, 6, 8),
+        upg: {
+          facility: clamp(Math.floor((x.upg && x.upg.facility) || 0), 0, 5),
+          marketing: clamp(Math.floor((x.upg && x.upg.marketing) || 0), 0, 5),
+          quality: clamp(Math.floor((x.upg && x.upg.quality) || 0), 0, 5)
+        },
+        rep: (typeof x.rep === 'number' && isFinite(x.rep)) ? clamp(x.rep, 0, 100) : 50,
+        boostDays: (typeof x.boostDays === 'number' && isFinite(x.boostDays)) ? Math.max(0, Math.floor(x.boostDays)) : 0,
+        boostPct: (typeof x.boostPct === 'number' && isFinite(x.boostPct)) ? Math.max(0, x.boostPct) : 0,
         furn: cleanFurnMap(x.furn)
       });
     }
@@ -1458,7 +2069,7 @@
     var st = load(KEY.stats, null);
     if (st && typeof st === 'object') {
       ['hunger', 'energy', 'mood', 'hygiene'].forEach(function (k) {
-        if (typeof st[k] === 'number' && isFinite(st[k])) S.stats[k] = clamp(st[k], 0, NEED_MAX);
+        if (typeof st[k] === 'number' && isFinite(st[k])) S.stats[k] = clamp(st[k], 0, 300);
       });
     }
     var ck = load(KEY.clock, null);
@@ -1476,6 +2087,25 @@
       if (typeof ca.job === 'string' && JOBS[ca.job]) S.career.job = ca.job;
       if (typeof ca.officeUnlocked === 'boolean') S.career.officeUnlocked = ca.officeUnlocked;
       else if (JOBS[S.career.job] && JOBS[S.career.job].kind === '사업') S.career.officeUnlocked = true;
+      if (typeof ca.fit === 'number' && isFinite(ca.fit)) S.career.fit = clamp(ca.fit, 0, 100);
+      if (ca.tree && typeof ca.tree === 'object' && !Array.isArray(ca.tree)) {
+        var treeClean = {};
+        for (var tk in ca.tree) {
+          if (!Object.prototype.hasOwnProperty.call(ca.tree, tk)) continue;
+          var tv = ca.tree[tk];
+          if (typeof tv === 'number' && isFinite(tv) && tv > 0) treeClean[tk] = Math.floor(tv);
+        }
+        S.career.tree = treeClean;
+      }
+      if (ca.jobXp && typeof ca.jobXp === 'object' && !Array.isArray(ca.jobXp)) {
+        var jxClean = {};
+        for (var jk in ca.jobXp) {
+          if (!Object.prototype.hasOwnProperty.call(ca.jobXp, jk)) continue;
+          var jv = ca.jobXp[jk];
+          if (typeof jv === 'number' && isFinite(jv) && jv > 0) jxClean[jk] = Math.floor(jv);
+        }
+        S.career.jobXp = jxClean;
+      }
     }
     var sk = load(KEY.skills, null);
     if (sk && typeof sk === 'object') {
@@ -1538,7 +2168,27 @@
     if (S.career.officeUnlocked) ensureOffice();
     if (S.space === 'office' && !siteById(S.siteId)) S.space = 'home';
     S.settings.siteId = S.siteId;
+
+    /* ---- 2026-12-12 확장: 쇼핑몰 · 은행 · 세금 ---- */
+    var ml = load(KEY.mall, null);
+    if (ml && typeof ml === 'object' && !Array.isArray(ml)) {
+      var ownClean = {};
+      if (ml.own && typeof ml.own === 'object') {
+        for (var mo in ml.own) {
+          if (!Object.prototype.hasOwnProperty.call(ml.own, mo)) continue;
+          if (typeof ml.own[mo] === 'number' && ml.own[mo] > 0) ownClean[mo] = Math.floor(ml.own[mo]);
+        }
+      }
+      S.mall = { own: ownClean, sat: (typeof ml.sat === 'number' && isFinite(ml.sat)) ? clamp(ml.sat, 0, 100) : 30 };
+    }
+    var bk = load(KEY.bank, null);
+    if (bk && typeof bk === 'object' && !Array.isArray(bk)) S.bank = cleanBank(bk);
+    var tx = load(KEY.tax, null);
+    if (tx && typeof tx === 'object' && !Array.isArray(tx)) {
+      S.tax = cleanTax(tx);
+    }
     syncStaffSeats();
+    clampStats();
   })();
 
   function saveAll() {
@@ -1552,6 +2202,9 @@
     save(KEY.office, S.office);
     save(KEY.staff, { staff: S.staff, applicants: S.applicants, staffSeq: S.staffSeq, report: S.staffReport });
     save(KEY.inv, S.inv);
+    save(KEY.mall, S.mall);
+    save(KEY.bank, S.bank || bankDefault());
+    save(KEY.tax, S.tax);
     save(KEY.settings, S.settings);
     cloudTouch();   /* ☁️ 로그인 상태면 디바운스로 클라우드에도 저장 */
   }
@@ -1645,6 +2298,9 @@
       office: S.office,
       staff: { staff: S.staff, applicants: S.applicants, staffSeq: S.staffSeq, report: S.staffReport },
       inv: S.inv,
+      mall: S.mall,
+      bank: S.bank || bankDefault(),
+      tax: S.tax,
       settings: S.settings
     };
   }
@@ -1663,7 +2319,8 @@
     var pairs = [
       [KEY.stats, d.stats], [KEY.clock, d.clock], [KEY.wallet, d.wallet],
       [KEY.career, d.career], [KEY.skills, d.skills], [KEY.room, d.room],
-      [KEY.sites, d.sites], [KEY.office, d.office], [KEY.inv, d.inv]
+      [KEY.sites, d.sites], [KEY.office, d.office], [KEY.inv, d.inv],
+      [KEY.mall, d.mall], [KEY.bank, d.bank], [KEY.tax, d.tax]
     ];
     if (d.staff && typeof d.staff === 'object') {
       pairs.push([KEY.staff, {
@@ -2393,11 +3050,11 @@
   function addStat(k, v) {
     if (k === 'sleep') k = 'energy';
     if (S.stats[k] === undefined) return;
-    S.stats[k] = clamp(S.stats[k] + v, 0, NEED_MAX);
+    S.stats[k] = clamp(S.stats[k] + v, 0, needMax(k));
   }
   function clampStats() {
     ['hunger', 'energy', 'mood', 'hygiene'].forEach(function (k) {
-      S.stats[k] = clamp(S.stats[k], 0, NEED_MAX);
+      S.stats[k] = clamp(S.stats[k], 0, needMax(k));
     });
   }
   function decay(hs) {
@@ -2490,7 +3147,7 @@
     var keys = job.mastery || [];
     if (!keys.length) return 0;
     var t = 0;
-    for (var i = 0; i < keys.length; i++) t += S.skills[keys[i]] || 0;
+    for (var i = 0; i < keys.length; i++) t += skillVal(keys[i]);
     return t / keys.length;
   }
   function jobPay(job) {
@@ -2506,14 +3163,17 @@
       if (!Object.prototype.hasOwnProperty.call(sk, k)) continue;
       if ((S.skills[k] || 0) < sk[k]) return false;
     }
+    if (req.fit && fitVal() < req.fit) return false;
     return true;
   }
   function jobLocked(job) {
     return myLevel() < (job.req.level || 1) || !meetsSkills(job);
   }
   function addSkill(key, base) {
+    var mult = 1 + treeFx('skillPct') / 100;
+    if (key === 'fit') return addFit(base * mult);
     if (!SKILLS[key]) return 0;
-    var gain = base + skillFurnBonus(key);
+    var gain = (base + skillFurnBonus(key)) * mult;
     var before = S.skills[key];
     S.skills[key] = clamp(before + gain, 0, 100);
     return S.skills[key] - before;
@@ -2532,8 +3192,9 @@
 
   var pendingLevel = null;
   function gainXp(n) {
+    if (!(n > 0)) return 0;
     var before = myLevel();
-    S.career.xp += n;
+    S.career.xp += n * (1 + treeFx('xpPct') / 100);
     var after = myLevel();
     if (after > before) pendingLevel = { from: before, to: after };
     return after - before;
@@ -2728,6 +3389,8 @@
     var tr = TRAITS[st.trait];
     if (tr) f *= 1 + tr.out / 100;
     f *= 1 + staffPayPct(st) / 100;
+    f *= 1 + (staffLv(st) - 1) * 0.05;                       /* 직원 교육·레벨 */
+    f *= 1 + (siteRevPct(siteById(staffSiteId(st))) + treeFx('staffPay')) / 100;  /* 사업장 성장·특성 */
     f *= 0.6 + 0.4 * (st.cond / 100);
     f *= task.rev;
     if (!st.seat) f *= 0.5;
@@ -2741,6 +3404,21 @@
       wage += staffWageOf(S.staff[i]);
     }
     return { rev: rev, wage: wage, profit: rev - wage };
+  }
+  /* 사업장 세후 추정 (세금·유지비 포함) */
+  function teamEstimateNet(siteId) {
+    var list = siteId ? [siteById(siteId)] : S.sites;
+    var out = { rev: 0, wage: 0, upkeep: 0, vat: 0, bizTax: 0, tax: 0, profit: 0 };
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (!s) continue;
+      var est = staffTeamEstimate(s.id);
+      var n = siteStaffCount(s.id);
+      var r = bizSettle(est.rev, est.wage, n);
+      out.rev += r.rev; out.wage += r.wage; out.upkeep += r.upkeep; out.vat += r.vat;
+      out.bizTax += r.bizTax; out.tax += r.tax; out.profit += r.net;
+    }
+    return out;
   }
 
   function genApplicants(n) {
@@ -2786,9 +3464,10 @@
         rev += r1;
         wage += w1;
         var sid = staffSiteId(st) || 'none';
-        if (!per[sid]) per[sid] = { id: sid, name: siteNameOf(sid), rev: 0, wage: 0 };
+        if (!per[sid]) per[sid] = { id: sid, name: siteNameOf(sid), rev: 0, wage: 0, staffDays: 0 };
         per[sid].rev += r1;
         per[sid].wage += w1;
+        per[sid].staffDays += 1;
         if (task.rev <= 0) rest++;
         st.cond = clamp(st.cond + task.cond + (tr.cond || 0) + Math.round(staffCondBonus(st) * 0.25), 0, 100);
         if (task.xp) xp += task.xp;
@@ -2798,7 +3477,30 @@
         }
       }
     }
-    var profit = rev - wage;
+    /* 사업장별 간략 세금 정산: 매출 − 인건비 − 유지비 − 부가세 − 사업소득세 = 세후 순수익 */
+    var perSites = [];
+    var totalUpkeep = 0, totalVat = 0, totalBizTax = 0, totalTax = 0, netProfit = 0;
+    for (var pk in per) {
+      if (!Object.prototype.hasOwnProperty.call(per, pk)) continue;
+      var p = per[pk];
+      var staffN = Math.max(1, Math.round(p.staffDays / days));
+      var stl = bizSettle(p.rev, p.wage, staffN);
+      p.upkeep = stl.upkeep;
+      p.vat = stl.vat;
+      p.bizIncome = stl.bizIncome;
+      p.bizLocal = stl.bizLocal;
+      p.bizTax = stl.bizTax;
+      p.tax = stl.tax;
+      p.gross = stl.gross;
+      p.profit = stl.net;
+      totalUpkeep += p.upkeep;
+      totalVat += p.vat;
+      totalBizTax += p.bizTax;
+      totalTax += p.tax;
+      netProfit += p.profit;
+      perSites.push(p);
+    }
+    var profit = netProfit;
     var short = false;
     if (S.wallet.money + profit < 0) {
       short = true;
@@ -2807,18 +3509,19 @@
     } else {
       S.wallet.money += profit;
     }
+    if (totalTax > 0) {
+      if (!S.tax || typeof S.tax !== 'object') S.tax = { last: null, slips: [], paid: { income: 0, biz: 0 } };
+      if (!S.tax.paid) S.tax.paid = { income: 0, biz: 0 };
+      S.tax.paid.biz = (S.tax.paid.biz || 0) + totalTax;
+    }
     if (xp) gainXp(xp);
     for (var k in skills) {
       if (Object.prototype.hasOwnProperty.call(skills, k)) addSkill(k, skills[k]);
     }
-    var perSites = [];
-    for (var pk in per) {
-      if (!Object.prototype.hasOwnProperty.call(per, pk)) continue;
-      per[pk].profit = per[pk].rev - per[pk].wage;
-      perSites.push(per[pk]);
-    }
     S.staffReport = {
-      day: S.clock.day, days: days, rev: rev, wage: wage, profit: profit,
+      day: S.clock.day, days: days, rev: rev, wage: wage,
+      upkeep: totalUpkeep, vat: totalVat, bizTax: totalBizTax, tax: totalTax,
+      gross: rev - wage, profit: profit,
       short: short, rest: rest, xp: xp, skills: skills, sites: perSites
     };
     S.applicants = genApplicants(3);
@@ -2857,7 +3560,7 @@
     openModal({
       badge: role.icon,
       title: '고용 · ' + a.name,
-      body: '<b>' + role.name + '</b> · ' + SKILLS[role.skill].short + ' ' + a.skill + '<br>' +
+      body: '<b>' + role.name + '</b> · ' + skillShort(role.skill) + ' ' + a.skill + '<br>' +
         '특기 · ' + tr.name + ' (매출 ' + (tr.out >= 0 ? '+' : '') + tr.out + '%)<br>' +
         '고용비 <b>' + won(a.hire) + '</b> · 일급 <b>' + won(Math.round(a.wage * (1 - staffWageCut() / 100))) + '</b><br>' +
         '소속 <b>' + siteNameOf(sid) + '</b> · 정원 ' + siteStaffCount(sid) + ' / ' + cap + '<br>' +
@@ -3291,21 +3994,24 @@
   function signedWon(n) { return (n >= 0 ? '+' : '') + won(n); }
 
   function profitModel() {
-    var est = staffTeamEstimate();
-    var rep = S.staffReport;
     var sid = activeSiteId();
-    var siteEst = sid ? staffTeamEstimate(sid) : { rev: 0, wage: 0, profit: 0 };
+    var all = teamEstimateNet(null);
+    var site = sid ? teamEstimateNet(sid) : { rev: 0, wage: 0, upkeep: 0, tax: 0, profit: 0 };
+    var rep = S.staffReport;
     return {
       show: officeUnlocked(),
-      rev: est.rev,
-      wage: est.wage,
-      profit: est.profit,
+      rev: all.rev,
+      wage: all.wage,
+      upkeep: all.upkeep,
+      tax: all.tax,
+      profit: all.profit,
       siteId: sid,
       siteName: sid ? siteNameOf(sid) : '',
       siteCount: S.sites.length,
-      siteRev: siteEst.rev,
-      siteWage: siteEst.wage,
-      siteProfit: siteEst.profit,
+      siteRev: site.rev,
+      siteWage: site.wage,
+      siteTax: site.tax,
+      siteProfit: site.profit,
       report: rep || null,
       reportProfit: rep ? rep.profit : null
     };
@@ -3313,6 +4019,8 @@
 
   function profitSubText(m) {
     var t = '매출 ' + won(m.rev) + ' − 일급 ' + won(m.wage);
+    if (m.upkeep) t += ' − 유지비 ' + won(m.upkeep);
+    if (m.tax) t += ' − 세금 ' + won(m.tax);
     if (m.reportProfit !== null && m.reportProfit !== undefined) {
       t += ' · 최근 정산 ' + signedWon(m.reportProfit);
     } else {
@@ -3817,6 +4525,28 @@
         cream: dark ? ['#514a56', '#413a45', '#37313a'] : ['#faf7fa', '#e9e2e8', '#dbd4da'],
         accent: '#b07aa8'
       };
+    }
+    if (tone === 'retail') {
+      var pr = officePal();
+      pr.accent = '#5f9e7f';
+      pr.wallL = dark ? '#26302b' : '#e8f1ea';
+      pr.wallL2 = dark ? '#1f2723' : '#d7e5db';
+      pr.wallR = dark ? '#232b27' : '#e1ece5';
+      pr.floorA = dark ? '#3a443e' : '#cfdcd4';
+      pr.floorB = dark ? '#333c37' : '#c3d2c9';
+      pr.door = dark ? '#3b4a41' : '#9db7a8';
+      return pr;
+    }
+    if (tone === 'factory') {
+      var pf = officePal();
+      pf.accent = '#6b8f9b';
+      pf.wallL = dark ? '#2a2e33' : '#e6eaee';
+      pf.wallL2 = dark ? '#22262a' : '#d6dbe1';
+      pf.wallR = dark ? '#252a2e' : '#dfe4e9';
+      pf.floorA = dark ? '#3c4147' : '#c8ced5';
+      pf.floorB = dark ? '#34393e' : '#bcc3cb';
+      pf.door = dark ? '#3a4046' : '#8e99a3';
+      return pf;
     }
     return officePal();
   }
@@ -4736,6 +5466,23 @@
     return out;
   }
 
+  function drawGenericItem(ix, iy, P, id) {
+    var it = FURN[id];
+    if (!it) return;
+    var c = P.cream || ['#fdf6ec', '#e8d5bd', '#d9c2a6'];
+    boxAt(ix, iy, 0.62, 0.34, c, 0);
+    facePatch(ix, iy, 0.62, 0.34, 0.14, 0.12, 0.48, 0.5, P.accent || '#e07a3f', 0);
+    if (ctx.fillText) {
+      var p = pt(ix + 0.5, iy + 0.5);
+      ctx.save();
+      ctx.font = '16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#3a2b24';
+      ctx.fillText(it.icon || '📦', p.x, p.y - 14);
+      ctx.restore();
+    }
+  }
+
   var DRAW = {
     bed: drawBed, desk: drawDesk, sofa: drawSofa, table: drawTable,
     bookshelf: drawBookshelf, fridge: drawFridge, tv: drawTv,
@@ -4746,7 +5493,15 @@
     exec_desk: drawDesk, work_desk: drawDualDesk, meeting_table: drawMeetingTable,
     team_whiteboard: drawWhiteboard, office_coffee: drawEspressoBar, cafe_table: drawTable,
     server_wall: drawServerRack, copier: drawFridge, reception_counter: drawCounter,
-    office_plant: drawPlant
+    office_plant: drawPlant,
+    yoga_mat: drawRug, gym_rack: drawServerRack, treadmill: drawDesk, recovery_bed: drawBed,
+    styling_chair: drawDesk, beauty_mirror: drawMirror, beauty_trolley: drawDesk,
+    dryer_station: drawCounter, washing_basin: drawCounter,
+    retail_shelf: drawBookshelf, pos_counter: drawCounter, warehouse_rack: drawBigBookshelf,
+    workbench: drawTable, conveyor: drawTable, robot_arm: drawServerRack, qa_station: drawDesk,
+    bank_desk: drawCounter, safe: drawFridge, atm: drawCounter, bank_server: drawServerRack,
+    training_room: drawTable, marketing_banner: drawWhiteboard, quality_board: drawWhiteboard,
+    lounge: drawSofa, showroom: drawCounter
   };
 
   /* =========================================================
@@ -4941,6 +5696,7 @@
       else {
         var fn = DRAW[it.id];
         if (fn) fn(it.x, it.y, P);
+        else drawGenericItem(it.x, it.y, P, it.id);
       }
     }
 
@@ -5142,6 +5898,7 @@
     var msg = cfg.run ? (cfg.run() || '') : '';
     var days = S.clock.day - dayBefore;
     var settle = days > 0 ? settleStaff(days) : null;
+    if (days > 0) dayExtras(days);   /* 은행 이자·시장·복지·홍보·평판·쇼핑몰 만족도 */
     clampStats();
     busy = false;
     updateHUD();
@@ -5197,24 +5954,39 @@
       hours: job.hours, pose: job.pose || 'sit', bubble: job.bubble,
       spot: jobSpot(job),
       run: function () {
-        var pay = jobPay(job);
+        var pay = workPay(job);
         var mastery = jobMastery(job);
         var fp = jobFurnPct(job);
-        S.wallet.money += pay;
-        addStat('energy', -job.energy);
+        S.wallet.money += pay.net;
+        addStat('energy', -job.energy * (1 - Math.min(50, treeFx('workEnergyCut')) / 100));
         addStat('mood', -job.mood);
         addStat('hunger', -10);
         addStat('hygiene', -5);
         var sg = 0;
         if (job.gain) sg = addSkill(job.gain.skill, job.gain.n);
         gainXp(job.xp);
-        float('+' + won(pay), 'money');
+        addJobXp(job.id, job.xp);
+        var slip = {
+          day: S.clock.day, jobId: job.id, jobName: job.name,
+          base: pay.base, jobLv: pay.jobLv, jobLvBonus: pay.jobLvBonus,
+          treeBonus: pay.treeBonus, mallBonus: pay.mallBonus,
+          gross: pay.gross, slip: pay.slip, net: pay.net
+        };
+        if (!S.tax || typeof S.tax !== 'object') S.tax = { last: null, slips: [], paid: { income: 0, biz: 0 } };
+        if (!S.tax.paid) S.tax.paid = { income: 0, biz: 0 };
+        S.tax.paid.income = (S.tax.paid.income || 0) + pay.slip.total;
+        S.tax.last = slip;
+        S.tax.slips.push(slip);
+        while (S.tax.slips.length > 10) S.tax.slips.shift();
+        float('+' + won(pay.net), 'money');
         sfx('coin');
         var extra = [];
         if (mastery > 0) extra.push('숙련 +' + Math.round(mastery * 0.6) + '%');
         if (fp > 0) extra.push('장비 +' + fp + '%');
-        if (sg > 0) extra.push(SKILLS[job.gain.skill].short + ' +' + Math.round(sg));
-        return job.name + ' · ' + won(pay) + ' 벌었어요' + (extra.length ? ' (' + extra.join(' · ') + ')' : '');
+        if (pay.jobLv > 1) extra.push('직업 Lv.' + pay.jobLv);
+        if (sg > 0) extra.push(skillShort(job.gain.skill) + ' +' + Math.round(sg));
+        return job.name + ' · 실수령 ' + won(pay.net) + ' (세금 ' + won(pay.slip.total) + ' 원천징수)' +
+          (extra.length ? ' (' + extra.join(' · ') + ')' : '');
       }
     });
   }
@@ -5293,6 +6065,30 @@
         gainXp(5);
         sfx('ok');
         return '동네를 한 바퀴 돌고 왔어요 · 기분이 맑아졌어요';
+      }
+    });
+  }
+
+  function exerciseSpot() {
+    return spotNear('gym_rack', 0, 0.6) || spotNear('treadmill', 0, 0.6) ||
+      spotNear('yoga_mat', 0, 0.5) || doorSpot();
+  }
+
+  function doExercise() {
+    if (S.stats.energy < 12) { toast('체력이 부족해 운동하기 힘들어요. 먼저 쉬어요'); sfx('no'); return; }
+    runAction({
+      hours: 1.5, pose: 'stand', bubble: '💪', spot: exerciseSpot(),
+      run: function () {
+        var gain = 3 + treeFx('fitGain') + fitFurnBonus();
+        var g = addFit(gain);
+        addStat('energy', -14);
+        addStat('mood', 6);
+        addStat('hunger', -6);
+        addStat('hygiene', -8);
+        gainXp(8);
+        sfx('ok');
+        float('💪', 'money');
+        return '운동 완료 · 운동 능력 +' + Math.round(g) + ' → 최대 체력 ' + needMax('energy') + ' · 수면 ' + sleepHours() + '시간';
       }
     });
   }
@@ -5496,17 +6292,21 @@
     }
     var list = unlocksBetween(from, to);
     if (list.length) {
-      body += '<b>새로 열린 것</b><br>' + list.join(' · ');
+      body += '<b>새로 열린 것</b><br>' + list.join(' · ') + '<br><br>';
     } else {
-      body += '스킬을 더 연습하고 일해서 다음 레벨을 노려 보세요.';
+      body += '스킬을 더 연습하고 일해서 다음 레벨을 노려 보세요.<br><br>';
     }
+    body += '🌳 <b>특성 포인트 ' + treePoints() + 'p</b>를 받았어요. 능력치 트리에서 신체·커리어·재테크 방향으로 찍어 보세요.';
     sfx('level');
     openModal({
       badge: '🏅',
       title: 'Lv.' + to + ' 달성!',
       body: body,
       kind: 'notice',
-      actions: [{ label: '좋아요', kind: 'primary' }]
+      actions: [
+        { label: '🌳 특성 트리 열기', kind: 'primary', run: function () { setTimeout(openTree, 220); } },
+        { label: '나중에' }
+      ]
     });
   }
 
@@ -5549,9 +6349,18 @@
       if (!Object.prototype.hasOwnProperty.call(sk, k)) continue;
       any = true;
       var ok = (S.skills[k] || 0) >= sk[k];
-      html += '<span class="req ' + (ok ? 'ok' : 'bad') + '">' + SKILLS[k].icon + ' ' + sk[k] + '</span>';
+      html += '<span class="req ' + (ok ? 'ok' : 'bad') + '">' + skillIcon(k) + ' ' + sk[k] + '</span>';
     }
-    if (!any && lvNeed <= 1) html += '<span class="req none">조건 없음</span>';
+    if (job.req.fit) {
+      any = true;
+      html += '<span class="req ' + (fitVal() >= job.req.fit ? 'ok' : 'bad') + '">' + FIT.icon + ' ' + job.req.fit + '</span>';
+    }
+    if (!any && lvNeed <= 1 && !job.prev) html += '<span class="req none">조건 없음</span>';
+    if (job.prev && job.reqJobLv) {
+      var pj = JOBS[job.prev];
+      var pl = jobLevel(job.prev);
+      html += '<span class="req ' + (pl >= job.reqJobLv ? 'ok' : 'bad') + '">🔗 ' + (pj ? pj.short : job.prev) + ' Lv.' + job.reqJobLv + '</span>';
+    }
     return html;
   }
 
@@ -5562,7 +6371,12 @@
     var sk = job.req.skills || {};
     for (var k in sk) {
       if (!Object.prototype.hasOwnProperty.call(sk, k)) continue;
-      if ((S.skills[k] || 0) < sk[k]) out.push(SKILLS[k].short + ' ' + sk[k]);
+      if ((S.skills[k] || 0) < sk[k]) out.push(skillShort(k) + ' ' + sk[k]);
+    }
+    if (job.req.fit && fitVal() < job.req.fit) out.push('운동 ' + job.req.fit);
+    if (job.prev && job.reqJobLv && jobLevel(job.prev) < job.reqJobLv) {
+      var pj = JOBS[job.prev];
+      out.push((pj ? pj.short : job.prev) + ' Lv.' + job.reqJobLv);
     }
     return out.length ? ('아직 조건이 부족해요 · ' + out.join(' · ')) : '아직 조건이 부족해요';
   }
@@ -5571,12 +6385,20 @@
     var job = JOBS[id];
     if (!job) return;
     if (S.career.job === id) { toast('지금 하고 있는 일이에요'); return; }
+    var tierLock = jobTierLock(job);
+    if (tierLock) { toast('🔗 상위 전직 조건 · ' + tierLock); sfx('no'); return; }
     if (jobLocked(job)) { toast(jobLockReason(job)); sfx('no'); return; }
     var isBiz = job.kind === '사업';
     var site = isBiz ? siteForJob(id) : null;
-    var body = '한 번 일하면 <b>' + won(jobPay(job)) + '</b> · ' + job.hours + '시간<br>' +
+    var pd = jobPayDetail(job);
+    var body = '한 번 일하면 <b>실수령 ' + won(pd.net) + '</b> (총액 ' + won(pd.gross) + ' · 세금 ' + won(pd.slip.total) + ')<br>' +
+      '직급 <b>' + jobRank(job.id) + '</b> · 직업 Lv.' + pd.jobLv + ' · ' + job.hours + '시간<br>' +
       '체력 -' + job.energy + ' · 기분 -' + job.mood + ' · 경력 +' + job.xp + '<br>' +
       '<span style="font-size:10.5px">' + job.note + '</span>';
+    if (job.prev) {
+      var pj = JOBS[job.prev];
+      body += '<br><span style="font-size:10.5px">🔗 ' + (pj ? pj.short : job.prev) + ' Lv.' + (job.reqJobLv || 2) + ' 이상 → 지원 가능</span>';
+    }
     if (isBiz && site) {
       var idx = siteIndex(site) + 1;
       body += '<br><br>🏢 <b>사무실' + idx + ' · ' + siteNameOf(site.id) + '</b>을 이미 보유하고 있어요.<br>' +
@@ -5656,29 +6478,26 @@
   function buy(id) {
     var it = FURN[id];
     if (!it) return;
-    if (it.office && !officeUnlocked()) {
-      toast('사무실 가구는 창업 후에 살 수 있어요');
+    var lk = furnLock(it);
+    if (lk) {
+      toast(it.name + ' · ' + (lk === '창업 후' ? '창업하면 살 수 있어요' : (lk + ' 조건이 필요해요')));
       sfx('no');
       return;
     }
-    var needLv = it.reqLv || 1;
-    if (myLevel() < needLv) {
-      toast(it.name + '은(는) Lv.' + needLv + '부터 살 수 있어요');
+    var price = shopPriceOf(id);
+    if (S.wallet.money < price) {
+      toast('잔액이 부족해요. ' + won(price - S.wallet.money) + ' 더 필요해요');
       sfx('no');
       return;
     }
-    if (S.wallet.money < it.price) {
-      toast('잔액이 부족해요. ' + won(it.price - S.wallet.money) + ' 더 필요해요');
-      sfx('no');
-      return;
-    }
-    S.wallet.money -= it.price;
+    S.wallet.money -= price;
     S.inv[id] = (S.inv[id] || 0) + 1;
     updateHUD();
     renderPanes();
     saveAll();
     sfx('coin');
-    toast(it.name + ' 구매 완료! 꾸미기에서 [놓기]를 눌러 배치하세요');
+    var off = it.price - price;
+    toast(it.name + ' 구매 완료!' + (off > 0 ? ' (직업 할인 -' + won(off) + ')' : '') + ' 꾸미기에서 [놓기]를 눌러 배치하세요');
   }
 
   var heldItem = null;
@@ -5775,7 +6594,7 @@
     var parts = [];
     if (it.fx && Object.keys(it.fx).length) parts.push(fxText(it.fx));
     if (it.sk) {
-      for (var k in it.sk) parts.push(SKILLS[k].short + ' 습득 +' + it.sk[k]);
+      for (var k in it.sk) parts.push(skillShort(k) + ' 습득 +' + it.sk[k]);
     }
     if (it.jobs) parts.push(jobListText(it.jobs) + ' +' + it.jobsPct + '%');
     if (it.seats) parts.push('직원 자리 +' + it.seats + (it.office ? '' : ' (사무실에 놓으면)'));
@@ -5794,6 +6613,7 @@
   var decoMode = false;
   var currentTab = 'life';
   var shopFilter = 'all';
+  var mallFilter = 'all';
 
   function setTab(name) {
     currentTab = name;
@@ -5918,11 +6738,12 @@
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute('data-need');
       var v = Math.round(S.stats[key]);
+      var mx = needMax(key);
       var num = nodes[i].querySelector('.num');
       var fill = nodes[i].querySelector('.bar i');
-      num.textContent = String(v);
-      fill.style.width = clamp(v, 0, 100) + '%';
-      fill.style.background = needColor(v);
+      num.textContent = String(v) + (mx > NEED_MAX ? '/' + mx : '');
+      fill.style.width = clamp((v / mx) * 100, 0, 100) + '%';
+      fill.style.background = needColor((v / mx) * 100);
       nodes[i].classList.toggle('low', v < 30);
     }
     updateProfitBar();
@@ -5983,26 +6804,35 @@
 
     /* 일하기 */
     var job = currentJob();
-    var pay = jobPay(job);
+    var pd = jobPayDetail(job);
     var mastery = jobMastery(job);
     var fp = jobFurnPct(job);
-    html += '<div class="sec-title">💼 오늘의 일</div>' +
+    html += '<div class="sec-title">💼 오늘의 일 <span class="hint">' + jobRank(job.id) + ' · 직업 Lv.' + pd.jobLv + '</span></div>' +
       '<div class="card"><div class="card-head">' +
       '<div class="ico-box">' + job.icon + '</div>' +
       '<div class="card-tt"><b>' + job.name + '</b><span>' + job.note + '</span></div>' +
       '<button class="btn primary" data-do="work">일하기</button>' +
       '</div><div class="effects">' +
-      '<span class="fx money">💰 +' + won(pay) + '</span>' +
+      '<span class="fx money">💰 실수령 +' + won(pd.net) + '</span>' +
+      '<span class="fx">세전 ' + won(pd.gross) + ' · 세금 ' + won(pd.slip.total) + '</span>' +
       '<span class="fx">' + job.hours + '시간</span>' +
-      '<span class="fx bad">⚡ -' + job.energy + '</span>' +
+      '<span class="fx bad">⚡ -' + Math.round(job.energy * (1 - Math.min(50, treeFx('workEnergyCut')) / 100)) + '</span>' +
       (mastery > 0 ? '<span class="fx good">숙련 +' + Math.round(mastery * 0.6) + '%</span>' : '') +
       (fp > 0 ? '<span class="fx good">장비 +' + fp + '%</span>' : '') +
       '<span class="fx good">경력 +' + job.xp + '</span>' +
       '</div><div class="mini-link">' +
+      '<button class="linkbtn" data-do="paySlip">🧾 급여·세금 명세 ›</button> ' +
       (isBusinessJob(job) && officeUnlocked()
         ? '<button class="linkbtn" data-do="space" data-kind="office">🏢 ' + escHtml(siteNameOf(activeSiteId())) + ' ›</button> <button class="linkbtn" data-do="tab" data-kind="staff">👥 직원 관리 ›</button>'
         : '<button class="linkbtn" data-do="tab" data-kind="career">직업·창업 둘러보기 ›</button>') +
       '</div></div>';
+
+    /* 직업 복지 */
+    var perk = jobPerk(S.career.job);
+    if (perk) {
+      html += '<div class="perkbanner">' + perk.icon + ' <b>' + perk.name + '</b> · ' + (perk.note || '') +
+        '<br><span style="color:var(--ink2)">직업 Lv.' + jobLevel(S.career.job) + ' ' + jobRank(S.career.job) + ' — 레벨이 오르면 급여·복지가 강화돼요</span></div>';
+    }
 
     /* 끼니 */
     html += '<div class="sec-title">🍚 끼니</div><div class="opts">';
@@ -6015,10 +6845,21 @@
 
     /* 휴식 */
     html += '<div class="sec-title">🛁 휴식·위생</div><div class="opts three">' +
-      tile({ do: 'sleep', lv: 1, title: '🛏️ 잠자기', sub: '7시간 · ⚡ +' + (58 + sumFx('sleep')) }) +
+      tile({ do: 'sleep', lv: 1, title: '🛏️ 잠자기', sub: sleepHours() + '시간 · ⚡ +' + (sleepRecover() + sumFx('sleep')) + ' / ' + needMax('energy') }) +
       tile({ do: 'shower', lv: 1, title: '🚿 샤워', sub: '1시간 · 🧼 +' + (48 + sumFx('hygiene')) }) +
       tile({ do: 'walk', lv: 1, title: '🚶 산책', sub: '1시간 · 😊 +12' }) +
       '</div>';
+
+    /* 운동 */
+    html += '<div class="sec-title">💪 운동 <span class="hint">운동 능력 → 최대 체력·수면</span></div>' +
+      '<div class="card"><div class="card-head">' +
+      '<div class="ico-box">💪</div>' +
+      '<div class="card-tt"><b>운동 능력 ' + Math.round(fitVal()) + ' / 100</b><span>최대 체력 ' + needMax('energy') + ' · 수면 ' + sleepHours() + '시간 · 회복 +' + sleepRecover() + '</span></div>' +
+      '<button class="btn ' + (S.stats.energy < 12 ? 'dim' : 'soft') + '" data-do="exercise">운동하기</button>' +
+      '</div><div class="effects">' +
+      '<span class="fx good">운동 +' + (3 + treeFx('fitGain') + fitFurnBonus()) + '</span>' +
+      '<span class="fx bad">⚡ -14</span><span class="fx good">😊 +6</span><span class="fx good">경력 +8</span>' +
+      '</div><div class="mini-link"><button class="linkbtn" data-do="tab" data-kind="shop">운동 장비 보기 ›</button></div></div>';
 
     /* 취미 */
     html += '<div class="sec-title">🎮 취미 <span class="hint">레벨이 오르면 여행까지</span></div><div class="opts">';
@@ -6070,35 +6911,55 @@
         '<div class="sinfo"><div class="sline"><b>' + sk.name + '</b><span>' + v + ' / 100 · ' + skillTier(v) + '</span></div>' +
         '<div class="sbar"><i style="width:' + v + '%;background:' + sk.color + '"></i></div></div></div>';
     }
+    html += '<div class="skrow"><div class="sic">' + FIT.icon + '</div>' +
+      '<div class="sinfo"><div class="sline"><b>' + FIT.name + '</b><span>' + Math.round(fitVal()) + ' / 100 · 최대 체력 ' + needMax('energy') + ' · 수면 ' + sleepHours() + '시간</span></div>' +
+      '<div class="sbar"><i style="width:' + Math.round(fitVal()) + '%;background:' + FIT.color + '"></i></div></div></div>';
+
+    /* 능력치 트리 */
+    html += '<div class="treepoints" data-do="tree" style="cursor:pointer">🌳 능력치 트리 <span style="font-weight:700;font-size:10px;color:var(--ink2)">신체·커리어·재테크 분기</span><b>' + treePoints() + 'p ›</b></div>';
+
+    /* 직업 계열 트리 (1차 → 2차 → 3차) */
+    html += '<div class="sec-title">🌿 직업 계열 트리 <span class="hint">1차 → 2차 → 3차 전직</span></div>' + jobTreeHtml() +
+      '<p class="muted" style="margin:2px 2px 8px">같은 직업으로 일하면 그 직업의 <b>경험치·직급</b>이 오르고, 연결된 상위 직업의 <b>직업 Lv.</b> 조건을 채우면 승진·전직할 수 있어요.</p>';
 
     html += '<div class="sec-title">💼 직업 · 창업 <span class="hint">조건을 채우면 언제든</span></div>';
     if (officeUnlocked()) {
-      var oest = staffTeamEstimate();
+      var oest = teamEstimateNet(null);
       var siteNames = [];
       for (var si2 = 0; si2 < S.sites.length; si2++) siteNames.push(siteChipLabel(S.sites[si2]));
       html += '<div class="card" style="margin-bottom:8px"><div class="card-head">' +
-        '<div class="ico-box">🏢</div><div class="card-tt"><b>사업장 ' + S.sites.length + '곳 운영 중</b><span>직원 ' + S.staff.length + '명 · 하루 예상 ' +
-        (oest.profit >= 0 ? '+' : '') + won(oest.profit) + '</span>' +
+        '<div class="ico-box">🏢</div><div class="card-tt"><b>사업장 ' + S.sites.length + '곳 운영 중</b><span>직원 ' + S.staff.length + '명 · 하루 예상(세후) ' +
+        (oest.profit >= 0 ? '+' : '') + won(oest.profit) + ' · 세금 ' + won(oest.tax) + '</span>' +
         (S.sites.length ? '<span style="font-size:9.5px">' + siteNames.join(' · ') + '</span>' : '') +
         '</div>' +
         '<button class="btn soft" data-do="tab" data-kind="staff">직원</button></div></div>';
     }
+    var hidden = hiddenJobCount();
     for (var j = 0; j < JOB_ORDER.length; j++) {
       var job = JOBS[JOB_ORDER[j]];
+      if (!jobVisible(job)) continue;
       var cur = S.career.job === job.id;
       var locked = jobLocked(job);
+      var tierLock = jobTierLock(job);
       var ownedSite = job.kind === '사업' ? siteForJob(job.id) : null;
+      var jl = jobLevel(job.id);
+      var pd = jobPayDetail(job);
       html += '<div class="jcard' + (cur ? ' cur' : '') + '">' +
         '<div class="jtop"><span class="jico">' + job.icon + '</span>' +
-        '<div class="jtt"><b>' + job.name + '</b><span>' + job.kind + ' · ' + job.hours + '시간 · ' + job.note +
+        '<div class="jtt"><b>' + job.name +
+        (job.tier ? ' <span class="gradepill">T' + job.tier + '</span>' : '') +
+        '</b><span>' + job.kind + ' · 직급 ' + jobRank(job.id) + ' (Lv.' + jl + ') · ' + job.hours + '시간 · ' + job.note +
         (ownedSite ? ' · 🏢 사무실' + (siteIndex(ownedSite) + 1) : '') + '</span></div>' +
-        '<span class="jpay">' + won(jobPay(job)) + '<em>' + (jobMastery(job) > 0 ? '숙련 +' + Math.round(jobMastery(job) * 0.6) + '%' : '기본 급여') + '</em></span></div>' +
+        '<span class="jpay">' + won(pd.net) + '<em>실수령 · 총 ' + won(pd.gross) + '</em></span></div>' +
         '<div class="jfoot"><div class="reqchips">' + reqChips(job) + '</div>' +
         (cur
           ? '<span class="curtag">근무 중</span>'
-          : '<button class="btn sm ' + (locked ? 'dim' : 'primary') + '" data-do="job" data-id="' + job.id + '">' +
-            (locked ? '🔒 잠금' : (job.kind === '사업' ? (ownedSite ? '사업장 가기' : '창업') : '전직')) + '</button>') +
+          : '<button class="btn sm ' + ((locked || tierLock) ? 'dim' : 'primary') + '" data-do="job" data-id="' + job.id + '">' +
+            ((locked || tierLock) ? '🔒 잠금' : (job.kind === '사업' ? (ownedSite ? '사업장 가기' : '창업') : (job.prev ? '승진 전직' : '전직'))) + '</button>') +
         '</div></div>';
+    }
+    if (hidden) {
+      html += '<div class="tip">🔒 <b>Lv.' + (myLevel() + 3) + '</b>에 더 큰 직업 ' + hidden + '개가 열려요.</div>';
     }
     html += '<p class="muted" style="margin:10px 2px 0">직업마다 수입·체력 소모·말풍선이 달라요. 숙련 스킬과 전용 장비가 수입을 더 올려 줍니다. <b>다른 사업으로 창업하면 사업장이 하나 더 생겨요.</b></p>';
     return html;
@@ -6139,15 +7000,26 @@
     html += '</div>';
 
     var lv = myLevel();
+    var perk = jobPerk(S.career.job);
+    if (perk && perk.shop) {
+      var pcat = '';
+      for (var pc = 0; pc < CATS.length; pc++) { if (CATS[pc].id === perk.shop.cat) pcat = CATS[pc].name; }
+      html += '<div class="perkbanner">' + perk.icon + ' <b>' + perk.name + '</b> · ' + pcat + ' 장비 <b>' + perk.shop.pct + '% 할인</b>' +
+        (treeFx('discount') ? ' + 협상력 ' + treeFx('discount') + '%' : '') + '</div>';
+    }
+    var hidden = shopHiddenCount();
     html += '<div class="shop-grid">';
     for (var i = 0; i < SHOP_ORDER.length; i++) {
       var id = SHOP_ORDER[i];
       var it = FURN[id];
       if (shopFilter !== 'all' && it.cat !== shopFilter) continue;
+      if (!shopVisible(it)) continue;           /* 단계적 해금: 너무 높은 장비는 숨기기 */
       var free = freeOf(id);
-      var canBuy = S.wallet.money >= it.price;
+      var price = shopPriceOf(id);
+      var canBuy = S.wallet.money >= price;
+      var lock = furnLock(it);
       var lvLocked = (it.reqLv || 1) > lv;
-      var offLocked = !!it.office && !officeUnlocked();
+      var pct = shopDiscountPct(it.cat);
       var catName = '';
       for (var q = 0; q < CATS.length; q++) { if (CATS[q].id === it.cat) catName = CATS[q].name; }
       html += '<div class="shop-card">' +
@@ -6155,18 +7027,22 @@
         '<div class="ico-box">' + it.icon + '</div>' +
         '<div class="sname">' + it.name + '</div>' +
         '<div class="tagrow"><span class="tag ' + it.cat + '">' + catName + '</span>' +
-        (it.reqLv ? '<span class="tag">Lv.' + it.reqLv + '</span>' : '') + '</div>' +
+        (it.reqLv ? '<span class="tag">Lv.' + it.reqLv + '</span>' : '') +
+        (it.reqGrade ? '<span class="tag">등급 ' + it.reqGrade + '</span>' : '') +
+        (it.reqJob ? '<span class="tag">' + (JOBS[it.reqJob.id] ? JOBS[it.reqJob.id].short : '직업') + ' Lv.' + it.reqJob.lv + '</span>' : '') +
+        '</div>' +
         '<div class="sfx">' + furnEffects(it) + '</div>' +
-        '<div class="sprice">' + (it.price > 0 ? won(it.price) : '기본 제공') + '</div>' +
+        '<div class="sprice">' + (it.price > 0 ? won(price) + (pct ? ' <span style="color:var(--mint);font-size:8.5px">-' + Math.min(70, pct) + '%</span>' : '') : '기본 제공') + '</div>' +
         (free > 0
           ? '<button class="btn soft" data-do="place" data-id="' + id + '">' + (S.space === 'office' ? '이 사업장에 놓기' : (it.office ? '사업장에 놓기' : '방에 놓기')) + '</button>'
           : (it.price <= 0
             ? '<span class="btn dim" style="display:block">기본 가구</span>'
-            : '<button class="btn' + ((lvLocked || offLocked) ? ' dim' : (canBuy ? ' primary' : ' dim')) + '" data-do="buy" data-id="' + id + '" data-lv="' + (it.reqLv || 1) + '">' +
-              (offLocked ? '🔒 창업 후' : (lvLocked ? '🔒 Lv.' + it.reqLv : '구매')) + '</button>')) +
+            : '<button class="btn' + (lock ? ' dim' : (canBuy ? ' primary' : ' dim')) + '" data-do="buy" data-id="' + id + '" data-lv="' + (it.reqLv || 1) + '">' +
+              (lock ? ('🔒 ' + lock) : (lvLocked ? '🔒 Lv.' + it.reqLv : '구매')) + '</button>')) +
         '</div>';
     }
     html += '</div>';
+    if (hidden) html += '<div class="tip">🔒 <b>Lv.' + (lv + 3) + '</b>에 더 좋은 장비 ' + hidden + '종이 열려요.</div>';
     html += '<p class="muted" style="margin:10px 2px 0">전용 장비는 해당 스킬 습득과 직업 수입을 함께 올려 줍니다. 가구는 여러 개 살 수 있어요.</p>';
     return html;
   }
@@ -6252,18 +7128,48 @@
         '<button class="btn sm primary" data-do="seatAll">바로 배정하기</button></div>';
     }
     html += '<div class="lvcard">' +
-      '<div class="lvhead"><b>🏢 ' + escHtml(siteNameOf(sid)) + ' 운영</b><span>정원 ' + here + ' / ' + cap + '</span></div>' +
+      '<div class="lvhead"><b>🏢 ' + escHtml(siteNameOf(sid)) + ' 운영 <span class="gradepill">등급 ' + siteGrade(activeSite()) + '</span></b><span>정원 ' + here + ' / ' + cap + '</span></div>' +
       '<div class="xpbig"><i style="width:' + (cap ? Math.min(100, (here / cap) * 100).toFixed(0) : 0) + '%"></i></div>' +
       '<div class="lvsub">이 사업장 하루 예상 <b>' + (siteEst.profit >= 0 ? '+' : '') + won(siteEst.profit) + '</b> · 매출 ' + won(siteEst.rev) + ' − 일급 ' + won(siteEst.wage) +
       (S.sites.length > 1 ? '<br>전체 ' + S.sites.length + '사업장 합산 <b>' + (est.profit >= 0 ? '+' : '') + won(est.profit) + '</b> · 매출 ' + won(est.rev) + ' − 일급 ' + won(est.wage) : '') +
-      '<br>일이 끝나 하루가 바뀔 때 <b>모든 사업장</b>의 직원 매출과 일급이 함께 정산돼요.</div>' +
+      '<br>평판 <b>' + Math.round(siteRep(activeSite())) + '</b> · 사업장 보정 <b>' + (function () { var v = siteRevPct(activeSite()); return (v >= 0 ? '+' : '') + Math.round(v) + '%'; })() + '</b>' +
+      (siteBoostPct(activeSite()) ? ' · 📣 홍보 ' + siteBoostPct(activeSite()) + '% (' + activeSite().boostDays + '일)' : '') +
+      '<br>일이 끝나 하루가 바뀔 때 <b>모든 사업장</b>의 직원 매출과 일급, 세금이 함께 정산돼요.</div>' +
       '<div class="mini-link"><button class="linkbtn" data-do="space" data-kind="office">사업장 보기 ›</button></div></div>';
+
+    /* 사업장 수익 상승 수단 */
+    html += '<div class="sec-title">📈 사업장 성장 <span class="hint">설비 · 홍보 · 평판</span></div>';
+    html += '<div class="upggrid">';
+    for (var ui = 0; ui < UPG_ORDER.length; ui++) {
+      var uk = UPG_ORDER[ui];
+      var ut = SITE_UPG[uk];
+      var ulv = siteUpgLv(activeSite(), uk);
+      var ucost = upgradeCost(activeSite(), uk);
+      html += '<div class="upg"><b>' + ut.icon + ' ' + ut.name + ' ' + ulv + '/5</b><span>' + ut.desc + '</span>' +
+        '<button class="btn ' + (ulv >= 5 ? 'dim' : (S.wallet.money >= ucost ? 'soft' : 'dim')) + '" data-do="upgrade" data-kind="' + uk + '">' +
+        (ulv >= 5 ? '최고 단계' : ('업그레이드 ' + won(ucost))) + '</button></div>';
+    }
+    html += '</div>';
+    html += '<div class="opts three" style="margin-top:6px">';
+    for (var ci = 0; ci < CAMPAIGN_ORDER.length; ci++) {
+      var ck = CAMPAIGN_ORDER[ci];
+      var cmp = CAMPAIGNS[ck];
+      html += '<button class="opt" data-do="campaign" data-kind="' + ck + '"><b>' + cmp.icon + ' ' + cmp.name + '</b><span>' + won(cmp.cost) + ' · +' + cmp.pct + '% ' + cmp.days + '일</span></button>';
+    }
+    html += '</div>';
+    html += '<div class="mini-link"><button class="linkbtn" data-do="repManage">⭐ 평판 관리 (₩25,000 · 평판 +5) ›</button></div>';
 
     var rep = S.staffReport;
     if (rep) {
       html += '<div class="tip">최근 정산 · Day ' + rep.day + (rep.days > 1 ? ' (' + rep.days + '일)' : '') + '<br>' +
-        '매출 ' + won(rep.rev) + ' − 일급 ' + won(rep.wage) + ' = <b>' + (rep.profit >= 0 ? '+' : '') + won(rep.profit) + '</b>' +
+        '매출 ' + won(rep.rev) + ' − 일급 ' + won(rep.wage) +
+        (rep.upkeep ? ' − 유지비 ' + won(rep.upkeep) : '') +
+        (rep.tax ? ' − 세금 ' + won(rep.tax) : '') +
+        ' = <b>' + (rep.profit >= 0 ? '+' : '') + won(rep.profit) + '</b> (세후)' +
         (rep.short ? ' · 일급을 다 주지 못했어요' : '');
+      if (rep.tax) {
+        html += '<br><span style="font-size:9.5px">🧾 부가세 ' + won(rep.vat) + ' · 사업소득세 ' + won(rep.bizTax) + ' (지방세 포함)</span>';
+      }
       if (rep.sites && rep.sites.length > 1) {
         for (var ps = 0; ps < rep.sites.length; ps++) {
           var pn = rep.sites[ps];
@@ -6293,12 +7199,14 @@
       return '<div class="staffcard">' +
         '<div class="stafftop"><div class="staffav">' + role.icon + '</div>' +
         '<div class="stafftt"><b>' + st.name + ' <em>' + role.name + '</em>' +
+        '<span class="sitebadge">Lv.' + staffLv(st) + '</span>' +
         (S.sites.length > 1 ? '<span class="sitebadge">' + (siteById(home) ? siteById(home).icon : '🏢') + ' ' + escHtml(siteNameOf(home)) + '</span>' : '') + '</b>' +
-        '<span>' + SKILLS[role.skill].short + ' ' + st.skill + ' · ' + tr.name + ' · 일급 ' + won(wage) + '</span></div>' +
+        '<span>' + skillShort(role.skill) + ' ' + Math.round(st.skill) + ' · ' + tr.name + ' · 일급 ' + won(wage) + '</span></div>' +
         '<span class="jpay">' + won(rev) + '<em>하루 매출</em></span></div>' +
         '<div class="condbar"><i style="width:' + Math.round(st.cond) + '%;background:' + cc + '"></i></div>' +
         '<div class="staffbtns">' +
         '<button class="btn sm soft" data-do="seat" data-id="' + st.id + '">' + (st.seat ? '자리 변경' : '자리 지정') + '</button>' +
+        '<button class="btn sm soft" data-do="train" data-id="' + st.id + '">🎓 교육 ' + won(staffTrainCost(st)) + '</button>' +
         (S.sites.length > 1 ? '<button class="btn sm" data-do="staffSite" data-id="' + st.id + '">소속</button>' : '') +
         '<button class="btn sm" data-do="fire" data-id="' + st.id + '">해고</button>' +
         '<span class="muted" style="margin-left:auto;white-space:nowrap">' + (st.seat ? ('🪑 좌석 (' + st.seat + ')') : '⚠️ 자리 없음 -50%') + '</span></div>' +
@@ -6331,7 +7239,7 @@
       var can = here < cap && S.wallet.money >= a.hire;
       html += '<div class="apply"><div class="staffav">' + role.icon + '</div>' +
         '<div class="stafftt"><b>' + a.name + '</b>' +
-        '<span>' + role.name + ' · ' + SKILLS[role.skill].short + ' ' + a.skill + ' · ' + tr.name + '</span>' +
+        '<span>' + role.name + ' · ' + skillShort(role.skill) + ' ' + a.skill + ' · ' + tr.name + '</span>' +
         '<span>고용비 ' + won(a.hire) + ' · 일급 ' + won(Math.round(a.wage * (1 - staffWageCut() / 100))) +
         (S.sites.length > 1 ? ' · → ' + escHtml(siteNameOf(sid)) : '') + '</span></div>' +
         '<button class="btn sm ' + (can ? 'primary' : 'dim') + '" data-do="hire" data-id="' + a.id + '">고용</button></div>';
@@ -6341,17 +7249,1183 @@
     return html;
   }
 
+  function renderMall() {
+    var html = '<div class="mallhead"><div class="mtt"><b>🛒 쇼핑몰 · 만족도 ' + Math.round(mallSat()) + '</b>' +
+      '수집 <b>' + mallCollCount() + '종</b> · 근로소득 +' + mallWorkPct() + '%' +
+      '<br><span style="color:var(--ink2)">사면 기분·체력·만족도가 올라요. 수집 1종마다 수입 +1% (최대 +10%)</span></div>' +
+      '<button class="btn sm soft" data-do="tab" data-kind="bank">🏦 은행</button></div>';
+
+    html += '<div class="mallcat">';
+    for (var c = 0; c < MALL_CATS.length; c++) {
+      html += '<button class="fchip' + (mallFilter === MALL_CATS[c].id ? ' on' : '') + '" data-mallfilter="' + MALL_CATS[c].id + '">' +
+        MALL_CATS[c].icon + ' ' + MALL_CATS[c].name + '</button>';
+    }
+    html += '</div>';
+
+    var perk = jobPerk(S.career.job);
+    if (perk && perk.mall) {
+      var mcat = '';
+      for (var mc = 0; mc < MALL_CATS.length; mc++) { if (MALL_CATS[mc].id === perk.mall.cat) mcat = MALL_CATS[mc].name; }
+      html += '<div class="perkbanner">' + perk.icon + ' <b>' + perk.name + '</b> · ' + mcat + ' <b>' + perk.mall.pct + '% 할인</b>' +
+        (treeFx('discount') ? ' + 협상력 ' + treeFx('discount') + '%' : '') + '</div>';
+    }
+
+    for (var i = 0; i < MALL_ORDER.length; i++) {
+      var id = MALL_ORDER[i];
+      var it = MALL[id];
+      if (mallFilter !== 'all' && it.cat !== mallFilter) continue;
+      if (!mallVisible(it)) continue;
+      var lock = mallLock(it);
+      var own = mallOwned(id);
+      var price = mallPriceOf(id);
+      var pct = mallDiscountPct(it.cat);
+      var can = S.wallet.money >= price;
+      var soldout = it.coll && own > 0;
+      var dtext = [];
+      if (it.d) {
+        for (var dk in it.d) {
+          if (!Object.prototype.hasOwnProperty.call(it.d, dk)) continue;
+          dtext.push(({ hunger: '🍚', energy: '⚡', mood: '😊', hygiene: '🧼' }[dk] || '') + '+' + it.d[dk]);
+        }
+      }
+      if (it.fit) dtext.push('💪+' + it.fit);
+      if (it.coll) dtext.push('수집 +1');
+      html += '<div class="mallitem' + ((lock || soldout) ? ' locked' : '') + '">' +
+        '<div class="mico">' + it.icon + '</div>' +
+        '<div class="mtt"><b>' + it.name + (soldout ? ' ✓' : '') + '</b><span>' + dtext.join(' ') +
+        (lock ? ' · 🔒 ' + lock : '') + '</span></div>' +
+        '<div class="mprice">' + won(price) + (pct ? '<em>-' + Math.min(70, pct) + '%</em>' : '') + '</div>' +
+        (soldout
+          ? '<span class="btn dim sm">보유</span>'
+          : '<button class="btn sm ' + ((lock || !can) ? 'dim' : 'primary') + '" data-do="mallBuy" data-id="' + id + '">' + (lock ? '🔒' : '구매') + '</button>') +
+        '</div>';
+    }
+    html += '<p class="muted" style="margin:10px 2px 0">쇼핑몰 소비는 기분·체력·청결과 만족도를 채우고, 수집한 상품은 수입 보너스가 돼요. 직업별로 다른 카테고리 할인이 적용돼요.</p>';
+    return html;
+  }
+
+  function bankRow(label, value, cls, btn) {
+    return '<div class="bankrow"><span>' + label + '</span><span class="bval ' + (cls || '') + '">' + value + '</span>' + (btn || '') + '</div>';
+  }
+
+  function renderBank() {
+    var b = bankData();
+    var lv = myLevel();
+    var perk = jobPerk(S.career.job);
+    var bp = bankPerk();
+    var html = '<div class="bankcard">' +
+      bankRow('<b style="font-size:12.5px">💼 내 자산</b>', '', 'first') +
+      bankRow('현금', won(S.wallet.money)) +
+      bankRow('예금·적금', won(depositValue())) +
+      bankRow('투자 평가액', won(investValue())) +
+      bankRow('대출 잔액', (loanOutstanding() ? '-' + won(loanOutstanding()) : won(0)), loanOutstanding() ? 'neg' : '') +
+      bankRow('<b>순자산</b>', '<b>' + won(netWorth()) + '</b>', 'pos') +
+      '</div>';
+    if (bp) {
+      html += '<div class="perkbanner">' + perk.icon + ' <b>' + perk.name + '</b> 활성화<br>' +
+        '예금·적금 <b>+' + bp.deposit + '%p</b> · 대출 <b>' + bp.loan + '%p</b>' + (bp.fee ? ' · 투자 수수료 <b>면제</b>' : '') +
+        '<br><span style="color:var(--ink2)">' + (perk.note || '') + '</span></div>';
+    } else {
+      html += '<div class="tip">🏦 <b>은행원</b>이 되면 예금 우대금리·대출 금리 인하·투자 수수료 면제(직원우대)가 열려요. 지금은 기본 금리가 적용돼요.</div>';
+    }
+
+    /* 예금·적금 */
+    html += '<div class="sec-title">🏦 예금 · 적금 <span class="hint">이자 지급</span></div><div class="bankcard">';
+    if (!b.deposits.length) html += '<div class="muted">가입한 상품이 없어요.</div>';
+    for (var i = 0; i < b.deposits.length; i++) {
+      var d = b.deposits[i];
+      var isSav = d.kind === 'savings';
+      var amt = isSav ? d.balance : d.principal;
+      html += bankRow((isSav ? '🐷 적금' : '🏦 정기예금') + ' · 연 ' + (d.rate * 100).toFixed(2) + '%',
+        won(amt) + (isSav ? ' (' + d.paidDays + '/' + d.term + '일)' : (d.matDay - S.clock.day > 0 ? ' · ' + (d.matDay - S.clock.day) + '일 남음' : ' · 만기')) , '',
+        '<button class="btn sm" data-do="closeDeposit" data-id="' + d.id + '">중도해지</button>');
+    }
+    html += '<div class="opts" style="margin-top:6px">';
+    html += '<button class="opt" data-do="bankDeposit" data-kind="deposit"><b>🏦 정기예금</b><span>' + won(BANK_PRODUCTS.deposit.min) + '~ · 연 ' + (depositRateOf('deposit') * 100).toFixed(2) + '% · 30일</span></button>';
+    html += '<button class="opt' + (bankLock('savings') ? ' locked' : '') + '" data-do="bankDeposit" data-kind="savings"><b>🐷 적금</b><span>' + (bankLock('savings') ? '🔒 Lv.' + BANK_PRODUCTS.savings.lv : ('매일 ' + won(10000) + '~ · 연 ' + (depositRateOf('savings') * 100).toFixed(2) + '%')) + '</span></button>';
+    html += '</div></div>';
+
+    /* 대출 */
+    html += '<div class="sec-title">💳 대출 <span class="hint">한도 · 금리 · 상환</span></div><div class="bankcard">' +
+      bankRow('대출 한도', won(loanLimit()), 'pos') +
+      bankRow('받을 수 있는 금액', won(loanAvailable())) +
+      bankRow('금리', '연 ' + (loanRateNow() * 100).toFixed(2) + '%') +
+      bankRow('갚을 돈', won(loanOutstanding()), loanOutstanding() ? 'neg' : '');
+    if (b.loans.length) {
+      for (var li = 0; li < b.loans.length; li++) {
+        var ln = b.loans[li];
+        html += bankRow('대출 ' + (li + 1) + ' · 연 ' + (ln.rate * 100).toFixed(2) + '%', won(ln.remain));
+      }
+    }
+    html += '<div class="opts" style="margin-top:6px">' +
+      '<button class="opt' + (bankLock('loan') ? ' locked' : '') + '" data-do="bankLoan"><b>💳 대출 받기</b><span>' + (bankLock('loan') ? '🔒 Lv.' + BANK_PRODUCTS.loan.lv : '한도 내 · 매일 이자') + '</span></button>' +
+      '<button class="opt' + (loanOutstanding() ? '' : ' locked') + '" data-do="bankRepay"><b>💰 상환하기</b><span>' + (loanOutstanding() ? '일부·전액 상환' : '대출 없음') + '</span></button>' +
+      '</div></div>';
+
+    /* 투자 */
+    html += '<div class="sec-title">📈 금융상품 투자 <span class="hint">매일 수익·손실</span></div><div class="bankcard">';
+    for (var pi = 0; pi < BANK_ORDER.length; pi++) {
+      var pk = BANK_ORDER[pi];
+      var pd = BANK_PRODUCTS[pk];
+      if (pd.kind !== 'invest') continue;
+      var price = b.market[pk] || 0;
+      var prev = b.prev[pk] || price;
+      var chg = prev ? ((price - prev) / prev) * 100 : 0;
+      var qty = b.holds[pk] || 0;
+      var lock = bankLock(pk);
+      html += '<div class="bankrow"><span>' + pd.icon + ' <b>' + pd.name + '</b> ' +
+        (lock ? '<em style="font-style:normal;color:var(--danger);font-size:9px">🔒 ' + lock + '</em>' : '<em style="font-style:normal;color:var(--ink2);font-size:9px">' + pd.desc + '</em>') +
+        '</span><span class="bval ' + (chg >= 0 ? 'pos' : 'neg') + '">' + won(price) + ' (' + (chg >= 0 ? '+' : '') + chg.toFixed(1) + '%)</span></div>';
+      html += '<div class="bankrow"><span style="font-size:9.5px">보유 ' + qty + '좌 · 평가 ' + won(qty * price) + ' · 수수료 ' + (investFeeRate() * 100).toFixed(1) + '%</span>' +
+        '<span class="bval"><button class="btn sm ' + (lock ? 'dim' : 'soft') + '" data-do="investBuy" data-kind="' + pk + '">매수</button> ' +
+        (qty > 0 ? '<button class="btn sm" data-do="investSell" data-kind="' + pk + '">매도</button>' : '') + '</span></div>';
+    }
+    html += '<p class="muted" style="text-align:left">가격은 하루마다 변동해요. 채권은 작게, 주식은 크게 움직입니다. 인내심이 필요해요.</p></div>';
+
+    /* 누적 */
+    html += '<div class="bankcard">' +
+      bankRow('받은 이자(세후)', won(b.earn.interest || 0), 'pos') +
+      bankRow('투자 손익', (b.earn.invest >= 0 ? '+' : '') + won(b.earn.invest || 0), (b.earn.invest || 0) >= 0 ? 'pos' : 'neg') +
+      bankRow('낸 이자소득세', won(b.earn.tax || 0)) +
+      '</div>';
+    html += '<p class="muted" style="margin:2px 2px 0">예금·적금 이자에는 이자소득세 15.4%가 붙어요. 대출 이자는 매일 자동 차감되고, 잔액이 모자라면 원금에 더해져요.</p>';
+    return html;
+  }
+
+  /* ---------- 은행 금액 선택 창 ---------- */
+  function openDepositMenu(kind) {
+    var p = BANK_PRODUCTS[kind];
+    if (!p) return;
+    var lk = bankLock(kind);
+    if (lk) { toast(p.name + ' · ' + lk); sfx('no'); return; }
+    var opts = kind === 'savings' ? [10000, 30000, 50000, 100000] : [100000, 500000, 1000000, 3000000];
+    var acts = [];
+    for (var i = 0; i < opts.length; i++) {
+      var amt = opts[i];
+      if (kind !== 'savings' && amt > S.wallet.money) continue;
+      if (kind === 'savings' && amt > S.wallet.money) continue;
+      acts.push({ label: (kind === 'savings' ? '매일 ' : '') + won(amt) + (kind === 'savings' ? ' 납입' : ' 예치'), kind: 'primary', run: (function (a) { return function () { startDeposit(kind, a); }; })(amt) });
+    }
+    if (!acts.length) { toast('잔액이 부족해요'); sfx('no'); return; }
+    acts.push({ label: '취소' });
+    openModal({
+      badge: p.icon, title: p.name + ' 가입',
+      body: p.desc + '<br>연 <b>' + (depositRateOf(kind) * 100).toFixed(2) + '%</b> · ' + p.term + '일 만기<br><span style="font-size:10.5px">중도 해지하면 이자 없이 원금만 돌려받아요.</span>',
+      actions: acts
+    });
+  }
+  function openLoanMenu() {
+    var lk = bankLock('loan');
+    if (lk) { toast('신용대출 · ' + lk); sfx('no'); return; }
+    var avail = loanAvailable();
+    if (avail <= 0) { toast('대출 한도를 다 썼어요'); sfx('no'); return; }
+    var opts = [500000, 1000000, 2000000, avail];
+    var acts = [];
+    for (var i = 0; i < opts.length; i++) {
+      var amt = Math.min(opts[i], avail);
+      if (!(amt > 0)) continue;
+      acts.push({ label: won(amt) + ' 대출', kind: 'primary', run: (function (a) { return function () { takeLoan(a); }; })(amt) });
+    }
+    acts.push({ label: '취소' });
+    openModal({
+      badge: '💳', title: '신용대출',
+      body: '한도 <b>' + won(loanLimit()) + '</b> · 받을 수 있는 금액 <b>' + won(avail) + '</b><br>연 <b>' + (loanRateNow() * 100).toFixed(2) + '%</b> · 매일 이자 자동 차감<br><span style="font-size:10.5px">잔액이 모자라면 이자가 원금에 더해져요.</span>',
+      actions: acts
+    });
+  }
+  function openRepayMenu() {
+    var out = loanOutstanding();
+    if (!out) { toast('갚을 대출이 없어요'); sfx('no'); return; }
+    var opts = [100000, 500000, 1000000, Math.min(out, S.wallet.money)];
+    var acts = [];
+    var seen = {};
+    for (var i = 0; i < opts.length; i++) {
+      var amt = Math.min(opts[i], out, S.wallet.money);
+      if (!(amt > 0) || seen[amt]) continue;
+      seen[amt] = 1;
+      acts.push({ label: won(amt) + ' 상환' + (amt === out ? ' (전액)' : ''), kind: 'primary', run: (function (a) { return function () { repayLoan(a); }; })(amt) });
+    }
+    if (!acts.length) { toast('상환할 돈이 부족해요'); sfx('no'); return; }
+    acts.push({ label: '취소' });
+    openModal({
+      badge: '💰', title: '대출 상환',
+      body: '남은 대출 <b>' + won(out) + '</b> · 지갑 <b>' + won(S.wallet.money) + '</b><br><span style="font-size:10.5px">먼저 받은 대출부터 갚아요.</span>',
+      actions: acts
+    });
+  }
+  function openInvestMenu(kind) {
+    var p = BANK_PRODUCTS[kind];
+    var lk = bankLock(kind);
+    if (!p || p.kind !== 'invest') return;
+    if (lk) { toast(p.name + ' · ' + lk); sfx('no'); return; }
+    var b = bankData();
+    var price = b.market[kind] || 0;
+    var maxQty = Math.max(1, Math.floor(S.wallet.money / Math.max(1, price * (1 + investFeeRate()))));
+    var opts = [1, 5, 10, maxQty];
+    var acts = [];
+    var seen = {};
+    for (var i = 0; i < opts.length; i++) {
+      var q = Math.min(opts[i], maxQty);
+      if (!(q > 0) || seen[q]) continue;
+      seen[q] = 1;
+      acts.push({ label: q + '좌 매수 · ' + won(Math.round(price * q * (1 + investFeeRate()))), kind: 'primary', run: (function (qq) { return function () { buyInvest(kind, qq); }; })(q) });
+    }
+    acts.push({ label: '취소' });
+    openModal({
+      badge: p.icon, title: p.name + ' 매수',
+      body: '현재가 <b>' + won(price) + '</b> · 수수료 ' + (investFeeRate() * 100).toFixed(1) + '%<br>지갑 ' + won(S.wallet.money) + ' · 최대 ' + maxQty + '좌<br>' + p.desc,
+      actions: acts
+    });
+  }
+  function openSellMenu(kind) {
+    var p = BANK_PRODUCTS[kind];
+    var b = bankData();
+    var qty = b.holds[kind] || 0;
+    if (!p || !(qty > 0)) { toast('가지고 있는 좌수가 없어요'); sfx('no'); return; }
+    var price = b.market[kind] || 0;
+    var opts = [1, Math.floor(qty / 2), qty];
+    var acts = [];
+    var seen = {};
+    for (var i = 0; i < opts.length; i++) {
+      var q = opts[i];
+      if (!(q > 0) || seen[q]) continue;
+      seen[q] = 1;
+      acts.push({ label: q + '좌 매도 · ' + won(Math.round(price * q * (1 - investFeeRate()))), kind: 'primary', run: (function (qq) { return function () { sellInvest(kind, qq); }; })(q) });
+    }
+    acts.push({ label: '취소' });
+    openModal({
+      badge: p.icon, title: p.name + ' 매도',
+      body: '보유 <b>' + qty + '좌</b> · 현재가 <b>' + won(price) + '</b><br>평균 단가 ' + won(b.avg[kind] || 0),
+      actions: acts
+    });
+  }
+
   function renderPanes() {
     var l = $('pane-life'), c = $('pane-career'), s = $('pane-shop'), d = $('pane-deco'), f = $('pane-staff');
+    var m = $('pane-mall'), bk = $('pane-bank');
     var sl = l.scrollTop, sc = c.scrollTop, ss = s.scrollTop, sd = d.scrollTop, sf = f.scrollTop;
+    var sm = m.scrollTop, sb = bk.scrollTop;
     l.innerHTML = renderLife();
     c.innerHTML = renderCareer();
     s.innerHTML = renderShop();
     d.innerHTML = renderDeco();
     f.innerHTML = renderStaff();
+    m.innerHTML = renderMall();
+    bk.innerHTML = renderBank();
     l.scrollTop = sl; c.scrollTop = sc; s.scrollTop = ss; d.scrollTop = sd; f.scrollTop = sf;
+    m.scrollTop = sm; bk.scrollTop = sb;
     updateProfitBar();
     updateHint();
+  }
+
+  /* =========================================================
+     21b. 확장 시스템 (2026-12-12)
+         운동 능력/최대 체력·수면 · 능력치 트리 · 직업 레벨 · 세금 · 특전
+         사업장 성장 · 쇼핑몰 · 은행 · 단계적 해금
+  ========================================================= */
+
+  /* ---------- 운동 능력 · 최대 체력 · 수면 ---------- */
+  function fitVal() { return clamp(Number(S.career.fit) || 0, 0, 100); }
+  function addFit(n) {
+    if (!n) return 0;
+    var before = fitVal();
+    S.career.fit = clamp(before + n, 0, 100);
+    return S.career.fit - before;
+  }
+  function needMax(k) {
+    if (k !== 'energy') return NEED_MAX;
+    return NEED_MAX + Math.floor(fitVal() / 20) * 10 + treeFx('maxEnergy');
+  }
+  function sleepHours() {
+    return 7 + (fitVal() >= 40 ? 1 : 0) + (fitVal() >= 80 ? 1 : 0) + treeFx('sleepH');
+  }
+  function sleepRecover() {
+    return 58 + Math.floor(fitVal() * 0.12) + treeFx('sleepRec');
+  }
+  function fitFurnBonus() {
+    var n = 0;
+    eachPlacedMap(function (it) { if (it.fb) n += it.fb; });
+    return n;
+  }
+
+  /* ---------- 능력치 트리 ---------- */
+  function nodeById(id) {
+    for (var b = 0; b < TREE_ORDER.length; b++) {
+      var nodes = TREE[TREE_ORDER[b]].nodes;
+      for (var i = 0; i < nodes.length; i++) { if (nodes[i].id === id) return nodes[i]; }
+    }
+    return null;
+  }
+  function nodeRank(id) {
+    var t = S.career.tree;
+    if (!t || typeof t !== 'object') return 0;
+    var v = t[id];
+    return (typeof v === 'number' && isFinite(v) && v > 0) ? Math.floor(v) : 0;
+  }
+  function treeSpent() {
+    var t = S.career.tree;
+    if (!t || typeof t !== 'object') return 0;
+    var n = 0;
+    for (var b = 0; b < TREE_ORDER.length; b++) {
+      var nodes = TREE[TREE_ORDER[b]].nodes;
+      for (var i = 0; i < nodes.length; i++) {
+        var r = nodeRank(nodes[i].id);
+        if (r > 0) n += r * nodes[i].cost;
+      }
+    }
+    return n;
+  }
+  function treeEarned() {
+    var lv = myLevel();
+    return Math.max(0, lv - 1) + (lv >= 5 ? 1 : 0) + (lv >= 8 ? 2 : 0);
+  }
+  function treePoints() { return Math.max(0, treeEarned() - treeSpent()); }
+  function treeFx(key) {
+    var t = S.career.tree;
+    if (!t || typeof t !== 'object') return 0;
+    var n = 0;
+    for (var b = 0; b < TREE_ORDER.length; b++) {
+      var nodes = TREE[TREE_ORDER[b]].nodes;
+      for (var i = 0; i < nodes.length; i++) {
+        var r = nodeRank(nodes[i].id);
+        if (r > 0 && nodes[i].fx && nodes[i].fx[key]) n += nodes[i].fx[key] * r;
+      }
+    }
+    return n;
+  }
+  function nodeLockReason(node) {
+    if (!node) return '없는 특성';
+    if (nodeRank(node.id) >= node.max) return '';
+    if (node.reqLv && myLevel() < node.reqLv) return 'Lv.' + node.reqLv + '부터';
+    if (node.req && nodeRank(node.req.node) < node.req.rank) {
+      var p = nodeById(node.req.node);
+      return (p ? p.name : '먼저') + ' ' + node.req.rank + '단계 필요';
+    }
+    return '';
+  }
+  function buyNode(id) {
+    var node = nodeById(id);
+    if (!node) return false;
+    var rank = nodeRank(id);
+    if (rank >= node.max) { toast('이미 최대 단계예요'); sfx('no'); return false; }
+    if (node.reqLv && myLevel() < node.reqLv) { toast('Lv.' + node.reqLv + '부터 열려요'); sfx('no'); return false; }
+    if (node.req && nodeRank(node.req.node) < node.req.rank) {
+      var p = nodeById(node.req.node);
+      toast((p ? p.name : '먼저') + ' ' + node.req.rank + '단계를 먼저 찍어야 해요');
+      sfx('no');
+      return false;
+    }
+    if (treePoints() < node.cost) { toast('특성 포인트가 부족해요 · 레벨업으로 얻어요'); sfx('no'); return false; }
+    if (!S.career.tree || typeof S.career.tree !== 'object') S.career.tree = {};
+    S.career.tree[id] = rank + 1;
+    saveAll();
+    updateHUD();
+    renderPanes();
+    sfx('level');
+    toast(node.icon + ' ' + node.name + ' ' + (rank + 1) + '단계 · ' + node.desc);
+    if (modalOpen() && modalKind === 'tree') openTree();
+    return true;
+  }
+
+  function treeBranchHtml(bKey) {
+    var br = TREE[bKey];
+    var html = '<div class="treebranch"><div class="tbhead">' + br.icon + ' ' + br.name +
+      ' <em>' + br.desc + '</em></div>';
+    for (var i = 0; i < br.nodes.length; i++) {
+      var nd = br.nodes[i];
+      var rank = nodeRank(nd.id);
+      var maxed = rank >= nd.max;
+      var lock = nodeLockReason(nd);
+      var dots = '';
+      for (var r = 0; r < nd.max; r++) dots += '<i class="' + (r < rank ? 'on' : '') + '"></i>';
+      html += '<div class="tnode' + (maxed ? ' maxed' : (lock ? ' locked' : '')) + '">' +
+        '<div class="tic">' + nd.icon + '</div>' +
+        '<div class="ttt"><b>' + nd.name + ' <em style="font-style:normal;font-size:9.5px;color:var(--ink2)">' +
+        rank + '/' + nd.max + '</em></b><span>' + nd.desc + '</span>' +
+        '<div class="rankdots">' + dots + '</div></div>' +
+        (maxed
+          ? '<span class="req ok">완료</span>'
+          : '<button class="btn sm ' + (lock ? 'dim' : (treePoints() >= nd.cost ? 'primary' : 'dim')) + '" data-do="treeNode" data-id="' + nd.id + '">' +
+            (lock ? '🔒' : '+' + nd.cost + 'p') + '</button>') +
+        '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function openTree() {
+    openModal({
+      badge: '🌳',
+      title: '능력치 트리',
+      body: '<div class="treepoints">🌳 레벨업마다 <b>1포인트</b><span style="margin-left:auto">남은 포인트 <b>' + treePoints() + 'p</b></span></div>' +
+        '<div class="treewrap">' + treeBranchHtml('body') + treeBranchHtml('career') + treeBranchHtml('biz') + '</div>' +
+        '<p class="muted" style="text-align:left;margin-top:8px">찍은 특성은 즉시 적용돼요. Lv.' + myLevel() + ' 기준 누적 ' + treeEarned() + 'p · 사용 ' + treeSpent() + 'p</p>',
+      kind: 'tree',
+      actions: [{ label: '닫기', kind: 'primary' }]
+    });
+  }
+
+  /* ---------- 직업 레벨 ---------- */
+  function jobXpOf(id) {
+    var j = S.career.jobXp;
+    if (!j || typeof j !== 'object') return 0;
+    var v = j[id];
+    return (typeof v === 'number' && isFinite(v) && v > 0) ? v : 0;
+  }
+  function jobLevel(id) {
+    var xp = jobXpOf(id), lv = 1;
+    for (var i = 0; i < JOB_LV_STEPS.length; i++) { if (xp >= JOB_LV_STEPS[i]) lv = i + 1; }
+    return lv;
+  }
+  function jobLvNextAt(id) {
+    var lv = jobLevel(id);
+    return lv < JOB_LV_STEPS.length ? JOB_LV_STEPS[lv] : null;
+  }
+  function addJobXp(id, n) {
+    if (!id || !(n > 0)) { return 0; }
+    if (!S.career.jobXp || typeof S.career.jobXp !== 'object') S.career.jobXp = {};
+    var before = jobLevel(id);
+    var gain = n * (1 + treeFx('jobXpPct') / 100);
+    S.career.jobXp[id] = Math.round(jobXpOf(id) + gain);
+    var after = jobLevel(id);
+    if (after > before) {
+      var jb = JOBS[id];
+      toast('🥇 직업 레벨 업! ' + (jb ? jb.short : id) + ' Lv.' + after + ' · 수입 +' + ((after - 1) * 5) + '%');
+    }
+    return after - before;
+  }
+  function skillVal(k) { return k === 'fit' ? fitVal() : (S.skills[k] || 0); }
+
+  /* ---------- 직업 계열 트리 · 직급 ---------- */
+  function lineJobs(lineId) {
+    var out = [];
+    for (var i = 0; i < JOB_ORDER.length; i++) {
+      var jb = JOBS[JOB_ORDER[i]];
+      if (jb && jb.line === lineId) out.push(jb);
+    }
+    out.sort(function (a, b) { return (a.tier || 9) - (b.tier || 9); });
+    return out;
+  }
+  function jobRank(jobId) {
+    var jb = JOBS[jobId];
+    if (!jb) return '';
+    var arr = jb.line && RANKS[jb.line] ? RANKS[jb.line] : RANKS_DEFAULT;
+    var lv = jobLevel(jobId);
+    return arr[Math.min(arr.length, lv) - 1];
+  }
+  function jobTierLock(job) {
+    if (!job || !job.prev) return '';
+    var pj = JOBS[job.prev];
+    if (!pj) return '';
+    var need = job.reqJobLv || 2;
+    if (jobLevel(job.prev) < need) return pj.short + ' Lv.' + need + ' 필요';
+    return '';
+  }
+  function jobNodeHtml(job) {
+    var cur = S.career.job === job.id;
+    var tierLock = jobTierLock(job);
+    var baseLocked = jobLocked(job);
+    var locked = !!tierLock || baseLocked;
+    var reason = tierLock || (baseLocked ? jobLockReason(job).replace('아직 조건이 부족해요 · ', '').replace('아직 조건이 부족해요', '조건 부족') : '');
+    return '<button class="jtier' + (cur ? ' cur' : (locked ? ' lock' : ' ok')) + '" data-do="job" data-id="' + job.id + '">' +
+      '<span class="jtico">' + job.icon + '</span>' +
+      '<b>T' + (job.tier || 1) + ' ' + job.short + '</b>' +
+      '<span>Lv.' + jobLevel(job.id) + ' · ' + jobRank(job.id) + '</span>' +
+      (cur ? '<em>근무 중</em>' : (locked ? '<em class="lk">🔒 ' + reason + '</em>' : '<em class="ok">전직 가능</em>')) +
+      '</button>';
+  }
+  function jobTreeHtml() {
+    var html = '';
+    for (var i = 0; i < LINE_ORDER.length; i++) {
+      var lid = LINE_ORDER[i];
+      var line = LINES[lid];
+      var jobs = lineJobs(lid);
+      if (!jobs.length) continue;
+      html += '<div class="jtline"><div class="jtlt">' + line.icon + ' ' + line.name + ' 계열</div><div class="jtflow">';
+      for (var j = 0; j < jobs.length; j++) {
+        if (j) html += '<span class="jtarrow">→</span>';
+        html += jobNodeHtml(jobs[j]);
+      }
+      html += '</div></div>';
+    }
+    return html;
+  }
+
+  /* ---------- 한국 기준 간략 세금 ---------- */
+  function bracketTax(base, brackets) {
+    var tax = 0, prev = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      var b = brackets[i];
+      if (base <= prev) break;
+      var part = Math.min(base, b.up) - prev;
+      if (part > 0) tax += part * b.rate;
+      prev = b.up;
+    }
+    return Math.round(tax);
+  }
+  function taxCutPct() { return Math.min(80, treeFx('taxCut')); }
+  function incomeTax(gross) {
+    gross = Math.max(0, Math.round(gross || 0));
+    var deduct = Math.round(gross * TAX.wageDeduct);
+    var taxable = Math.max(0, gross - deduct);
+    var raw = bracketTax(taxable, TAX.brackets);
+    var cut = Math.round(raw * taxCutPct() / 100);
+    var income = Math.max(0, raw - cut);
+    var local = Math.round(income * TAX.local);
+    var total = income + local;
+    return {
+      gross: gross, deduct: deduct, taxable: taxable, raw: raw, cut: cut,
+      income: income, local: local, total: total, net: Math.max(0, gross - total)
+    };
+  }
+  function bizTaxOf(taxable) {
+    var raw = bracketTax(Math.max(0, taxable), TAX.bizBrackets);
+    var cut = Math.round(raw * taxCutPct() / 100);
+    var income = Math.max(0, raw - cut);
+    var local = Math.round(income * TAX.local);
+    return { raw: raw, cut: cut, income: income, local: local, total: income + local };
+  }
+  function siteUpkeep(rev, staffN) {
+    rev = Math.max(0, rev || 0);
+    if (!(rev > 0)) return 0;
+    return round1000(rev * TAX.upkeepRate) + TAX.upkeepPerStaff * Math.max(0, staffN || 0);
+  }
+  function bizSettle(rev, wage, staffN) {
+    rev = Math.max(0, Math.round(rev || 0));
+    wage = Math.max(0, Math.round(wage || 0));
+    var upkeep = siteUpkeep(rev, staffN);
+    var vat = Math.round(rev * TAX.vat);
+    var taxable = Math.max(0, rev - wage - upkeep - vat);
+    var bt = bizTaxOf(taxable);
+    var tax = vat + bt.total;
+    return {
+      rev: rev, wage: wage, upkeep: upkeep, vat: vat,
+      bizIncome: bt.income, bizLocal: bt.local, bizTax: bt.total, tax: tax,
+      gross: rev - wage, net: rev - wage - upkeep - tax
+    };
+  }
+
+  /* ---------- 직업 특전 / 복지 ---------- */
+  function jobPerk(jobId) { return PERKS[jobId] || null; }
+  function perkShopPct(cat) {
+    var p = jobPerk(S.career.job);
+    return (p && p.shop && p.shop.cat === cat) ? p.shop.pct : 0;
+  }
+  function perkMallPct(cat) {
+    var p = jobPerk(S.career.job);
+    return (p && p.mall && p.mall.cat === cat) ? p.mall.pct : 0;
+  }
+  function shopDiscountPct(cat) { return perkShopPct(cat) + treeFx('discount'); }
+  function shopPriceOf(id) {
+    var it = FURN[id];
+    if (!it || !(it.price > 0)) return 0;
+    var pct = Math.min(70, shopDiscountPct(it.cat));
+    return Math.max(1000, round1000(it.price * (1 - pct / 100)));
+  }
+  function mallDiscountPct(cat) { return perkMallPct(cat) + treeFx('discount'); }
+  function mallPriceOf(id) {
+    var it = MALL[id];
+    if (!it) return 0;
+    var pct = Math.min(70, mallDiscountPct(it.cat));
+    return Math.max(500, round1000(it.price * (1 - pct / 100)));
+  }
+  function jobPayDetail(job) {
+    var base = jobPay(job);
+    var jl = jobLevel(job.id);
+    var lvBonus = Math.round(base * 0.05 * (jl - 1));
+    var treeBonus = Math.round(base * treeFx('payPct') / 100);
+    var mallBonus = Math.round(base * mallWorkPct() / 100);
+    var gross = base + lvBonus + treeBonus + mallBonus;
+    var slip = incomeTax(gross);
+    return {
+      base: base, jobLv: jl, jobLvBonus: lvBonus, treeBonus: treeBonus, mallBonus: mallBonus,
+      gross: gross, slip: slip, net: slip.net
+    };
+  }
+  /* 근로소득 세후 정산 (doWork 에서 사용) */
+  function workPay(job) { return jobPayDetail(job); }
+
+  /* ---------- 사업장 성장 ---------- */
+  function siteUpgLv(site, key) {
+    if (!site || !site.upg) return 0;
+    var v = site.upg[key];
+    return (typeof v === 'number' && isFinite(v) && v > 0) ? Math.floor(v) : 0;
+  }
+  function siteUpgSum(site) {
+    return siteUpgLv(site, 'facility') + siteUpgLv(site, 'marketing') + siteUpgLv(site, 'quality');
+  }
+  function siteGrade(site) {
+    var t = siteUpgSum(site);
+    return t >= 11 ? 5 : (t >= 8 ? 4 : (t >= 5 ? 3 : (t >= 2 ? 2 : 1)));
+  }
+  function siteRep(site) {
+    if (!site) return 50;
+    return (typeof site.rep === 'number' && isFinite(site.rep)) ? clamp(site.rep, 0, 100) : 50;
+  }
+  function siteBoostPct(site) {
+    return (site && site.boostDays > 0) ? (site.boostPct || 0) : 0;
+  }
+  function siteRevPct(site) {
+    if (!site) return 0;
+    return siteUpgLv(site, 'facility') * 8 + siteUpgLv(site, 'quality') * 5 +
+      (siteRep(site) - 50) * 0.3 + siteBoostPct(site) + (siteGrade(site) - 1) * 6;
+  }
+  function upgradeCost(site, key) {
+    var t = SITE_UPG[key];
+    if (!t) return 0;
+    var lv = siteUpgLv(site, key);
+    if (lv >= 5) return 0;
+    return t.costs[Math.min(lv, t.costs.length - 1)];
+  }
+  function upgradeSite(key) {
+    var site = activeSite();
+    if (!site) { toast('사업장이 없어요'); sfx('no'); return; }
+    var t = SITE_UPG[key];
+    if (!t) return;
+    var lv = siteUpgLv(site, key);
+    if (lv >= 5) { toast('이미 최고 단계예요'); sfx('no'); return; }
+    var cost = upgradeCost(site, key);
+    if (S.wallet.money < cost) { toast(won(cost) + '이(가) 필요해요 · ' + won(cost - S.wallet.money) + ' 부족'); sfx('no'); return; }
+    S.wallet.money -= cost;
+    site.upg[key] = lv + 1;
+    if (key === 'marketing') site.rep = clamp(siteRep(site) + 3, 0, 100);
+    if (key === 'quality') site.rep = clamp(siteRep(site) + 6, 0, 100);
+    saveAll();
+    updateHUD();
+    renderPanes();
+    sfx('coin');
+    toast(t.icon + ' ' + t.name + ' ' + (lv + 1) + '단계! 사업장 등급 ' + siteGrade(site) + ' · 매출 +' + Math.round(siteRevPct(site)) + '%');
+  }
+  function runCampaign(key) {
+    var c = CAMPAIGNS[key];
+    var site = activeSite();
+    if (!c || !site) { toast('사업장이 없어요'); sfx('no'); return; }
+    if (S.wallet.money < c.cost) { toast(won(c.cost) + '이(가) 필요해요'); sfx('no'); return; }
+    S.wallet.money -= c.cost;
+    site.boostPct = Math.min(120, (site.boostDays > 0 ? (site.boostPct || 0) : 0) + c.pct);
+    site.boostDays = Math.max(site.boostDays || 0, c.days);
+    site.rep = clamp(siteRep(site) + c.rep, 0, 100);
+    saveAll();
+    updateHUD();
+    renderPanes();
+    sfx('ok');
+    toast(c.icon + ' ' + c.name + ' 집행! ' + c.days + '일 동안 매출 +' + c.pct + '% · 평판 +' + c.rep);
+  }
+  function improveRep() {
+    var site = activeSite();
+    if (!site) { toast('사업장이 없어요'); sfx('no'); return; }
+    var cost = 25000;
+    if (S.wallet.money < cost) { toast(won(cost) + '이(가) 필요해요'); sfx('no'); return; }
+    if (siteRep(site) >= 100) { toast('평판이 이미 최고예요'); sfx('no'); return; }
+    S.wallet.money -= cost;
+    site.rep = clamp(siteRep(site) + 5, 0, 100);
+    saveAll();
+    updateHUD();
+    renderPanes();
+    sfx('ok');
+    toast('⭐ 평판 관리 완료 · 평판 ' + Math.round(siteRep(site)) + ' · 매출 +' + Math.round(siteRevPct(site)) + '%');
+  }
+  function staffLv(st) { return 1 + Math.min(4, Math.floor(((st && st.skill) || 0) / 20)); }
+  function staffTrainCost(st) { return round1000(30000 + ((st && st.skill) || 0) * 1200); }
+  function trainStaff(id) {
+    var st = staffById(id);
+    if (!st) return;
+    var cost = staffTrainCost(st);
+    if (S.wallet.money < cost) { toast('교육비 ' + won(cost) + '이(가) 부족해요'); sfx('no'); return; }
+    if (st.skill >= 100) { toast('이미 최고 숙련이에요'); sfx('no'); return; }
+    var beforeLv = staffLv(st);
+    S.wallet.money -= cost;
+    st.skill = clamp(st.skill + 6, 0, 100);
+    st.cond = clamp(st.cond + 4, 0, 100);
+    var afterLv = staffLv(st);
+    saveAll();
+    updateHUD();
+    renderPanes();
+    sfx('ok');
+    toast('🎓 ' + st.name + ' 교육 완료 · 숙련 ' + Math.round(st.skill) + (afterLv > beforeLv ? ' · 직원 Lv.' + afterLv + ' 달성!' : ''));
+  }
+
+  /* ---------- 단계적 해금 판정 ---------- */
+  function jobVisible(job) { return (job.req.level || 1) <= myLevel() + 2; }
+  function hiddenJobCount() {
+    var n = 0;
+    for (var i = 0; i < JOB_ORDER.length; i++) { if (!jobVisible(JOBS[JOB_ORDER[i]])) n++; }
+    return n;
+  }
+  function furnLock(it) {
+    if (!it) return '없는 가구';
+    if (it.office && !officeUnlocked()) return '창업 후';
+    if ((it.reqLv || 1) > myLevel()) return 'Lv.' + it.reqLv;
+    if (it.reqFit && fitVal() < it.reqFit) return '운동 ' + it.reqFit;
+    if (it.reqGrade) {
+      var s = activeSite();
+      var g = s ? siteGrade(s) : 1;
+      if (g < it.reqGrade) return '사업장 등급 ' + it.reqGrade;
+    }
+    if (it.reqJob) {
+      var jb = JOBS[it.reqJob.id];
+      if (S.career.job !== it.reqJob.id) return (jb ? jb.short : '해당 직업') + ' 전직';
+      if (jobLevel(it.reqJob.id) < it.reqJob.lv) return (jb ? jb.short : '직업') + ' Lv.' + it.reqJob.lv;
+    }
+    return '';
+  }
+  function shopVisible(it) { return (it.reqLv || 1) <= myLevel() + 2; }
+  function shopHiddenCount() {
+    var n = 0;
+    for (var i = 0; i < SHOP_ORDER.length; i++) { if (!shopVisible(FURN[SHOP_ORDER[i]])) n++; }
+    return n;
+  }
+  function mallLock(it) {
+    if (!it) return '없는 상품';
+    if ((it.lv || 1) > myLevel()) return 'Lv.' + it.lv + '부터';
+    if (it.reqJob) {
+      var jb = JOBS[it.reqJob.id];
+      if (S.career.job !== it.reqJob.id) return (jb ? jb.short : '해당 직업') + ' 전용';
+    }
+    return '';
+  }
+  function mallVisible(it) { return (it.lv || 1) <= myLevel() + 1; }
+  function bankLock(key) {
+    var p = BANK_PRODUCTS[key];
+    if (!p) return '없는 상품';
+    if ((p.lv || 1) > myLevel()) return 'Lv.' + p.lv + '부터';
+    return '';
+  }
+
+  /* ---------- 쇼핑몰 ---------- */
+  function mallOwned(id) { return (S.mall && S.mall.own && S.mall.own[id]) || 0; }
+  function mallCollCount() {
+    var n = 0;
+    var own = (S.mall && S.mall.own) || {};
+    for (var id in own) {
+      if (!Object.prototype.hasOwnProperty.call(own, id)) continue;
+      var it = MALL[id];
+      if (it && it.coll && own[id] > 0) n++;
+    }
+    return n;
+  }
+  function mallSat() { return (S.mall && typeof S.mall.sat === 'number') ? clamp(S.mall.sat, 0, 100) : 30; }
+  function mallWorkPct() { return Math.min(10, mallCollCount()) + Math.min(5, Math.floor(mallSat() / 20)); }
+  function mallBuy(id) {
+    var it = MALL[id];
+    if (!it) return false;
+    var lk = mallLock(it);
+    if (lk) { toast(it.name + ' · ' + lk); sfx('no'); return false; }
+    if (it.coll && mallOwned(id) > 0) { toast('이미 수집한 상품이에요'); sfx('no'); return false; }
+    var price = mallPriceOf(id);
+    if (S.wallet.money < price) { toast('잔액이 부족해요 · ' + won(price - S.wallet.money) + ' 더 필요해요'); sfx('no'); return false; }
+    if (!S.mall || typeof S.mall !== 'object') S.mall = { own: {}, sat: 30 };
+    if (!S.mall.own || typeof S.mall.own !== 'object') S.mall.own = {};
+    S.wallet.money -= price;
+    S.mall.own[id] = (S.mall.own[id] || 0) + 1;
+    S.mall.sat = clamp(mallSat() + 6, 0, 100);
+    var gained = [];
+    if (it.d) {
+      for (var k in it.d) {
+        if (!Object.prototype.hasOwnProperty.call(it.d, k)) continue;
+        addStat(k, it.d[k]);
+        gained.push(({ hunger: '🍚', energy: '⚡', mood: '😊', hygiene: '🧼' }[k] || '') + '+' + it.d[k]);
+      }
+    }
+    if (it.fit) { addFit(it.fit); gained.push('💪+' + it.fit); }
+    clampStats();
+    updateHUD();
+    renderPanes();
+    saveAll();
+    sfx('coin');
+    toast(it.icon + ' ' + it.name + ' 구매! ' + won(price) + (gained.length ? ' · ' + gained.join(' ') : ''));
+    return true;
+  }
+  function mallSatTick() {
+    if (!S.mall) return;
+    S.mall.sat = clamp(mallSat() - 2, 0, 100);
+  }
+
+  /* ---------- 은행 ---------- */
+  function bankDefault() {
+    return {
+      market: { bond: 10000, fund: 10000, stock: 10000 },
+      prev: { bond: 10000, fund: 10000, stock: 10000 },
+      holds: { bond: 0, fund: 0, stock: 0 },
+      avg: { bond: 0, fund: 0, stock: 0 },
+      deposits: [],
+      loans: [],
+      seq: 1,
+      earn: { interest: 0, invest: 0, fee: 0, tax: 0 }
+    };
+  }
+  function cleanBank(raw) {
+    var b = bankDefault();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return b;
+    var k;
+    if (raw.market && typeof raw.market === 'object') {
+      for (k in b.market) { if (typeof raw.market[k] === 'number' && isFinite(raw.market[k]) && raw.market[k] > 0) b.market[k] = raw.market[k]; }
+    }
+    if (raw.prev && typeof raw.prev === 'object') {
+      for (k in b.prev) { if (typeof raw.prev[k] === 'number' && isFinite(raw.prev[k]) && raw.prev[k] > 0) b.prev[k] = raw.prev[k]; }
+    }
+    if (raw.holds && typeof raw.holds === 'object') {
+      for (k in b.holds) { if (typeof raw.holds[k] === 'number' && isFinite(raw.holds[k]) && raw.holds[k] > 0) b.holds[k] = Math.floor(raw.holds[k]); }
+    }
+    if (raw.avg && typeof raw.avg === 'object') {
+      for (k in b.avg) { if (typeof raw.avg[k] === 'number' && isFinite(raw.avg[k]) && raw.avg[k] > 0) b.avg[k] = raw.avg[k]; }
+    }
+    var i, x;
+    if (Array.isArray(raw.deposits)) {
+      for (i = 0; i < raw.deposits.length; i++) {
+        x = raw.deposits[i];
+        if (!x || typeof x !== 'object') continue;
+        if (x.kind !== 'deposit' && x.kind !== 'savings') continue;
+        b.deposits.push({
+          id: typeof x.id === 'string' && x.id ? x.id : ('d' + (b.seq++)),
+          kind: x.kind,
+          principal: Math.max(0, Math.round(x.principal || 0)),
+          daily: Math.max(0, Math.round(x.daily || 0)),
+          balance: Math.max(0, Math.round(x.balance || 0)),
+          rate: (typeof x.rate === 'number' && isFinite(x.rate) && x.rate >= 0) ? x.rate : 0.04,
+          day: Math.max(1, Math.round(x.day || 1)),
+          matDay: Math.max(1, Math.round(x.matDay || ((x.day || 1) + 30))),
+          term: Math.max(1, Math.round(x.term || 30)),
+          paidDays: Math.max(0, Math.min(60, Math.round(x.paidDays || 0))),
+          accrued: (typeof x.accrued === 'number' && isFinite(x.accrued) && x.accrued > 0) ? x.accrued : 0
+        });
+      }
+    }
+    if (Array.isArray(raw.loans)) {
+      for (i = 0; i < raw.loans.length; i++) {
+        x = raw.loans[i];
+        if (!x || typeof x !== 'object') continue;
+        var remain = Math.round(x.remain || x.principal || 0);
+        if (!(remain > 0)) continue;
+        b.loans.push({
+          id: typeof x.id === 'string' && x.id ? x.id : ('l' + (b.seq++)),
+          principal: Math.max(0, Math.round(x.principal || remain)),
+          remain: remain,
+          rate: (typeof x.rate === 'number' && isFinite(x.rate) && x.rate >= 0) ? x.rate : 0.085,
+          day: Math.max(1, Math.round(x.day || 1)),
+          accrued: (typeof x.accrued === 'number' && isFinite(x.accrued) && x.accrued > 0) ? x.accrued : 0
+        });
+      }
+    }
+    if (typeof raw.seq === 'number' && isFinite(raw.seq)) b.seq = Math.max(1, Math.floor(raw.seq));
+    if (raw.earn && typeof raw.earn === 'object') {
+      for (k in b.earn) { if (typeof raw.earn[k] === 'number' && isFinite(raw.earn[k])) b.earn[k] = raw.earn[k]; }
+    }
+    return b;
+  }
+  function bankData() {
+    if (!S.bank || typeof S.bank !== 'object') S.bank = bankDefault();
+    return S.bank;
+  }
+  function bankPerk() {
+    var p = jobPerk(S.career.job);
+    return (p && p.bank) ? p.bank : null;
+  }
+  function depositRateOf(kind) {
+    var p = BANK_PRODUCTS[kind === 'savings' ? 'savings' : 'deposit'];
+    if (!p) return 0.04;
+    var r = p.rate + treeFx('interest') / 1000;
+    var bp = bankPerk();
+    if (bp && bp.deposit) r += bp.deposit / 100;
+    return r;
+  }
+  function loanRateNow() {
+    var r = BANK_PRODUCTS.loan.rate + treeFx('loanRate') / 1000;
+    var bp = bankPerk();
+    if (bp && bp.loan) r += bp.loan / 100;
+    return Math.max(0.02, r);
+  }
+  function investFeeRate() {
+    var bp = bankPerk();
+    if (bp && bp.fee) return 0;
+    return Math.max(0, 0.003 - Math.floor(treeFx('discount') / 2) * 0.001);
+  }
+  function depositValue() {
+    var b = bankData(), v = 0;
+    for (var i = 0; i < b.deposits.length; i++) {
+      var d = b.deposits[i];
+      v += d.kind === 'deposit' ? d.principal : d.balance;
+    }
+    return v;
+  }
+  function investValue() {
+    var b = bankData(), v = 0;
+    for (var k in b.holds) {
+      if (!Object.prototype.hasOwnProperty.call(b.holds, k)) continue;
+      v += (b.holds[k] || 0) * (b.market[k] || 0);
+    }
+    return v;
+  }
+  function loanOutstanding() {
+    var b = bankData(), v = 0;
+    for (var i = 0; i < b.loans.length; i++) v += b.loans[i].remain;
+    return v;
+  }
+  function netWorth() { return S.wallet.money + depositValue() + investValue() - loanOutstanding(); }
+  function loanLimit() {
+    var assets = S.wallet.money + depositValue() + investValue();
+    var lim = 300000 + myLevel() * 200000 + Math.floor(assets / 3);
+    var s = activeSite();
+    if (officeUnlocked() && s) lim += siteGrade(s) * 150000;
+    if (S.career.job === 'banker') lim += 500000;
+    return round1000(Math.min(5000000, lim));
+  }
+  function loanAvailable() { return Math.max(0, loanLimit() - loanOutstanding()); }
+  function startDeposit(kind, amount) {
+    var p = BANK_PRODUCTS[kind];
+    var b = bankData();
+    if (!p) return false;
+    var lk = bankLock(kind);
+    if (lk) { toast(p.name + ' · ' + lk); sfx('no'); return false; }
+    amount = Math.round(amount || 0);
+    if (amount < p.min) { toast(p.name + '은(는) ' + won(p.min) + '부터예요'); sfx('no'); return false; }
+    if (S.wallet.money < amount) { toast('잔액이 부족해요'); sfx('no'); return false; }
+    S.wallet.money -= amount;
+    var rec = {
+      id: 'd' + (b.seq++), kind: kind === 'savings' ? 'savings' : 'deposit',
+      principal: kind === 'savings' ? 0 : amount,
+      daily: kind === 'savings' ? amount : 0,
+      balance: 0,
+      rate: depositRateOf(kind), day: S.clock.day, term: p.term,
+      matDay: S.clock.day + p.term, paidDays: 0, accrued: 0
+    };
+    if (rec.kind === 'savings') rec.accrued = 0;
+    b.deposits.push(rec);
+    updateHUD();
+    renderPanes();
+    saveAll();
+    sfx('coin');
+    toast(p.icon + ' ' + p.name + (rec.kind === 'savings' ? (' 시작 · 매일 ' + won(amount) + ' 납입') : (' 가입 · ' + won(amount) + ' 예치')) + ' (연 ' + (rec.rate * 100).toFixed(2) + '%)');
+    return true;
+  }
+  function closeDeposit(id) {
+    var b = bankData();
+    for (var i = 0; i < b.deposits.length; i++) {
+      var d = b.deposits[i];
+      if (d.id !== id) continue;
+      var back = d.kind === 'deposit' ? d.principal : d.balance;
+      S.wallet.money += back;
+      b.deposits.splice(i, 1);
+      updateHUD();
+      renderPanes();
+      saveAll();
+      sfx('tap');
+      toast('중도 해지 · 원금 ' + won(back) + '을(를) 돌려받았어요 (이자 없음)');
+      return true;
+    }
+    return false;
+  }
+  function takeLoan(amount) {
+    var p = BANK_PRODUCTS.loan;
+    var lk = bankLock('loan');
+    if (lk) { toast(p.name + ' · ' + lk); sfx('no'); return false; }
+    amount = Math.round(amount || 0);
+    if (amount <= 0) return false;
+    if (amount > loanAvailable()) { toast('대출 한도는 ' + won(loanAvailable()) + '까지예요'); sfx('no'); return false; }
+    var b = bankData();
+    S.wallet.money += amount;
+    b.loans.push({ id: 'l' + (b.seq++), principal: amount, remain: amount, rate: loanRateNow(), day: S.clock.day, accrued: 0 });
+    updateHUD();
+    renderPanes();
+    saveAll();
+    sfx('coin');
+    toast('💳 ' + won(amount) + ' 대출 실행 · 연 ' + (loanRateNow() * 100).toFixed(2) + '% · 매일 이자');
+    return true;
+  }
+  function repayLoan(amount) {
+    var b = bankData();
+    amount = Math.round(amount || 0);
+    if (amount <= 0 || !b.loans.length) return false;
+    amount = Math.min(amount, loanOutstanding(), S.wallet.money);
+    if (amount <= 0) { toast('상환할 돈이 부족해요'); sfx('no'); return false; }
+    S.wallet.money -= amount;
+    var left = amount;
+    for (var i = 0; i < b.loans.length && left > 0; i++) {
+      var ln = b.loans[i];
+      var pay = Math.min(ln.remain, left);
+      ln.remain -= pay;
+      left -= pay;
+    }
+    b.loans = b.loans.filter(function (x) { return x.remain > 0; });
+    updateHUD();
+    renderPanes();
+    saveAll();
+    sfx('tap');
+    toast('💳 ' + won(amount) + ' 상환 · 남은 대출 ' + won(loanOutstanding()));
+    return true;
+  }
+  function buyInvest(kind, qty) {
+    var p = BANK_PRODUCTS[kind];
+    if (!p || p.kind !== 'invest') return false;
+    var lk = bankLock(kind);
+    if (lk) { toast(p.name + ' · ' + lk); sfx('no'); return false; }
+    var b = bankData();
+    qty = Math.max(1, Math.floor(qty || 1));
+    var price = b.market[kind];
+    var cost = Math.round(price * qty * (1 + investFeeRate()));
+    if (S.wallet.money < cost) { toast('잔액이 부족해요 · ' + won(cost) + ' 필요'); sfx('no'); return false; }
+    S.wallet.money -= cost;
+    var prevQty = b.holds[kind] || 0;
+    var prevAvg = b.avg[kind] || 0;
+    b.holds[kind] = prevQty + qty;
+    b.avg[kind] = Math.round(((prevAvg * prevQty) + price * qty) / b.holds[kind]);
+    b.earn.fee += Math.round(price * qty * investFeeRate());
+    updateHUD();
+    renderPanes();
+    saveAll();
+    sfx('coin');
+    toast(p.icon + ' ' + p.name + ' ' + qty + '좌 매수 · ' + won(cost));
+    return true;
+  }
+  function sellInvest(kind, qty) {
+    var p = BANK_PRODUCTS[kind];
+    var b = bankData();
+    if (!p || p.kind !== 'invest') return false;
+    qty = Math.max(1, Math.floor(qty || 1));
+    if ((b.holds[kind] || 0) < qty) { toast('가지고 있는 좌수가 부족해요'); sfx('no'); return false; }
+    var price = b.market[kind];
+    var proceed = Math.round(price * qty * (1 - investFeeRate()));
+    S.wallet.money += proceed;
+    b.holds[kind] -= qty;
+    var costAvg = (b.avg[kind] || 0) * qty;
+    b.earn.invest += proceed - costAvg;
+    if (!b.holds[kind]) b.avg[kind] = 0;
+    updateHUD();
+    renderPanes();
+    saveAll();
+    sfx('coin');
+    toast(p.icon + ' ' + p.name + ' ' + qty + '좌 매도 · ' + won(proceed) + ' (' + (proceed - costAvg >= 0 ? '+' : '') + won(proceed - costAvg) + ')');
+    return true;
+  }
+  function marketTickDay() {
+    var b = bankData();
+    for (var k in b.holds) {
+      if (!Object.prototype.hasOwnProperty.call(b.holds, k)) continue;
+      var p = BANK_PRODUCTS[k];
+      if (!p || p.kind !== 'invest') continue;
+      var drift = p.rate / 365;
+      var change = drift + (Math.random() * 2 - 1) * p.vol;
+      b.prev[k] = b.market[k];
+      b.market[k] = Math.max(1000, Math.round(b.market[k] * (1 + change)));
+    }
+  }
+  function depositTickDay() {
+    var b = bankData();
+    var matured = [];
+    for (var i = b.deposits.length - 1; i >= 0; i--) {
+      var d = b.deposits[i];
+      if (d.kind === 'savings' && d.paidDays < d.term) {
+        if (S.wallet.money >= d.daily) {
+          S.wallet.money -= d.daily;
+          d.balance += d.daily;
+          d.paidDays += 1;
+        }
+      }
+      var base = d.kind === 'deposit' ? d.principal : d.balance;
+      d.accrued = (d.accrued || 0) + base * d.rate / 365;
+      var ready = d.kind === 'deposit' ? (S.clock.day >= d.matDay) : (d.paidDays >= d.term);
+      if (ready) {
+        var interest = Math.round(d.accrued || 0);
+        var tax = Math.round(interest * TAX.interestTax);
+        var net = interest - tax;
+        var back = base + net;
+        S.wallet.money += back;
+        b.earn.interest += net;
+        b.earn.tax += tax;
+        matured.push({ name: d.kind === 'deposit' ? '정기예금' : '적금', back: back, interest: net, tax: tax });
+        b.deposits.splice(i, 1);
+      }
+    }
+    if (matured.length) {
+      var m = matured[matured.length - 1];
+      toast('🏦 ' + m.name + ' 만기 · ' + won(m.back) + ' 입금 (이자 ' + won(m.interest) + ' · 세금 ' + won(m.tax) + ')');
+    }
+  }
+  function loanTickDay() {
+    var b = bankData();
+    for (var i = 0; i < b.loans.length; i++) {
+      var ln = b.loans[i];
+      var interest = ln.remain * ln.rate / 365;
+      ln.accrued = (ln.accrued || 0) + interest;
+      var pay = Math.round(interest);
+      if (pay > 0) {
+        if (S.wallet.money >= pay) S.wallet.money -= pay;
+        else ln.remain += pay;
+      }
+    }
+  }
+  function siteBoostTick() {
+    for (var i = 0; i < S.sites.length; i++) {
+      var s = S.sites[i];
+      if (!(s.boostDays > 0)) continue;
+      s.boostDays -= 1;
+      if (s.boostDays <= 0) { s.boostDays = 0; s.boostPct = 0; }
+    }
+  }
+  function welfareTick(days) {
+    var p = jobPerk(S.career.job);
+    if (!p || !p.welfare) return;
+    var w = p.welfare;
+    var n = Math.min(3, Math.max(1, days || 1));
+    if (w.energy) addStat('energy', w.energy * n);
+    if (w.hunger) addStat('hunger', w.hunger * n);
+    if (w.mood) addStat('mood', w.mood * n);
+  }
+  function dayExtras(days) {
+    if (!(days > 0)) return;
+    for (var d = 0; d < days; d++) {
+      depositTickDay();
+      loanTickDay();
+      marketTickDay();
+      siteBoostTick();
+      mallSatTick();
+      welfareTick(1);
+    }
+  }
+
+  /* ---------- 세금 명세 ---------- */
+  function slipLine(label, value, cls) {
+    return '<div class="bankrow"><span>' + label + '</span><span class="bval ' + (cls || '') + '">' + value + '</span></div>';
+  }
+  function taxSlipHtml(slip) {
+    if (!slip) return '<p class="muted">아직 급여 명세가 없어요. 일을 하면 여기에 원천징수 내역이 쌓여요.</p>';
+    var html = '<div class="bankcard">';
+    html += '<div class="bankrow first"><b>🧾 ' + escHtml(slip.jobName) + ' 급여 명세</b><span class="bval">Day ' + slip.day + '</span></div>';
+    html += slipLine('근로소득(총액)', won(slip.gross));
+    if (slip.jobLv > 1) html += slipLine('직업 Lv.' + slip.jobLv + ' 수당', '+' + won(slip.jobLvBonus || 0), 'pos');
+    if (slip.slip.deduct) html += slipLine('근로소득공제 (30%)', '-' + won(slip.slip.deduct));
+    html += slipLine('과세표준', won(slip.slip.taxable));
+    html += slipLine('소득세', '-' + won(slip.slip.income));
+    if (slip.slip.cut) html += slipLine('절세 감각', '+' + won(slip.slip.cut), 'pos');
+    html += slipLine('지방소득세 (10%)', '-' + won(slip.slip.local));
+    html += slipLine('<b>세후 실수령액</b>', '<b>' + won(slip.slip.net) + '</b>', 'pos');
+    html += '</div>';
+    html += '<p class="muted" style="text-align:left">한국 기준 간략 모델이에요. 근로소득공제 30% 후 누진세율(6·15·24·35%)과 지방소득세 10%를 적용해요.</p>';
+    return html;
+  }
+  function openTaxSlip() {
+    openModal({
+      badge: '🧾',
+      title: '급여·세금 명세',
+      body: taxSlipHtml(S.tax && S.tax.last) +
+        '<div class="bankcard"><div class="bankrow first"><b>누적 납부</b><span class="bval">' + won(((S.tax && S.tax.paid && S.tax.paid.income) || 0) + ((S.tax && S.tax.paid && S.tax.paid.biz) || 0)) + '</span></div>' +
+        slipLine('근로소득세', won((S.tax && S.tax.paid && S.tax.paid.income) || 0)) +
+        slipLine('사업소득·부가세', won((S.tax && S.tax.paid && S.tax.paid.biz) || 0)) + '</div>',
+      actions: [{ label: '닫기', kind: 'primary' }]
+    });
+  }
+  function cleanTax(raw) {
+    var t = { last: null, slips: [], paid: { income: 0, biz: 0 } };
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return t;
+    if (raw.last && typeof raw.last === 'object') t.last = raw.last;
+    if (Array.isArray(raw.slips)) {
+      for (var i = 0; i < raw.slips.length && i < 10; i++) { if (raw.slips[i] && typeof raw.slips[i] === 'object') t.slips.push(raw.slips[i]); }
+    }
+    if (raw.paid && typeof raw.paid === 'object') {
+      if (typeof raw.paid.income === 'number' && isFinite(raw.paid.income)) t.paid.income = Math.max(0, raw.paid.income);
+      if (typeof raw.paid.biz === 'number' && isFinite(raw.paid.biz)) t.paid.biz = Math.max(0, raw.paid.biz);
+    }
+    return t;
   }
 
   /* =========================================================
@@ -6371,6 +8445,7 @@
     }
 
     if (doAttr === 'work') { doWork(); return; }
+    if (doAttr === 'exercise') { doExercise(); return; }
     if (doAttr === 'eat') { doEat(kind); return; }
     if (doAttr === 'sleep') { doSleep(); return; }
     if (doAttr === 'shower') { doShower(); return; }
@@ -6381,6 +8456,20 @@
     if (doAttr === 'side') { doSide(); return; }
     if (doAttr === 'network') { doNetwork(); return; }
     if (doAttr === 'invest') { doInvest(); return; }
+    if (doAttr === 'tree') { openTree(); return; }
+    if (doAttr === 'treeNode') { buyNode(id); return; }
+    if (doAttr === 'paySlip') { openTaxSlip(); return; }
+    if (doAttr === 'upgrade') { upgradeSite(kind); return; }
+    if (doAttr === 'campaign') { runCampaign(kind); return; }
+    if (doAttr === 'repManage') { improveRep(); return; }
+    if (doAttr === 'train') { trainStaff(id); return; }
+    if (doAttr === 'mallBuy') { mallBuy(id); return; }
+    if (doAttr === 'bankDeposit') { openDepositMenu(kind); return; }
+    if (doAttr === 'closeDeposit') { closeDeposit(id); return; }
+    if (doAttr === 'bankLoan') { openLoanMenu(); return; }
+    if (doAttr === 'bankRepay') { openRepayMenu(); return; }
+    if (doAttr === 'investBuy') { openInvestMenu(kind); return; }
+    if (doAttr === 'investSell') { openSellMenu(kind); return; }
     if (doAttr === 'job') { openJobModal(id); return; }
     if (doAttr === 'tab') { setTab(kind); return; }
     if (doAttr === 'space') { setSpace(kind); return; }
@@ -6447,6 +8536,13 @@
       renderPanes();
       return;
     }
+    var mflt = e.target.closest ? e.target.closest('[data-mallfilter]') : null;
+    if (mflt) {
+      mallFilter = mflt.getAttribute('data-mallfilter');
+      sfx('tap');
+      renderPanes();
+      return;
+    }
     var mi = e.target.closest ? e.target.closest('[data-mi]') : null;
     if (mi) {
       var i = parseInt(mi.getAttribute('data-mi'), 10);
@@ -6473,7 +8569,9 @@
         (S.settings.sound ? '켜짐' : '꺼짐') + '</button></div>' +
         '<div class="setrow"><span>🤖 오토모드</span><button class="btn sm soft" data-do="auto">' +
         (autoModeOn() ? ('켜짐 · ' + autoRemaining() + 's') : '설정') + '</button></div>' +
-        '<p class="muted" style="text-align:left">Lv.' + myLevel() + ' · 집 ' + homeN() + '×' + homeN() + ' ' + ROOM_NAME[homeN()] +
+        '<p class="muted" style="text-align:left">Lv.' + myLevel() + ' · ' + (currentJob() ? currentJob().name + ' ' + jobRank(S.career.job) + ' (직업 Lv.' + jobLevel(S.career.job) + ')' : '') + '<br>' +
+        '운동 ' + Math.round(fitVal()) + ' · 최대 체력 ' + needMax('energy') + ' · 특성 ' + treePoints() + 'p<br>' +
+        '집 ' + homeN() + '×' + homeN() + ' ' + ROOM_NAME[homeN()] +
         (officeUnlocked() ? ' · 사업장 ' + S.sites.length + '곳 (직원 ' + S.staff.length + '명)' : '') +
         ' · 경력 ' + Math.round(S.career.xp) + '<br>진행 상황은 이 기기에 자동으로 저장돼요. ☁️ 클라우드에 로그인하면 다른 기기에서도 이어져요.</p>',
       actions: [
@@ -6497,7 +8595,14 @@
         '· 위쪽 <b>🤖 오토</b>를 누르면 설정창에서 항목별로 켜고, 50% 이하로 떨어지면 알아서 살아가요(밤엔 잠, 배고프면 식사, 씻기, 휴식, 일하기).<br>' +
         '· 사업장에 놓은 <b>원목 책상·듀얼 모니터 데스크·액정 타블렛 작업대</b>도 직원 자리가 돼요.<br>' +
         '· 직원 카드의 <b>[자리 지정]</b>을 누르면 <b>좌석 목록</b>이 떠요. 사업장별 좌석을 한 번 누르면 바로 배정되고, 앉은 좌석을 누르면 서로 자리를 바꿔요.<br>' +
-        '· 경험치가 쌓이면 레벨업! 방이 넓어지고 새 활동이 열려요.<br>' +
+        '· 경험치가 쌓이면 레벨업! 방이 넓어지고 새 활동·<b>특성 포인트</b>가 열려요.<br>' +
+        '· <b>능력치 트리</b>에서 신체·커리어·재테크 방향으로 특성을 찍어요.<br>' +
+        '· <b>직업</b> 탭의 <b>계열 트리</b>를 보면 미용·운동·유통·생산·금융·IT·창작·요리 계열이 <b>1차 → 2차 → 3차</b>로 이어져요. 같은 직업으로 일해 <b>직업 Lv.</b>을 올리면 <b>승진·전직</b>할 수 있어요.<br>' +
+        '· <b>운동</b>으로 운동 능력을 키우면 <b>최대 체력</b>과 수면 회복·수면 시간이 늘어나요.<br>' +
+        '· <b>🛒 쇼핑몰</b>에서 소비하고, <b>🏦 은행</b>에서 예금·적금·대출·투자를 해요. <b>은행원·지점장</b>은 직원우대가 열려요.<br>' +
+        '· 일하면 <b>근로소득세</b>가 원천징수되고, 사업장은 <b>매출 − 인건비 − 유지비 − 세금 = 세후 순수익</b>으로 정산돼요.<br>' +
+        '· 사업장 <b>설비·마케팅·품질</b> 업그레이드와 <b>직원 교육</b>으로 수익을 올려요.<br>' +
+        '· 위쪽 <b>🤖 오토</b>를 켜면 설정한 간격마다 알아서 살아가요.<br>' +
         '· 위쪽 <b>☁️</b>를 누르면 아이디+PIN만으로 <b>클라우드 저장</b>을 켜요. 다른 기기·브라우저에서 같은 아이디+PIN으로 로그인하면 이어서 해요.<br>' +
         '· 상점의 전용 장비는 스킬 습득과 그 직업의 수입을 올려 줘요.',
       actions: [{ label: '알겠어요', kind: 'primary' }]
@@ -6520,7 +8625,7 @@
     S.stats = { hunger: 74, energy: 84, mood: 72, hygiene: 90 };
     S.clock = { day: 1, hour: 7 };
     S.wallet = { money: 42000 };
-    S.career = { xp: 0, job: 'alba', officeUnlocked: false };
+    S.career = { xp: 0, job: 'alba', officeUnlocked: false, fit: 0, tree: {}, jobXp: {} };
     S.skills = { code: 0, design: 0, cook: 0, biz: 0 };
     S.room = { '1,2': 'bed', '3,3': 'rug' };
     S.sites = [];
@@ -6534,7 +8639,10 @@
     S.staffReport = null;
     S.staffSeq = 1;
     S.inv = { bed: 1, rug: 1 };
-    S.settings = { sound: true, seen: true, ver: 7, space: 'home', siteId: null, autoMode: false, autoEvery: 60000, autoCfg: { rest: true, eat: true, shower: true, mood: true, work: true }, cloudSeen: true };
+    S.mall = { own: {}, sat: 30 };
+    S.bank = null;
+    S.tax = { last: null, slips: [], paid: { income: 0, biz: 0 } };
+    S.settings = { sound: true, seen: true, ver: 8, space: 'home', siteId: null, autoMode: false, autoEvery: 60000, autoCfg: { rest: true, eat: true, shower: true, mood: true, work: true }, cloudSeen: true };
     stopAutoTimer();
     autoDeadline = 0;
     heldItem = null;
@@ -6611,7 +8719,7 @@
         '· 이미 있던 사무실과 직원은 <b>사무실1</b>로 그대로 이어져요.<br><br>' + tail,
       kind: 'update',
       actions: [{ label: '해볼게요', kind: 'primary', run: function () {
-        S.settings.ver = 6;
+        S.settings.ver = 8;
         save(KEY.settings, S.settings);
       } }]
     });
@@ -6630,7 +8738,7 @@
       kind: 'welcome',
       actions: [{ label: '시작하기', kind: 'primary', run: function () {
         S.settings.seen = true;
-        S.settings.ver = 6;
+        S.settings.ver = 8;
         save(KEY.settings, S.settings);
       } }]
     });
@@ -6699,6 +8807,24 @@
       S.settings.ver = 7;
       save(KEY.settings, S.settings);
     }, 700);
+    else if ((S.settings.ver || 0) < 8) setTimeout(function () {
+      S.settings.ver = 8;
+      save(KEY.settings, S.settings);
+      openModal({
+        badge: '🌳',
+        title: '휴먼라이프 대규모 업데이트',
+        body: '· <b>능력치 트리</b> — 레벨업마다 포인트로 신체·커리어·재테크 특성을 찍어요.<br>' +
+          '· <b>직업 계열 트리</b> — 미용·운동·유통·생산·금융·IT·창작·요리 계열에서 <b>1차 → 2차 → 3차</b>로 승진·전직해요. 직업마다 <b>자체 레벨·직급</b>이 있어요.<br>' +
+          '· <b>운동</b>으로 운동 능력을 키우면 <b>최대 체력</b>과 <b>수면 회복·시간</b>이 실제로 늘어요.<br>' +
+          '· <b>🛒 쇼핑몰</b>과 <b>🏦 은행</b>(예금·적금·대출·투자)이 생겼어요. <b>은행원</b>은 직원우대가 열려요.<br>' +
+          '· <b>세금 정산</b> — 근로소득은 원천징수, 사업장은 부가세·사업소득세를 빼고 <b>세후</b>로 정산해요.<br>' +
+          '· 사업장 <b>설비·마케팅·품질</b> 업그레이드와 <b>직원 교육</b>으로 수익을 올려요.',
+        actions: [
+          { label: '🌳 트리 보기', kind: 'primary', run: function () { setTab('career'); } },
+          { label: '해볼게요' }
+        ]
+      });
+    }, 800);
     requestAnimationFrame(loop);
   }
 
@@ -6722,9 +8848,53 @@
     gainXp: gainXp,
     actions: {
       work: doWork, eat: doEat, sleep: doSleep, shower: doShower, walk: doWalk,
-      hobby: doHobby, practice: doPractice, lecture: doLecture,
+      exercise: doExercise, hobby: doHobby, practice: doPractice, lecture: doLecture,
       side: doSide, network: doNetwork, invest: doInvest
     },
+    /* 확장: 운동 · 트리 · 직업 레벨/계열 */
+    fit: fitVal, addFit: addFit, needMax: needMax, sleepHours: sleepHours, sleepRecover: sleepRecover,
+    tree: {
+      data: TREE, order: TREE_ORDER, node: nodeById, rank: nodeRank, points: treePoints,
+      earned: treeEarned, spent: treeSpent, fx: treeFx, buy: buyNode, open: openTree,
+      lock: nodeLockReason, html: function () { return treeBranchHtml('body') + treeBranchHtml('career') + treeBranchHtml('biz'); }
+    },
+    jobLevel: jobLevel, jobXp: jobXpOf, addJobXp: addJobXp, jobRank: jobRank,
+    jobTierLock: jobTierLock, lineJobs: lineJobs, jobTreeHtml: jobTreeHtml,
+    LINES: LINES, LINE_ORDER: LINE_ORDER, JOB_LINE: JOB_LINE, PERKS: PERKS, jobPerk: jobPerk,
+    workPay: workPay, jobPayDetail: jobPayDetail,
+    /* 확장: 세금 */
+    tax: {
+      income: incomeTax, biz: bizSettle, bizTax: bizTaxOf, slip: openTaxSlip,
+      html: taxSlipHtml, last: function () { return S.tax && S.tax.last; },
+      paid: function () { return (S.tax && S.tax.paid) || { income: 0, biz: 0 }; }, cfg: TAX
+    },
+    /* 확장: 사업장 성장 */
+    siteGrowth: {
+      grade: siteGrade, rep: siteRep, revPct: siteRevPct, upg: siteUpgLv, upgSum: siteUpgSum,
+      cost: upgradeCost, upgrade: upgradeSite, campaign: runCampaign, campaigns: CAMPAIGNS,
+      improveRep: improveRep, UPG: SITE_UPG
+    },
+    staffLv: staffLv, staffTrainCost: staffTrainCost, trainStaff: trainStaff,
+    /* 확장: 쇼핑몰 */
+    mall: {
+      data: MALL, cats: MALL_CATS, order: MALL_ORDER, own: mallOwned, buy: mallBuy,
+      price: mallPriceOf, lock: mallLock, visible: mallVisible, coll: mallCollCount,
+      sat: mallSat, workPct: mallWorkPct, discount: mallDiscountPct,
+      filter: function () { return mallFilter; }
+    },
+    /* 확장: 은행 */
+    bank: {
+      data: bankData, products: BANK_PRODUCTS, order: BANK_ORDER, default: bankDefault,
+      deposit: startDeposit, closeDeposit: closeDeposit, loans: takeLoan, repay: repayLoan,
+      depositRate: depositRateOf, loanRate: loanRateNow, limit: loanLimit, available: loanAvailable,
+      outstanding: loanOutstanding, deposits: depositValue, investValue: investValue, net: netWorth,
+      buyInvest: buyInvest, sellInvest: sellInvest, holdings: function () { return bankData().holds; },
+      market: function () { return bankData().market; }, tick: marketTickDay,
+      lock: bankLock, fee: investFeeRate, perk: bankPerk
+    },
+    /* 확장: 단계적 해금 */
+    unlock: { furn: furnLock, shopHidden: shopHiddenCount, jobVisible: jobVisible, hiddenJobs: hiddenJobCount, mall: mallLock, bank: bankLock },
+    shopPrice: shopPriceOf, shopDiscount: shopDiscountPct, dayExtras: dayExtras,
     openInvest: doInvest,
     buy: buy, place: handleCellTap, hold: startHolding, setTab: setTab,
     setSpace: setSpace, space: function () { return S.space; },
