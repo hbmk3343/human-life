@@ -7690,7 +7690,7 @@
     var after = jobLevel(id);
     if (after > before) {
       var jb = JOBS[id];
-      toast('🥇 직업 레벨 업! ' + (jb ? jb.short : id) + ' Lv.' + after + ' · 수입 +' + ((after - 1) * 5) + '%');
+      toast('🥇 승진! ' + (jb ? jb.short : id) + ' Lv.' + after + ' · ' + jobRank(id) + ' (급여 +' + ((after - 1) * 5) + '%)');
     }
     return after - before;
   }
