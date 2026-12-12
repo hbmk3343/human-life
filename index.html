@@ -8763,7 +8763,7 @@
   /* 다음 등급까지 남은 업그레이드 단계 */
   function nextGradeNeed(site) {
     var t = siteUpgSum(site), g = siteGrade(site);
-    var need = (g >= 5) ? (11 + (g - 4) * 3) : (g === 4 ? 8 : (g === 3 ? 5 : (g === 2 ? 2 : 2)));
+    var need = (g >= 4) ? (11 + (g - 4) * 3) : (g === 3 ? 8 : (g === 2 ? 5 : 2));
     return Math.max(1, need - t);
   }
   function siteRevPct(site) {
