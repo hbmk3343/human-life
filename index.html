@@ -1523,7 +1523,7 @@
   var CATS = [
     { id: 'all', name: '전체', icon: '✨' },
     { id: 'living', name: '생활', icon: '🏠', style: '원목·クリーム 톤' },
-    { id: 'code', name: '코딩', icon: '💻', style: 'IT·차간 블루 톤' },
+    { id: 'code', name: '코딩', icon: '💻', style: 'IT·차분한 블루 톤' },
     { id: 'design', name: '디자인', icon: '🎨', style: '크리에이티브 라벤더 톤' },
     { id: 'cook', name: '요리', icon: '🍳', style: '카페 우드 톤' },
     { id: 'biz', name: '경영', icon: '📈', style: '경영 오피스 톤' },
@@ -3864,9 +3864,9 @@
       title: '고용 · ' + a.name,
       body: '<b>' + role.name + '</b> · ' + skillShort(role.skill) + ' ' + a.skill + '<br>' +
         '특기 · ' + tr.name + ' (매출 ' + (tr.out >= 0 ? '+' : '') + tr.out + '%)<br>' +
-        '고용비 <b>' + won(a.hire) + '</b> · 일급 <b>' + won(Math.round(a.wage * (1 - staffWageCut() / 100))) + '</b><br>' +
-        '소속 <b>' + siteNameOf(sid) + '</b> · 정원 ' + siteStaffCount(sid) + ' / ' + cap + '<br>' +
-        '<span style="font-size:10.5px">' + (seatTotalFree() > 0 ? ('빈자리 ' + seatTotalFree() + '개 · 고용하면 바로 앉아요') : '빈자리가 없어요 · 가구를 놓아 주세요') + '</span>',
+        '고용비 <b>' + won(a.hire) + '</b> · 일급 <b>' + won(Math.round(a.wage * (1 - staffWageCut({ site: sid }) / 100))) + '</b><br>' +
+        '소속 <b>' + siteNameOf(sid) + '</b> · 출퇴근 <b>' + pad2(shiftForSite(sid).s) + ':00~' + pad2(shiftForSite(sid).e % 24) + ':00</b> · 정원 ' + siteStaffCount(sid) + ' / ' + cap + '<br>' +
+        '<span style="font-size:10.5px">' + (seatTotalFree(sid) > 0 ? ('빈자리 ' + seatTotalFree(sid) + '개 · 고용하면 바로 앉아요') : '빈자리가 없어요 · 가구를 놓아 주세요') + '</span>',
       actions: [
         { label: won(a.hire) + ' 내고 고용', kind: 'primary', run: function () { doHire(id); } },
         { label: '취소' }
@@ -3894,7 +3894,7 @@
     updateHUD();
     renderPanes();
     sfx('ok');
-    toast(seatKey ? (a.name + ' ' + ROLES[a.role].short + ' 고용 완료! ' + seatFurnName(seatKey) + ' 자리에 앉았어요')
+    toast(seatKey ? (a.name + ' ' + ROLES[a.role].short + ' 고용 완료! ' + seatFurnName(seatKey, sid) + ' 자리에 앉았어요')
       : (a.name + ' ' + ROLES[a.role].short + ' 고용 완료! 빈자리가 없어요 · 직원 탭에서 자리를 정해 주세요'));
   }
 
@@ -8064,7 +8064,7 @@
       html += '<div class="apply hirecard"><div class="staffav">' + role.icon + '</div>' +
         '<div class="stafftt"><b>' + escHtml(a.name) + '</b>' +
         '<span>' + role.name + ' · ' + skillShort(role.skill) + ' ' + a.skill + ' · 특기 ' + tr.name + ' (매출 ' + (tr.out >= 0 ? '+' : '') + tr.out + '%)</span>' +
-        '<span>고용비 <b>' + won(a.hire) + '</b> · 일급 ' + won(Math.round(a.wage * (1 - staffWageCut() / 100))) + '</span>' +
+        '<span>고용비 <b>' + won(a.hire) + '</b> · 일급 ' + won(Math.round(a.wage * (1 - staffWageCut({ site: tid }) / 100))) + '</span>' +
         '<span>🕘 근무 ' + pad2(sh.s) + ':00~' + pad2(sh.e % 24) + ':00 · → ' + escHtml(siteNameOf(tid)) + (why ? ' · ' + why : '') + '</span></div>' +
         '<button class="btn sm ' + (can ? 'primary' : 'dim') + '" data-do="hire" data-id="' + a.id + '">고용</button></div>';
     });
