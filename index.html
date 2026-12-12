@@ -670,6 +670,60 @@
   .mallcat::-webkit-scrollbar{display:none}
   .mallcat .fchip{font-size:10.5px;padding:5px 9px}
 
+  /* ---------- 시간 · 배속 ---------- */
+  .speedbar{
+    position:absolute;right:8px;top:8px;z-index:3;
+    display:flex;align-items:center;gap:2px;
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:2px 3px;box-shadow:var(--shadow);opacity:.94;
+  }
+  .speedbar::before{content:'⏩';font-size:9px;margin:0 2px 0 3px;opacity:.75}
+  .speedbar button{
+    padding:3px 7px;border-radius:999px;font-size:9.5px;font-weight:800;
+    color:var(--ink2);line-height:1.35;font-variant-numeric:tabular-nums;
+  }
+  .speedbar button.on{background:var(--accent-soft);color:var(--accent)}
+  .pill.clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink)}
+  .pill.day{color:var(--ink2);font-variant-numeric:tabular-nums}
+  .need-top .raw{
+    font-style:normal;font-size:8px;font-weight:700;color:var(--ink2);
+    margin-left:2px;font-variant-numeric:tabular-nums;
+  }
+  .need-top .num{font-weight:800}
+
+  /* ---------- 직원 하위 탭 · 사업장 요약 ---------- */
+  .subtabs{
+    display:flex;gap:3px;margin:0 0 8px;
+    background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:3px;
+  }
+  .subtabs button{
+    flex:1 1 0;min-width:0;padding:6px 4px;border-radius:9px;
+    font-size:10.5px;font-weight:800;color:var(--ink2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .subtabs button.on{background:var(--panel);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.07)}
+  .subtabs button em{font-style:normal;font-weight:700;font-size:9px;opacity:.8;margin-left:2px}
+  .sitesum{
+    background:linear-gradient(150deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:13px;padding:8px 10px;margin-bottom:7px;
+  }
+  .sitesum b{font-size:11.5px;line-height:1.3}
+  .sitesum span{display:block;font-size:9.5px;color:var(--ink2);line-height:1.45;margin-top:2px}
+  .sitesum .sgv{float:right;font-size:10.5px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .shiftbadge{
+    display:inline-block;font-size:9px;font-weight:800;border-radius:999px;
+    padding:1px 6px;margin-left:4px;border:1px solid var(--line);color:var(--ink2);vertical-align:middle;
+  }
+  .shiftbadge.work{color:var(--mint);border-color:rgba(111,167,138,.7);background:rgba(111,167,138,.13)}
+  .shiftbadge.before{color:var(--gold);border-color:rgba(184,121,28,.55);background:rgba(184,121,28,.1)}
+  .shiftbadge.off{opacity:.72}
+  .shiftline{display:flex;align-items:center;gap:4px;font-size:9.5px;color:var(--ink2);margin-top:4px;line-height:1.4}
+  .shiftline b{font-weight:800;color:var(--ink)}
+  .hirecard .staffav{background:var(--accent-soft)}
+  .mallskill{display:block;font-size:9px;font-weight:800;color:var(--mint);margin-top:2px}
+  .gradebig{font-size:9.5px;font-weight:800;color:var(--accent)}
+  .upg b em{font-style:normal;font-weight:800;color:var(--ink2);font-size:9px}
+
   /* ---------- wide ---------- */
   @media (orientation:landscape) and (max-height:520px){
     #app{
@@ -722,7 +776,8 @@
   </header>
 
   <div class="statusline">
-    <span class="pill" id="clockPill">🌅 Day 1 · 아침 07:00</span>
+    <span class="pill clock" id="clockPill">🕒 07:00</span>
+    <span class="pill day" id="dayPill">📅 Day 1 · 월요일</span>
     <span class="pill job" id="jobPill">Lv.1 · 편의점 알바</span>
     <div class="spacer"></div>
     <span class="pill lv" id="lvPill">Lv.1</span>
@@ -731,19 +786,19 @@
 
   <div class="needs" id="needs">
     <div class="need" data-need="hunger">
-      <div class="need-top"><span><span class="ico">🍚</span> 배고픔</span><span class="num">0</span></div>
+      <div class="need-top"><span><span class="ico">🍚</span> 배고픔<em class="raw" id="raw_hunger">0/100</em></span><span class="num">0%</span></div>
       <div class="bar"><i></i></div>
     </div>
     <div class="need" data-need="energy">
-      <div class="need-top"><span><span class="ico">⚡</span> 체력</span><span class="num">0</span></div>
+      <div class="need-top"><span><span class="ico">⚡</span> 체력<em class="raw" id="raw_energy">0/100</em></span><span class="num">0%</span></div>
       <div class="bar"><i></i></div>
     </div>
     <div class="need" data-need="mood">
-      <div class="need-top"><span><span class="ico">😊</span> 기분</span><span class="num">0</span></div>
+      <div class="need-top"><span><span class="ico">😊</span> 기분<em class="raw" id="raw_mood">0/100</em></span><span class="num">0%</span></div>
       <div class="bar"><i></i></div>
     </div>
     <div class="need" data-need="hygiene">
-      <div class="need-top"><span><span class="ico">🧼</span> 청결</span><span class="num">0</span></div>
+      <div class="need-top"><span><span class="ico">🧼</span> 청결<em class="raw" id="raw_hygiene">0/100</em></span><span class="num">0%</span></div>
       <div class="bar"><i></i></div>
     </div>
   </div>
@@ -757,6 +812,11 @@
   <main class="stage" id="stage">
     <canvas id="room"></canvas>
     <div class="floaters" id="floaters"></div>
+    <div class="speedbar" id="speedBar" role="group" aria-label="게임 시간 배속">
+      <button data-do="speed" data-kind="1" class="on">1x</button>
+      <button data-do="speed" data-kind="5">5x</button>
+      <button data-do="speed" data-kind="10">10x</button>
+    </div>
     <div class="spaceswitch" id="spaceSwitch">
       <button data-space="home" class="on">🏠 집</button>
       <button data-space="office" class="lock">🔒 사무실</button>
@@ -1417,22 +1477,62 @@
     showroom: {
       name: '쇼룸', icon: '🏬', price: 220000, cat: 'office', office: true, reqLv: 5, reqGrade: 3,
       desc: '매장 규모를 키우는 쇼룸', ofx: { pay: 15 }
+    },
+
+    /* ---- 2026-12-12 2차: 업종별 맞춤 인테리어 ---- */
+    grinder_bar: {
+      name: '원두 그라인더 바', icon: '☕', price: 96000, cat: 'cook', office: true, reqLv: 3,
+      desc: '원두를 갈아 내리는 카페 작업대', sk: { cook: 3 }, ofx: { pay: 8 },
+      jobs: ['dessert_cafe', 'roastery'], jobsPct: 6
+    },
+    color_cart: {
+      name: '헤어 컬러 약제 카트', icon: '🎨', price: 64000, cat: 'beauty', office: true, reqLv: 2,
+      desc: '염색 약제와 브러시를 담은 카트', sk: { design: 2 }, ofx: { pay: 7 },
+      jobs: ['hairdresser'], jobsPct: 8
+    },
+    kettle_rack: {
+      name: '강철 케틀벨 거치대', icon: '🏋️', price: 72000, cat: 'fitness', office: true, reqLv: 2,
+      desc: '무게별 케틀벨을 거는 랙', fb: 3, ofx: { pay: 6 },
+      jobs: ['athlete', 'trainer'], jobsPct: 6
+    },
+    freezer_case: {
+      name: '냉동 진열 쇼케이스', icon: '🧊', price: 88000, cat: 'retail', office: true, reqLv: 2,
+      desc: '차가운 상품을 진열하는 쇼케이스', ofx: { pay: 7 }
+    },
+    cnc_mill: {
+      name: 'CNC 밀링 머신', icon: '⚙️', price: 210000, cat: 'factory', office: true, reqLv: 3, reqGrade: 2,
+      desc: '정밀 부품을 깎아 만드는 설비', ofx: { pay: 12 },
+      reqJob: { id: 'manufacture', lv: 1 }
+    },
+    queue_kiosk: {
+      name: '대기 번호 키오스크', icon: '🎫', price: 68000, cat: 'bank', office: true, reqLv: 2,
+      desc: '손님이 번호표를 뽑는 기기', ofx: { pay: 6 }
+    },
+    proof_printer: {
+      name: '컬러 프루프 프린터', icon: '🖨️', price: 92000, cat: 'design', office: true, reqLv: 3,
+      desc: '인쇄 색을 확인하는 프린터', sk: { design: 2 }, ofx: { pay: 6 },
+      jobs: ['design_studio', 'freelance_design'], jobsPct: 6
+    },
+    dev_station: {
+      name: '개발자 워크스테이션', icon: '🖥️', price: 240000, cat: 'code', office: true, reqLv: 4, reqGrade: 2,
+      desc: '빌드와 테스트를 돌리는 워크스테이션', sk: { code: 4 }, seats: 1, ofx: { pay: 10 },
+      jobs: ['app_studio', 'dev_agency', 'indie_dev'], jobsPct: 8
     }
   };
 
   var CATS = [
     { id: 'all', name: '전체', icon: '✨' },
-    { id: 'living', name: '생활', icon: '🏠' },
-    { id: 'code', name: '코딩', icon: '💻' },
-    { id: 'design', name: '디자인', icon: '🎨' },
-    { id: 'cook', name: '요리', icon: '🍳' },
-    { id: 'biz', name: '경영', icon: '📈' },
-    { id: 'fitness', name: '운동', icon: '💪' },
-    { id: 'beauty', name: '뷰티', icon: '✂️' },
-    { id: 'retail', name: '유통', icon: '📦' },
-    { id: 'factory', name: '생산', icon: '🏭' },
-    { id: 'bank', name: '금융', icon: '🏦' },
-    { id: 'office', name: '사업장', icon: '🏢' }
+    { id: 'living', name: '생활', icon: '🏠', style: '원목·クリーム 톤' },
+    { id: 'code', name: '코딩', icon: '💻', style: 'IT·차간 블루 톤' },
+    { id: 'design', name: '디자인', icon: '🎨', style: '크리에이티브 라벤더 톤' },
+    { id: 'cook', name: '요리', icon: '🍳', style: '카페 우드 톤' },
+    { id: 'biz', name: '경영', icon: '📈', style: '경영 오피스 톤' },
+    { id: 'fitness', name: '운동', icon: '💪', style: '짐 민트 톤' },
+    { id: 'beauty', name: '뷰티', icon: '✂️', style: '살롱 로즈 톤' },
+    { id: 'retail', name: '유통', icon: '📦', style: '매장 스틸 톤' },
+    { id: 'factory', name: '생산', icon: '🏭', style: '공장 그레이 톤' },
+    { id: 'bank', name: '금융', icon: '🏦', style: '금융 블루 톤' },
+    { id: 'office', name: '사업장', icon: '🏢', style: '사업장 공용' }
   ];
   var SHOP_ORDER = [
     'bed', 'rug', 'lamp', 'mirror', 'plant', 'table', 'cat', 'sofa', 'fridge', 'desk', 'tv',
@@ -1445,7 +1545,9 @@
     'retail_shelf', 'pos_counter', 'warehouse_rack', 'show_window', 'delivery_van',
     'workbench', 'conveyor', 'robot_arm', 'qa_station',
     'bank_desk', 'safe', 'atm', 'bank_server',
-    'training_room', 'marketing_banner', 'quality_board', 'lounge', 'showroom'
+    'training_room', 'marketing_banner', 'quality_board', 'lounge', 'showroom',
+    'grinder_bar', 'color_cart', 'kettle_rack', 'freezer_case', 'cnc_mill',
+    'queue_kiosk', 'proof_printer', 'dev_station'
   ];
   var OFFICE_ORDER = [
     'exec_desk', 'work_desk', 'meeting_table', 'team_whiteboard', 'office_coffee',
@@ -1453,7 +1555,9 @@
     'training_room', 'marketing_banner', 'quality_board', 'lounge', 'showroom',
     'retail_shelf', 'pos_counter', 'warehouse_rack', 'show_window', 'delivery_van',
     'workbench', 'conveyor', 'robot_arm', 'qa_station',
-    'bank_desk', 'safe', 'atm', 'bank_server'
+    'bank_desk', 'safe', 'atm', 'bank_server',
+    'grinder_bar', 'color_cart', 'kettle_rack', 'freezer_case', 'cnc_mill',
+    'queue_kiosk', 'proof_printer', 'dev_station'
   ];
 
   /* ---- 직원 (역할 · 업무 · 특기) ---- */
@@ -1538,13 +1642,23 @@
   /* 직업 레벨: 그 직업으로 일해 쌓은 경험치 [0,120,400,900,1600] → Lv.1~5 */
   var JOB_LV_STEPS = [0, 120, 400, 900, 1600];
 
-  /* 사업장 성장 트랙 (수익 상승 수단) */
+  /* 사업장 성장 트랙 (수익 상승 수단) — 단계 상한 없음
+     · costs: 처음 5단계 가격, 그 뒤로는 growth 배수로 계속 오른다
+     · 등급: 설비+마케팅+품질 합계로 1,2,3,4,5 … 계속 상승 */
+  var UPG_MAX = 999;
+  var REP_MAX = 300;
   var SITE_UPG = {
-    facility:  { name: '설비 투자', icon: '🏗️', desc: '직원 매출 +8%씩', costs: [60000, 120000, 220000, 360000, 560000] },
-    marketing: { name: '마케팅', icon: '📣', desc: '평판 +3 · 매출 +6%씩', costs: [40000, 80000, 150000, 260000, 400000] },
-    quality:   { name: '품질·평판', icon: '⭐', desc: '평판 +6 · 매출 +5%씩', costs: [50000, 100000, 180000, 300000, 460000] }
+    facility:  { name: '설비 투자', icon: '🏗️', desc: '직원 매출 +8%씩', costs: [60000, 120000, 220000, 360000, 560000], growth: 1.62 },
+    marketing: { name: '마케팅', icon: '📣', desc: '평판 +3 · 매출 +6%씩', costs: [40000, 80000, 150000, 260000, 400000], growth: 1.58 },
+    quality:   { name: '품질·평판', icon: '⭐', desc: '평판 +6 · 매출 +5%씩', costs: [50000, 100000, 180000, 300000, 460000], growth: 1.6 }
   };
   var UPG_ORDER = ['facility', 'marketing', 'quality'];
+  var GRADE_NAME = ['', '골목 가게', '동네 명소', '지역 대표', '브랜드 사업장', '프랜차이즈'];
+  function siteGradeName(g) {
+    g = Math.max(1, Math.floor(g || 1));
+    if (g <= 5) return GRADE_NAME[g] || '사업장';
+    return '프랜차이즈 ' + (g - 4) + '호점';
+  }
 
   var CAMPAIGNS = {
     sns:   { name: 'SNS 홍보', icon: '📱', cost: 20000,  pct: 12, days: 3, rep: 1 },
@@ -1563,26 +1677,26 @@
     { id: 'luxury', name: '럭셔리·리빙', icon: '💎' }
   ];
   var MALL = {
-    sneakers:   { name: '한정판 스니커즈', icon: '👟', cat: 'fashion', price: 99000,   lv: 2, d: { mood: 8 }, coll: 1 },
-    coat:       { name: '캐시미어 코트', icon: '🧥', cat: 'fashion', price: 180000,  lv: 3, d: { mood: 12 }, coll: 1 },
-    perfume:    { name: '시그니처 향수', icon: '🧴', cat: 'fashion', price: 74000,   lv: 2, d: { mood: 6, hygiene: 6 }, coll: 1 },
-    hair_care:  { name: '프리미엄 헤어케어', icon: '💇', cat: 'fashion', price: 42000, lv: 1, d: { hygiene: 10, mood: 5 }, coll: 0, use: 1 },
-    earbuds:    { name: '노이즈캔슬링 이어폰', icon: '🎧', cat: 'tech', price: 129000, lv: 2, d: { mood: 10 }, coll: 1 },
-    phone:      { name: '플래그십 스마트폰', icon: '📱', cat: 'tech', price: 1200000, lv: 4, d: { mood: 18 }, coll: 1 },
-    console:    { name: '게임 콘솔', icon: '🎮', cat: 'tech', price: 560000,  lv: 3, d: { mood: 16 }, coll: 1 },
-    laptop:     { name: '초경량 노트북', icon: '💻', cat: 'tech', price: 1450000, lv: 5, d: { mood: 14 }, coll: 1, work: 4 },
-    cake:       { name: '케이크 한 조각', icon: '🍰', cat: 'food', price: 7000,    lv: 1, d: { hunger: 18, mood: 8 }, coll: 0, use: 1 },
-    coffee:     { name: '스페셜티 커피', icon: '☕', cat: 'food', price: 6500,    lv: 1, d: { hunger: 8, energy: 6, mood: 4 }, coll: 0, use: 1 },
-    fruit_box:  { name: '과일 선물세트', icon: '🍎', cat: 'food', price: 39000,   lv: 2, d: { hunger: 14, mood: 6, hygiene: 4 }, coll: 0, use: 1 },
-    hanwoo:     { name: '한우 등심', icon: '🥩', cat: 'food', price: 89000,       lv: 3, d: { hunger: 24, mood: 14 }, coll: 0, use: 1 },
-    gym_gloves: { name: '트레이닝 글러브', icon: '🥊', cat: 'sport', price: 39000, lv: 2, d: { mood: 5 }, fit: 3, coll: 1 },
-    bike:       { name: '로드 자전거', icon: '🚴', cat: 'sport', price: 780000,   lv: 4, d: { mood: 12 }, fit: 5, coll: 1 },
-    camping:    { name: '캠핑 세트', icon: '🏕️', cat: 'sport', price: 240000,   lv: 3, d: { mood: 14, energy: 6 }, coll: 1 },
-    golf:       { name: '골프 클럽 세트', icon: '⛳', cat: 'sport', price: 980000, lv: 5, d: { mood: 10 }, coll: 1 },
-    sofa_modern:{ name: '모던 소파', icon: '🛋️', cat: 'luxury', price: 890000,   lv: 4, d: { mood: 12, energy: 6 }, coll: 1 },
-    art_piece:  { name: '갤러리 아트', icon: '🖼️', cat: 'luxury', price: 1200000, lv: 5, d: { mood: 16 }, coll: 1 },
-    watch:      { name: '명품 시계', icon: '⌚', cat: 'luxury', price: 4500000,   lv: 6, d: { mood: 20 }, coll: 1 },
-    hotel_night:{ name: '호텔 1박', icon: '🏨', cat: 'luxury', price: 260000,    lv: 3, d: { mood: 20, energy: 8, hygiene: 8 }, coll: 0, use: 1 }
+    sneakers:   { name: '한정판 스니커즈', icon: '👟', cat: 'fashion', price: 99000,   lv: 2, d: { mood: 8 }, sk: { fit: 2 }, jx: { trainer: 10 }, coll: 1 },
+    coat:       { name: '캐시미어 코트', icon: '🧥', cat: 'fashion', price: 180000,  lv: 3, d: { mood: 12 }, sk: { design: 1 }, coll: 1 },
+    perfume:    { name: '시그니처 향수', icon: '🧴', cat: 'fashion', price: 74000,   lv: 2, d: { mood: 6, hygiene: 6 }, sk: { design: 1 }, coll: 1 },
+    hair_care:  { name: '프리미엄 헤어케어', icon: '💇', cat: 'fashion', price: 42000, lv: 1, d: { hygiene: 10, mood: 5 }, sk: { design: 2 }, jx: { hairdresser: 15 }, coll: 0, use: 1 },
+    earbuds:    { name: '노이즈캔슬링 이어폰', icon: '🎧', cat: 'tech', price: 129000, lv: 2, d: { mood: 10 }, sk: { code: 2 }, coll: 1 },
+    phone:      { name: '플래그십 스마트폰', icon: '📱', cat: 'tech', price: 1200000, lv: 4, d: { mood: 18 }, sk: { design: 2 }, jx: { creator: 20 }, coll: 1 },
+    console:    { name: '게임 콘솔', icon: '🎮', cat: 'tech', price: 560000,  lv: 3, d: { mood: 16 }, sk: { code: 2 }, jx: { indie_dev: 20 }, coll: 1 },
+    laptop:     { name: '초경량 노트북', icon: '💻', cat: 'tech', price: 1450000, lv: 5, d: { mood: 14 }, sk: { code: 4 }, jx: { freelance_web: 30 }, coll: 1, work: 4 },
+    cake:       { name: '케이크 한 조각', icon: '🍰', cat: 'food', price: 7000,    lv: 1, d: { hunger: 18, mood: 8 }, sk: { cook: 2 }, coll: 0, use: 1 },
+    coffee:     { name: '스페셜티 커피', icon: '☕', cat: 'food', price: 6500,    lv: 1, d: { hunger: 8, energy: 6, mood: 4 }, sk: { cook: 2 }, jx: { cafe_alba: 10 }, coll: 0, use: 1 },
+    fruit_box:  { name: '과일 선물세트', icon: '🍎', cat: 'food', price: 39000,   lv: 2, d: { hunger: 14, mood: 6, hygiene: 4 }, sk: { cook: 1 }, coll: 0, use: 1 },
+    hanwoo:     { name: '한우 등심', icon: '🥩', cat: 'food', price: 89000,       lv: 3, d: { hunger: 24, mood: 14 }, sk: { cook: 2 }, coll: 0, use: 1 },
+    gym_gloves: { name: '트레이닝 글러브', icon: '🥊', cat: 'sport', price: 39000, lv: 2, d: { mood: 5 }, fit: 3, jx: { trainer: 10 }, coll: 1 },
+    bike:       { name: '로드 자전거', icon: '🚴', cat: 'sport', price: 780000,   lv: 4, d: { mood: 12 }, fit: 5, jx: { athlete: 15 }, coll: 1 },
+    camping:    { name: '캠핑 세트', icon: '🏕️', cat: 'sport', price: 240000,   lv: 3, d: { mood: 14, energy: 6 }, sk: { fit: 2 }, coll: 1 },
+    golf:       { name: '골프 클럽 세트', icon: '⛳', cat: 'sport', price: 980000, lv: 5, d: { mood: 10 }, sk: { biz: 2 }, coll: 1 },
+    sofa_modern:{ name: '모던 소파', icon: '🛋️', cat: 'luxury', price: 890000,   lv: 4, d: { mood: 12, energy: 6 }, sk: { design: 1 }, coll: 1 },
+    art_piece:  { name: '갤러리 아트', icon: '🖼️', cat: 'luxury', price: 1200000, lv: 5, d: { mood: 16 }, sk: { design: 3 }, jx: { design_studio: 20 }, coll: 1 },
+    watch:      { name: '명품 시계', icon: '⌚', cat: 'luxury', price: 4500000,   lv: 6, d: { mood: 20 }, sk: { biz: 3 }, coll: 1 },
+    hotel_night:{ name: '호텔 1박', icon: '🏨', cat: 'luxury', price: 260000,    lv: 3, d: { mood: 20, energy: 8, hygiene: 8 }, sk: { biz: 1 }, coll: 0, use: 1 }
   };
   var MALL_ORDER = [
     'sneakers', 'coat', 'perfume', 'hair_care',
@@ -1862,7 +1976,7 @@
     stats: { hunger: 74, energy: 84, mood: 72, hygiene: 90 },
     clock: { day: 1, hour: 7 },
     wallet: { money: 42000 },
-    career: { xp: 0, job: 'alba', officeUnlocked: false, fit: 0, tree: {}, jobXp: {} },
+    career: { xp: 0, job: 'alba', officeUnlocked: false, fit: 0, vigor: 0, tree: {}, jobXp: {} },
     skills: { code: 0, design: 0, cook: 0, biz: 0 },
     room: { '1,2': 'bed', '3,3': 'rug' },
     office: {},
@@ -1878,7 +1992,7 @@
     mall: { own: {}, sat: 30 },
     bank: null,
     tax: { last: null, slips: [], paid: { income: 0, biz: 0 } },
-    settings: { sound: true, seen: false, ver: 0, space: 'home', siteId: null, autoMode: false, autoEvery: 60000, autoCfg: { rest: true, eat: true, shower: true, mood: true, work: true }, cloudSeen: false }
+    settings: { sound: true, seen: false, ver: 0, space: 'home', siteId: null, autoMode: false, autoEvery: 60000, autoCfg: { rest: true, eat: true, shower: true, mood: true, work: true }, cloudSeen: false, speed: 1 }
   };
 
   /* =========================================================
@@ -2021,11 +2135,11 @@
         tone: SITE_TONES[x.tone] ? x.tone : (job ? jobSiteTone(job) : 'office'),
         size: clamp(size, 6, 8),
         upg: {
-          facility: clamp(Math.floor((x.upg && x.upg.facility) || 0), 0, 5),
-          marketing: clamp(Math.floor((x.upg && x.upg.marketing) || 0), 0, 5),
-          quality: clamp(Math.floor((x.upg && x.upg.quality) || 0), 0, 5)
+          facility: clamp(Math.floor((x.upg && x.upg.facility) || 0), 0, UPG_MAX),
+          marketing: clamp(Math.floor((x.upg && x.upg.marketing) || 0), 0, UPG_MAX),
+          quality: clamp(Math.floor((x.upg && x.upg.quality) || 0), 0, UPG_MAX)
         },
-        rep: (typeof x.rep === 'number' && isFinite(x.rep)) ? clamp(x.rep, 0, 100) : 50,
+        rep: (typeof x.rep === 'number' && isFinite(x.rep)) ? clamp(x.rep, 0, REP_MAX) : 50,
         boostDays: (typeof x.boostDays === 'number' && isFinite(x.boostDays)) ? Math.max(0, Math.floor(x.boostDays)) : 0,
         boostPct: (typeof x.boostPct === 'number' && isFinite(x.boostPct)) ? Math.max(0, x.boostPct) : 0,
         furn: cleanFurnMap(x.furn)
@@ -2088,6 +2202,7 @@
       if (typeof ca.officeUnlocked === 'boolean') S.career.officeUnlocked = ca.officeUnlocked;
       else if (JOBS[S.career.job] && JOBS[S.career.job].kind === '사업') S.career.officeUnlocked = true;
       if (typeof ca.fit === 'number' && isFinite(ca.fit)) S.career.fit = clamp(ca.fit, 0, 100);
+      if (typeof ca.vigor === 'number' && isFinite(ca.vigor) && ca.vigor > 0) S.career.vigor = clamp(ca.vigor, 0, 100000);
       if (ca.tree && typeof ca.tree === 'object' && !Array.isArray(ca.tree)) {
         var treeClean = {};
         for (var tk in ca.tree) {
@@ -2161,6 +2276,7 @@
       if (typeof se.autoEvery === 'number') S.settings.autoEvery = se.autoEvery;
       if (se.autoCfg && typeof se.autoCfg === 'object') S.settings.autoCfg = se.autoCfg;
       if (typeof se.cloudSeen === 'boolean') S.settings.cloudSeen = se.cloudSeen;
+      if (se.speed === 5 || se.speed === 10 || se.speed === 1) S.settings.speed = se.speed;
       if (se.space === 'office' && S.career.officeUnlocked) S.settings.space = 'office';
       if (typeof se.siteId === 'string' && siteById(se.siteId)) S.siteId = se.siteId;
     }
@@ -3051,6 +3167,14 @@
     var mm = m % 60;
     return pad2(hh) + ':' + pad2(mm);
   }
+  /* 게임 달력: Day 1 = 월요일, 7일마다 한 주 */
+  var WEEKDAY = ['월', '화', '수', '목', '금', '토', '일'];
+  function weekdayOf(day) {
+    var d = Math.max(1, Math.floor(day || 1));
+    return WEEKDAY[(d - 1) % 7];
+  }
+  function weekdayName(day) { return weekdayOf(day) + '요일'; }
+  function clockText() { return fmtTime(S.clock.hour); }
   function addStat(k, v) {
     if (k === 'sleep') k = 'energy';
     if (S.stats[k] === undefined) return;
@@ -3074,6 +3198,93 @@
     var h = S.clock.hour + hs;
     while (h >= 24) { h -= 24; S.clock.day += 1; dayRolled = true; }
     S.clock.hour = h;
+  }
+
+  /* =========================================================
+     6a. 게임 시간 — 현실 시간 연동 + 1x / 5x / 10x 배속
+     1배속 = 현실 1초에 게임 1분 (현실 1분 = 게임 1시간)
+     배속을 올리면 같은 현실 시간에 게임 시간이 그만큼 빨리 흐른다.
+  ========================================================= */
+  var GAME_MIN_PER_SEC = 1;
+  var CLOCK_SAVE_EVERY = 20;          /* 현실 20초마다 자동 저장 */
+  var timeAcc = 0;                    /* 아직 반영하지 않은 게임 분 */
+  var timeSaveSec = 0;                /* 저장용 현실 초 누적 */
+  var timeShiftMark = '';
+
+  function speedOf() {
+    var v = Number(S.settings && S.settings.speed);
+    return (v === 5 || v === 10) ? v : 1;
+  }
+  function setSpeed(n) {
+    n = Number(n);
+    if (n !== 5 && n !== 10) n = 1;
+    S.settings.speed = n;
+    timeAcc = 0;
+    save(KEY.settings, S.settings);
+    updateSpeedBar();
+    sfx('tap');
+    toast('⏩ 게임 시간 ' + n + '배속 · 현실 1분 = 게임 ' + n + '시간');
+  }
+  function updateSpeedBar() {
+    var el = $('speedBar');
+    if (!el) return;
+    var sp = speedOf();
+    var btns = el.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('on', Number(btns[i].getAttribute('data-kind')) === sp);
+    }
+  }
+  /* 직원 출퇴근 상태가 바뀌었는지 확인하는 서명 */
+  function staffShiftMark() {
+    var out = '';
+    for (var i = 0; i < S.staff.length; i++) out += shiftStatus(S.staff[i]).charAt(0);
+    return S.clock.day + '|' + Math.floor(S.clock.hour) + '|' + out;
+  }
+  /* 시간 경과 공통 처리 — 하루가 바뀌면 직원 정산·이자·홍보도 함께 */
+  function advanceClock(hours) {
+    if (!(hours > 0)) return 0;
+    var dayBefore = S.clock.day;
+    decay(hours);
+    advance(hours);
+    var days = S.clock.day - dayBefore;
+    if (days > 0) {
+      settleStaff(days);
+      dayExtras(days);
+    }
+    clampStats();
+    return days;
+  }
+  /* 매 프레임 호출: 현실 dt초 → 게임 시간. 반환값은 지나간 날 수 */
+  function clockTick(dtSec) {
+    if (!(dtSec > 0)) return 0;
+    timeAcc += dtSec * speedOf() * GAME_MIN_PER_SEC;
+    var mins = Math.floor(timeAcc);
+    if (mins <= 0) return 0;
+    timeAcc -= mins;
+    var prevMark = staffShiftMark();
+    var days = advanceClock(mins / 60);
+    updateHUD();
+    timeSaveSec += dtSec;
+    if (days > 0 || timeSaveSec >= CLOCK_SAVE_EVERY) {
+      timeSaveSec = 0;
+      saveAll();
+    }
+    var mark = staffShiftMark();
+    if (mark !== prevMark) {
+      var hourChanged = prevMark.split('|')[1] !== mark.split('|')[1];
+      timeShiftMark = mark;
+      if (hourChanged && S.staff.length && currentTab === 'staff' && !busy) renderPanes();
+    }
+    if (days > 0) {
+      toast('📅 Day ' + S.clock.day + ' · ' + weekdayName(S.clock.day) + ' — 새 하루가 시작됐어요');
+      if (S.staff.length) {
+        setTimeout(function () {
+          var r = S.staffReport;
+          if (r) toast('👥 직원 정산 ' + (r.profit >= 0 ? '+' : '') + won(r.profit) + ' · 매출 ' + won(r.rev) + ' − 일급 ' + won(r.wage));
+        }, 900);
+      }
+    }
+    return days;
   }
 
   function owned(id) { return S.inv[id] || 0; }
@@ -3265,6 +3476,89 @@
     S.siteId = site.id;
   }
 
+  /* ----- 업종별 직원 출퇴근 시간 -----
+     사업장의 직업 계열(은행·IT·카페·미용·운동·유통·생산…)마다 출퇴근 시간이 다르다.
+     직원 카드에 출퇴근 시간과 지금 상태(출근 전 / 근무 중 / 퇴근)를 보여 주고,
+     고용한 날의 남은 근무 시간만큼만 그 날 매출·일급을 정산한다. */
+  var SHIFTS = {
+    bank:    { s: 9,  e: 16 },
+    it:      { s: 9,  e: 18 },
+    design:  { s: 9,  e: 18 },
+    office:  { s: 9,  e: 18 },
+    food:    { s: 8,  e: 17 },
+    beauty:  { s: 10, e: 20 },
+    sport:   { s: 6,  e: 15 },
+    retail:  { s: 7,  e: 16 },
+    factory: { s: 8,  e: 17 }
+  };
+  var SHIFT_STATE = { work: '근무 중', before: '출근 전', off: '퇴근' };
+  function jobLineOf(jobId) {
+    var l = JOB_LINE[jobId];
+    if (l && l.line) return l.line;
+    var jb = JOBS[jobId];
+    if (jb && jb.kind === '사업') return 'office';
+    if (jb && jb.mastery && jb.mastery.length === 1) {
+      var m = jb.mastery[0];
+      if (m === 'cook') return 'food';
+      if (m === 'design') return 'design';
+      if (m === 'code') return 'it';
+    }
+    return 'office';
+  }
+  function shiftForSite(siteId) {
+    var site = siteById(siteId);
+    var line = site ? jobLineOf(site.jobId) : 'office';
+    var sh = SHIFTS[line] || SHIFTS.office;
+    return { s: sh.s, e: sh.e, line: line };
+  }
+  function cleanShift(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var s = Number(raw.s), e = Number(raw.e);
+    if (!isFinite(s) || !isFinite(e)) return null;
+    s = clamp(Math.floor(s), 0, 23);
+    e = clamp(Math.floor(e), 1, 24);
+    if (e <= s) e = Math.min(24, s + 1);
+    return { s: s, e: e };
+  }
+  function shiftOf(st) {
+    if (st && st.shift) {
+      var c = cleanShift(st.shift);
+      if (c) return c;
+    }
+    return shiftForSite(staffSiteId(st));
+  }
+  function shiftHoursOf(st) {
+    var sh = shiftOf(st);
+    return Math.max(1, sh.e - sh.s);
+  }
+  function shiftTextOf(st) {
+    var sh = shiftOf(st);
+    return pad2(sh.s) + ':00~' + pad2(sh.e % 24) + ':00';
+  }
+  function shiftStatus(st, hour) {
+    var h = (typeof hour === 'number' && isFinite(hour)) ? hour : S.clock.hour;
+    var sh = shiftOf(st);
+    if (h < sh.s) return 'before';
+    if (h >= sh.e) return 'off';
+    return 'work';
+  }
+  /* 그 직원이 하루 중 실제로 근무한 비율 (고용한 날만 부분 근무) */
+  function shiftAttendance(st, day) {
+    if (!st || typeof st.hireHour !== 'number' || !isFinite(st.hireHour)) return 1;
+    var hiredDay = (typeof st.hiredDay === 'number') ? st.hiredDay : st.hireDay;
+    if (typeof day === 'number' && hiredDay !== day) return 1;
+    var sh = shiftOf(st);
+    var span = Math.max(1, sh.e - sh.s);
+    var from = Math.max(sh.s, st.hireHour);
+    var to = Math.min(sh.e, 24);
+    return clamp((to - from) / span, 0, 1);
+  }
+  function shiftBadge(st) {
+    var s = shiftStatus(st);
+    return '<span class="shiftbadge ' + s + '">' + SHIFT_STATE[s] + '</span>';
+  }
+  function shiftStateName(st) { return SHIFT_STATE[shiftStatus(st)] || '근무 중'; }
+
   function cleanStaff(arr) {
     var out = [];
     for (var i = 0; i < arr.length; i++) {
@@ -3283,6 +3577,8 @@
         cond: typeof x.cond === 'number' && isFinite(x.cond) ? clamp(x.cond, 0, 100) : 85,
         seat: typeof x.seat === 'string' ? x.seat : null,
         site: (typeof x.site === 'string' && x.site) ? x.site : null,
+        shift: cleanShift(x.shift),
+        hireHour: (typeof x.hireHour === 'number' && isFinite(x.hireHour)) ? clamp(x.hireHour, 0, 23.99) : null,
         hiredDay: typeof x.hiredDay === 'number' && isFinite(x.hiredDay) ? x.hiredDay : 1
       });
     }
@@ -3460,15 +3756,17 @@
     var rev = 0, wage = 0, xp = 0, skills = {}, rest = 0;
     var per = {};
     for (var d = 0; d < days; d++) {
+      var dayNo = S.clock.day - days + d;   /* 이번에 정산할 날짜(고용한 날은 남은 근무시간만큼만) */
       for (var i = 0; i < S.staff.length; i++) {
         var st = S.staff[i];
         var task = TASKS[st.task] || TASKS.project;
         var tr = TRAITS[st.trait] || { cond: 0 };
-        var r1 = staffRevenueOf(st), w1 = staffWageOf(st);
+        var att = shiftAttendance(st, dayNo);
+        var r1 = Math.round(staffRevenueOf(st) * att), w1 = Math.round(staffWageOf(st) * att);
         rev += r1;
         wage += w1;
         var sid = staffSiteId(st) || 'none';
-        if (!per[sid]) per[sid] = { id: sid, name: siteNameOf(sid), rev: 0, wage: 0, staffDays: 0 };
+        if (!per[sid]) per[sid] = { id: sid, name: siteNameOf(sid), rev: 0, wage: 0, staffDays: 0, shift: shiftTextOf(st) };
         per[sid].rev += r1;
         per[sid].wage += w1;
         per[sid].staffDays += 1;
@@ -3543,7 +3841,7 @@
     return out;
   }
   function siteStaffCount(siteId) { return siteStaff(siteId).length; }
-  function hireSiteId() { return activeSiteId(); }
+  function hireSiteId() { return hireTargetId(); }
   function applicantById(id) {
     for (var i = 0; i < S.applicants.length; i++) { if (S.applicants[i].id === id) return S.applicants[i]; }
     return null;
@@ -3586,7 +3884,8 @@
     var stNew = {
       id: 's' + S.staffSeq + '_' + Math.floor(Math.random() * 1000),
       name: a.name, role: a.role, skill: a.skill, trait: a.trait,
-      wage: a.wage, task: 'project', cond: 88, seat: null, site: sid, hiredDay: S.clock.day
+      wage: a.wage, task: 'project', cond: 88, seat: null, site: sid,
+      shift: shiftForSite(sid), hireHour: S.clock.hour, hiredDay: S.clock.day
     };
     S.staff.push(stNew);
     var seatKey = autoAssignSeat(stNew);
@@ -3661,6 +3960,7 @@
     if (staffSiteId(st) === siteId) { toast('이미 이 사업장 소속이에요'); sfx('tap'); closeModal(); return; }
     st.site = siteId;
     st.seat = null;
+    st.shift = shiftForSite(siteId);
     autoAssignSeat(st);
     syncStaffSeats();
     saveAll();
@@ -4056,8 +4356,8 @@
      · 오토 설정 패널에서 전체 ON/OFF 와 항목별 ON/OFF 를 고른다
        (휴식·식사·샤워·기분·일하기)
      · 켜 둔 항목의 욕구가 50% 이하로 떨어지면 알아서 실행
-     · 뜨는 이벤트·알림 모달은 안전하게 기본 선택지로 처리
-       (환영·업데이트·오토 설정 모달은 유저가 닫을 때까지 대기)
+     · 뜨는 이벤트·미션·레벨업·승진·안내 모달은 오토모드도 절대 대신 누르지 않고
+       이용자가 직접 고를 때까지 기다린다(대기 중에는 다음 걸음도 미룸)
   ========================================================= */
   var AUTO_LOW = 50;                 /* 이 값 이하로 떨어지면 알아서 */
   var AUTO_MS_DEFAULT = 60000;
@@ -4217,7 +4517,7 @@
     return autoExecute(plan);
   }
 
-  /* 이벤트 모달은 돈이 들지 않는 기본 선택지, 알림 모달은 확인 버튼 */
+  /* 이벤트 모달은 돈이 들지 않는 기본 선택지(참고용). 자동으로 누르지는 않는다. */
   function autoChoiceIdx() {
     for (var i = 0; i < modalActions.length; i++) {
       var lab = modalActions[i].label || '';
@@ -4227,30 +4527,19 @@
     }
     return 0;
   }
-  function autoAnswerModal() {
-    var idx = (modalKind === 'event') ? autoChoiceIdx() : 0;
-    var a = modalActions[idx] || modalActions[0];
-    closeModal();
-    if (a && a.run) {
-      autoRunning = true;
-      try { a.run(); } finally { autoRunning = false; }
-    }
-    return true;
-  }
-
+  /* 모달(이벤트·미션·레벨업·승진·안내)은 언제나 사용자가 직접 고를 때까지 대기한다.
+     오토모드는 모달을 대신 눌러 닫지 않는다. */
   function autoShouldWaitModal() {
-    return modalOpen() && modalKind !== 'event' && modalKind !== 'notice';
+    return modalOpen();
   }
 
   function autoTick(nowArg) {
     var t = typeof nowArg === 'number' ? nowArg : Date.now();
     if (!autoModeOn()) { stopAutoTimer(); updateAutoButton(t); return false; }
     if (modalOpen()) {
-      if (!autoShouldWaitModal()) {
-        autoAnswerModal();
-        updateAutoButton(t);
-        return true;
-      }
+      /* ⚠️ 모달은 절대 자동으로 누르지 않는다 — 이용자가 선택할 때까지 쉰다.
+         대기하는 동안 다음 걸음의 시계도 뒤로 밀어, 닫자마자 바로 실행되지 않게 한다. */
+      autoDeadline = t + autoEvery();
       updateAutoButton(t);
       return false;
     }
@@ -5470,6 +5759,441 @@
     return out;
   }
 
+  /* =========================================================
+     9b. 업종별 인테리어 그래픽 (2026-12-12)
+     상점의 사업장 가구를 업종(카페·미용·운동·유통·생산·금융·IT·디자인)별
+     실루엣·색·디테일로 그린다. 같은 함수라도 업종 팔레트를 써서 톤이 다르다.
+  ========================================================= */
+  var INDPAL = {
+    cafe:    function () { return isDark() ? ['#5f3f28', '#432c1b', '#37241a'] : ['#cf9257', '#ad7240', '#96602f']; },
+    beauty:  function () { return isDark() ? ['#6d4b60', '#4c3344', '#3d2937'] : ['#eccadb', '#d4a6bf', '#bd8ea9']; },
+    fitness: function () { return isDark() ? ['#3f4a44', '#2c352f', '#232b26'] : ['#a3bcae', '#83a391', '#6f8f7c']; },
+    retail:  function () { return isDark() ? ['#4a5560', '#343d46', '#2b323a'] : ['#dbe5ec', '#bdcad5', '#a5b3c0']; },
+    factory: function () { return isDark() ? ['#4b5259', '#343a40', '#2b3035'] : ['#c6cdd4', '#a3acb4', '#8b939c']; },
+    bank:    function () { return isDark() ? ['#3f4a55', '#2d353d', '#242b32'] : ['#d6e1e9', '#b7c6d3', '#9cacbb']; },
+    design:  function () { return isDark() ? ['#5a4a5c', '#403444', '#332a37'] : ['#ecd9ea', '#cfb6cf', '#b79bb7']; },
+    it:      function () { return isDark() ? ['#4d5266', '#383d4d', '#2d3140'] : ['#657085', '#4b5266', '#3d4456']; }
+  };
+  function indP(cat) {
+    var f = INDPAL[cat];
+    return f ? f() : (isDark() ? ['#5b5348', '#403a31', '#332e27'] : ['#d3c5ae', '#b4a38a', '#9b8b73']);
+  }
+  function lampDot(x, y, r, on) {
+    circle(x, y, r, on ? 'rgba(255,214,140,.95)' : 'rgba(150,136,120,.5)');
+  }
+
+  /* ---- 운동 ---- */
+  function drawYogaMat(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var cols = isDark() ? ['#3d5a4c', '#2b4438', '#233a2f'] : ['#7fb69a', '#5e9c80', '#4f896e'];
+    boxAt(gx, gy, 0.92, 3, cols, 0);
+    facePatch(gx, gy, 0.92, 3, 0.12, 0.2, 0.88, 0.35, isDark() ? 'rgba(255,255,255,.10)' : 'rgba(255,255,255,.4)');
+    boxAt(gx + 0.28, gy + 0.26, 0.14, 7, isDark() ? ['#7c8f86', '#5b6c64', '#4c5b54'] : ['#dfe9e4', '#c2d0c9', '#adbbb4'], 3);
+  }
+  function drawGymRack(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.40, G.th * 0.44);
+    var steel = STEEL(), dark = isDark() ? ['#3c4348', '#2b3135', '#23282c'] : ['#595f66', '#43484e', '#373b40'];
+    boxAt(gx, gy, 0.20, 40, dark);
+    boxAt(gx, gy, 0.20, 40, dark, 0);
+    for (var i = 0; i < 2; i++) {
+      var ox = i === 0 ? -0.30 : 0.30;
+      boxAt(gx + ox, gy + ox * 0.3, 0.30, 6, steel, 22 + i * 4);
+      circle(px(gx + ox, gy + ox * 0.3), py(gx + ox, gy + ox * 0.3) - 26 - i * 4, G.tw * 0.17,
+        isDark() ? 'rgba(70,78,86,.95)' : 'rgba(96,104,114,.95)');
+    }
+    boxAt(gx, gy - 0.04, 0.62, 3, steel, 44);
+  }
+  function drawTreadmill(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.44, G.th * 0.44);
+    var body = indP('fitness'), steel = STEEL();
+    boxAt(gx, gy, 0.92, 6, body);
+    facePatch(gx, gy, 0.92, 6, 0.08, 0.15, 0.92, 0.7, isDark() ? 'rgba(30,38,34,.85)' : 'rgba(48,60,54,.75)');
+    for (var i = 0; i < 4; i++) {
+      facePatch(gx, gy, 0.92, 6, 0.10 + i * 0.2, 0.16, 0.18 + i * 0.2, 0.68, isDark() ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.18)');
+    }
+    boxAt(gx + 0.30, gy - 0.28, 0.12, 30, steel);
+    boxAt(gx + 0.30, gy - 0.28, 0.26, 8, isDark() ? ['#22262b', '#14181c', '#0f1215'] : ['#3c4349', '#272c31', '#1d2226'], 30);
+    facePatch(gx + 0.30, gy - 0.28, 0.26, 8, 0.12, 0.2, 0.88, 0.8, isDark() ? 'rgba(120,215,235,.85)' : 'rgba(90,175,205,.6)', 30);
+  }
+  function drawRecoveryBed(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.42, G.th * 0.46);
+    var body = indP('fitness');
+    boxAt(gx, gy, 0.92, 8, body);
+    boxAt(gx, gy - 0.02, 0.82, 10, isDark() ? ['#f0efe8', '#d8d5c9', '#c4c1b4'] : ['#ffffff', '#f0ede2', '#ddd9cb'], 9);
+    boxAt(gx - 0.22, gy - 0.22, 0.36, 5, isDark() ? ['#c8d8d0', '#a6b8ae', '#93a59b'] : ['#e8f4ee', '#cfe3d8', '#bad2c4'], 19);
+    facePatch(gx, gy, 0.82, 10, 0.10, 0.14, 0.90, 0.3, isDark() ? 'rgba(120,230,190,.22)' : 'rgba(120,200,170,.18)', 19);
+  }
+
+  /* ---- 미용 ---- */
+  function drawStylingChair(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.34, G.th * 0.38);
+    var steel = STEEL(), body = indP('beauty');
+    boxAt(gx, gy, 0.34, 12, steel);
+    boxAt(gx, gy, 0.62, 10, body, 12);
+    boxAt(gx, gy - 0.05, 0.58, 22, body, 20);
+    boxAt(gx, gy, 0.34, 3, isDark() ? ['#2c2f34', '#1e2125', '#171a1e'] : ['#4a4f57', '#353940', '#2a2e34']);
+  }
+  function drawBeautyMirror(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.24, G.th * 0.28);
+    boxAt(gx, gy, 0.24, 6, STEEL());
+    boxAt(gx, gy, 0.62, 40, isDark() ? ['#2a2228', '#1d171c', '#171216'] : ['#efe3ec', '#d8c6d2', '#c7b3c0'], 6);
+    facePatch(gx, gy, 0.62, 40, 0.10, 0.08, 0.90, 0.92, isDark() ? 'rgba(190,215,225,.32)' : 'rgba(220,240,248,.72)', 6);
+    for (var i = 0; i < 5; i++) {
+      var v = 0.12 + i * 0.19;
+      lampDot(px(gx - 0.32, gy + 0.3), py(gx - 0.32, gy + 0.3) - 6 - i * 7, 2.2, true);
+      lampDot(px(gx + 0.32, gy - 0.3), py(gx + 0.32, gy - 0.3) - 6 - i * 7, 2.2, true);
+    }
+  }
+  function drawBeautyTrolley(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.28, G.th * 0.32);
+    var steel = STEEL(), body = indP('beauty');
+    boxAt(gx, gy, 0.52, 4, steel, 0);
+    boxAt(gx, gy, 0.52, 4, body, 14);
+    boxAt(gx, gy - 0.02, 0.46, 4, steel, 20);
+    var bottles = isDark() ? ['#b46c8c', '#4b8fa0', '#c9a24a'] : ['#d76f9c', '#5fa8bd', '#e3b64f'];
+    for (var i = 0; i < 3; i++) {
+      boxAt(gx - 0.16 + i * 0.16, gy + 0.16 - i * 0.14, 0.10, 8, [bottles[i], bottles[i], bottles[i]], 22);
+    }
+  }
+  function drawDryerStation(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.38, G.th * 0.42);
+    var steel = STEEL(), body = indP('beauty');
+    boxAt(gx, gy, 0.30, 16, steel);
+    boxAt(gx, gy, 0.50, 10, body, 16);
+    boxAt(gx, gy, 0.46, 6, steel, 44);
+    facePatch(gx, gy, 0.46, 6, 0.1, 0.1, 0.9, 0.9, isDark() ? 'rgba(150,170,180,.55)' : 'rgba(255,255,255,.35)', 44);
+    circle(px(gx, gy) + 6, py(gx, gy) - 30, 8, isDark() ? 'rgba(190,205,215,.5)' : 'rgba(220,235,245,.85)');
+  }
+  function drawWashBasin(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.36, G.th * 0.4);
+    var steel = STEEL();
+    boxAt(gx, gy, 0.44, 16, steel);
+    boxAt(gx, gy, 0.58, 6, isDark() ? ['#8ea6b3', '#677d89', '#576b76'] : ['#e8f2f7', '#c8dbe4', '#b3c8d3'], 16);
+    ellipse(px(gx, gy), py(gx, gy) - 24, G.tw * 0.19, G.th * 0.36, isDark() ? 'rgba(120,160,180,.9)' : 'rgba(160,205,225,.95)');
+    boxAt(gx - 0.02, gy - 0.30, 0.06, 10, steel, 22);
+  }
+
+  /* ---- 유통 ---- */
+  function drawRetailShelf(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.42, G.th * 0.46);
+    var body = indP('retail');
+    boxAt(gx, gy, 0.82, 34, body);
+    var goods = isDark()
+      ? ['#c86f5a', '#5d8fb0', '#c9a24a', '#6fa78a']
+      : ['#e8875e', '#5f9fc4', '#e8b74e', '#6fb08f'];
+    for (var r = 0; r < 3; r++) {
+      var v = 0.14 + r * 0.28;
+      facePatch(gx, gy, 0.82, 34, 0.04, v, 0.96, v + 0.03, isDark() ? 'rgba(0,0,0,.35)' : 'rgba(120,110,100,.25)');
+      for (var g2 = 0; g2 < 4; g2++) {
+        facePatch(gx, gy, 0.82, 34, 0.08 + g2 * 0.22, v + 0.05, 0.24 + g2 * 0.22, v + 0.22, goods[(r + g2) % goods.length]);
+      }
+    }
+  }
+  function drawPosCounter(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.40, G.th * 0.44);
+    var body = indP('retail');
+    boxAt(gx, gy, 0.72, 12, body);
+    facePatch(gx, gy, 0.72, 12, 0.06, 0.55, 0.94, 0.62, isDark() ? 'rgba(0,0,0,.3)' : 'rgba(90,110,125,.25)');
+    boxAt(gx + 0.10, gy - 0.06, 0.24, 8, isDark() ? ['#2a2f36', '#1b1f24', '#14181c'] : ['#4a525c', '#343b44', '#29303a'], 12);
+    facePatch(gx + 0.10, gy - 0.06, 0.24, 8, 0.14, 0.18, 0.86, 0.82, isDark() ? 'rgba(140,225,190,.9)' : 'rgba(85,190,150,.8)', 12);
+    facePatch(gx, gy, 0.72, 12, 0.62, 0.16, 0.90, 0.46, isDark() ? 'rgba(255,255,255,.5)' : 'rgba(255,255,255,.85)', 12);
+  }
+  function drawWarehouseRack(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.44, G.th * 0.48);
+    var body = indP('retail');
+    boxAt(gx, gy, 0.86, 46, body);
+    var box = isDark() ? ['#8a6a44', '#6d5233', '#5c4529'] : ['#c9a06a', '#a8814e', '#91703f'];
+    for (var r = 0; r < 3; r++) {
+      var v = 0.14 + r * 0.28;
+      facePatch(gx, gy, 0.86, 46, 0.03, v, 0.97, v + 0.02, isDark() ? 'rgba(0,0,0,.32)' : 'rgba(110,100,90,.25)');
+      for (var g3 = 0; g3 < 2; g3++) {
+        facePatch(gx, gy, 0.86, 46, 0.10 + g3 * 0.46, v + 0.04, 0.46 + g3 * 0.46, v + 0.22, box[(r + g3) % 3]);
+      }
+    }
+  }
+  function drawShowWindow(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.34, G.th * 0.38);
+    var glass = isDark() ? 'rgba(170,205,220,.28)' : 'rgba(210,235,245,.7)';
+    boxAt(gx, gy, 0.46, 46, isDark() ? ['#3a4048', '#272c32', '#20242a'] : ['#d5dce3', '#b6c0c9', '#a1acb6']);
+    facePatch(gx, gy, 0.46, 46, 0.08, 0.06, 0.92, 0.94, glass);
+    boxAt(gx, gy - 0.04, 0.22, 20, isDark() ? ['#c98f7a', '#a5715e', '#8d5f4e'] : ['#f0c0a8', '#d29b82', '#bd856d'], 8);
+    circle(px(gx, gy) + 2, py(gx, gy) - 34, 5, isDark() ? '#e7c4ac' : '#f7d9c0');
+  }
+  function drawDeliveryVan(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.46, G.th * 0.48);
+    var body = isDark() ? ['#8a8f96', '#6b7178', '#5c6269'] : ['#eef2f6', '#d3dbe2', '#bfc8d1'];
+    boxAt(gx, gy, 0.90, 22, body);
+    facePatch(gx, gy, 0.90, 22, 0.06, 0.2, 0.94, 0.52, isDark() ? 'rgba(200,120,90,.8)' : 'rgba(230,140,100,.85)');
+    boxAt(gx - 0.30, gy + 0.30, 0.20, 6, isDark() ? ['#23262a', '#16181c', '#101215'] : ['#3e444b', '#2a2f35', '#20242a'], 0);
+    boxAt(gx + 0.26, gy - 0.26, 0.20, 6, isDark() ? ['#23262a', '#16181c', '#101215'] : ['#3e444b', '#2a2f35', '#20242a'], 0);
+  }
+
+  /* ---- 생산 ---- */
+  function drawWorkbench(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.44, G.th * 0.46);
+    var leg = DESK_LEG(), top = indP('factory');
+    legs(gx, gy, 0.32, 16, leg);
+    boxAt(gx, gy, 0.90, 6, top, 16);
+    boxAt(gx + 0.16, gy + 0.14, 0.22, 6, isDark() ? ['#6b7078', '#4d5259', '#3f444a'] : ['#c3cad2', '#a3abb4', '#8d959e'], 22);
+    boxAt(gx - 0.22, gy - 0.14, 0.16, 8, isDark() ? ['#b8634f', '#8f4a3c', '#7a3d32'] : ['#e07a5f', '#c05c45', '#a94c38'], 22);
+  }
+  function drawConveyor(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.46, G.th * 0.48);
+    var steel = STEEL();
+    boxAt(gx, gy, 0.94, 8, steel);
+    facePatch(gx, gy, 0.94, 8, 0.04, 0.3, 0.96, 0.5, isDark() ? 'rgba(35,40,45,.9)' : 'rgba(70,78,86,.75)');
+    for (var i = 0; i < 4; i++) {
+      facePatch(gx, gy, 0.94, 8, 0.08 + i * 0.23, 0.34, 0.14 + i * 0.23, 0.46, isDark() ? 'rgba(200,210,220,.25)' : 'rgba(255,255,255,.55)');
+    }
+    var box = isDark() ? ['#b98a52', '#93703e', '#7d5f34'] : ['#e0b476', '#c3965a', '#a87e47'];
+    boxAt(gx - 0.18, gy - 0.06, 0.24, 10, box, 8);
+    boxAt(gx + 0.22, gy + 0.10, 0.20, 8, box, 8);
+  }
+  function drawRobotArm(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.30, G.th * 0.34);
+    var steel = STEEL(), acc = isDark() ? ['#e08a5a', '#b96a41', '#a35b38'] : ['#f09a63', '#d47b45', '#bf6c3a'];
+    boxAt(gx, gy, 0.44, 10, isDark() ? ['#3d434a', '#2b3036', '#242930'] : ['#6b737c', '#535a63', '#454b54']);
+    boxAt(gx, gy, 0.16, 26, steel, 10);
+    boxAt(gx + 0.12, gy - 0.12, 0.14, 8, acc, 32);
+    var swing = Math.sin(now * 0.0012) * 0.14;
+    boxAt(gx + 0.12 + swing, gy - 0.12 - swing, 0.12, 16, acc, 36);
+    boxAt(gx + 0.12 + swing, gy - 0.12 - swing, 0.10, 6, steel, 52);
+  }
+  function drawQaStation(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.40, G.th * 0.44);
+    var top = indP('factory');
+    legs(gx, gy, 0.30, 14, DESK_LEG());
+    boxAt(gx, gy, 0.84, 6, top, 14);
+    boxAt(gx - 0.14, gy - 0.12, 0.28, 10, isDark() ? ['#e6eef4', '#c9d5de', '#b3c1cc'] : ['#ffffff', '#e8eff5', '#d5dee6'], 20);
+    facePatch(gx - 0.14, gy - 0.12, 0.28, 10, 0.14, 0.2, 0.86, 0.8, isDark() ? 'rgba(110,190,230,.55)' : 'rgba(120,180,215,.4)', 20);
+    circle(px(gx + 0.24, gy + 0.18), py(gx + 0.24, gy + 0.18) - 22, 6, isDark() ? 'rgba(150,225,180,.85)' : 'rgba(90,190,140,.8)');
+    boxAt(gx + 0.24, gy + 0.18, 0.06, 8, STEEL(), 20);
+  }
+
+  /* ---- 금융 ---- */
+  function drawBankDesk(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.44, G.th * 0.46);
+    var body = indP('bank'), steel = STEEL();
+    boxAt(gx, gy, 0.86, 14, body);
+    facePatch(gx, gy, 0.86, 14, 0.06, 0.5, 0.94, 0.56, isDark() ? 'rgba(0,0,0,.28)' : 'rgba(90,110,130,.22)');
+    boxAt(gx, gy, 0.80, 20, isDark() ? 'rgba(175,210,230,.18)' : 'rgba(210,235,248,.55)', 14);
+    facePatch(gx, gy, 0.80, 20, 0.08, 0.08, 0.30, 0.92, isDark() ? 'rgba(200,225,240,.12)' : 'rgba(255,255,255,.35)', 14);
+    boxAt(gx - 0.16, gy - 0.10, 0.22, 6, isDark() ? ['#2f353c', '#1f242a', '#181c21'] : ['#4d555f', '#373e47', '#2b323a'], 14);
+    facePatch(gx - 0.16, gy - 0.10, 0.22, 6, 0.15, 0.2, 0.85, 0.8, isDark() ? 'rgba(130,215,240,.85)' : 'rgba(120,190,225,.7)', 14);
+  }
+  function drawSafe(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.34, G.th * 0.38);
+    var body = isDark() ? ['#4a5158', '#333940', '#2a3036'] : ['#7e878f', '#626a72', '#545b63'];
+    boxAt(gx, gy, 0.66, 30, body);
+    facePatch(gx, gy, 0.66, 30, 0.10, 0.12, 0.90, 0.88, isDark() ? 'rgba(60,68,76,.85)' : 'rgba(96,105,114,.85)');
+    circle(px(gx, gy), py(gx, gy) - 16, 7, isDark() ? 'rgba(200,210,220,.55)' : 'rgba(230,236,242,.85)');
+    facePatch(gx, gy, 0.66, 30, 0.44, 0.5, 0.56, 0.62, isDark() ? 'rgba(30,34,40,.9)' : 'rgba(60,66,74,.7)');
+  }
+  function drawAtm(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.30, G.th * 0.34);
+    var body = indP('bank');
+    boxAt(gx, gy, 0.54, 34, body);
+    facePatch(gx, gy, 0.54, 34, 0.12, 0.10, 0.88, 0.42, isDark() ? 'rgba(60,150,190,.8)' : 'rgba(80,160,205,.7)');
+    facePatch(gx, gy, 0.54, 34, 0.20, 0.55, 0.80, 0.62, isDark() ? 'rgba(30,34,40,.9)' : 'rgba(70,78,88,.6)');
+    facePatch(gx, gy, 0.54, 34, 0.30, 0.72, 0.70, 0.76, isDark() ? 'rgba(230,235,240,.5)' : 'rgba(255,255,255,.7)');
+  }
+  var drawBankServer = drawServerRack;
+  function drawQueueKiosk(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.24, G.th * 0.28);
+    boxAt(gx, gy, 0.16, 14, STEEL());
+    boxAt(gx, gy, 0.44, 32, indP('bank'), 14);
+    facePatch(gx, gy, 0.44, 32, 0.12, 0.12, 0.88, 0.46, isDark() ? 'rgba(90,200,230,.85)' : 'rgba(70,180,220,.75)', 14);
+    facePatch(gx, gy, 0.44, 32, 0.24, 0.60, 0.76, 0.66, isDark() ? 'rgba(240,220,160,.9)' : 'rgba(255,235,170,.95)', 14);
+  }
+
+  /* ---- 디자인 / IT ---- */
+  function drawProofPrinter(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.40, G.th * 0.44);
+    boxAt(gx, gy, 0.76, 16, indP('design'));
+    facePatch(gx, gy, 0.76, 16, 0.10, 0.3, 0.90, 0.38, isDark() ? 'rgba(0,0,0,.3)' : 'rgba(90,80,90,.2)');
+    facePatch(gx, gy, 0.76, 16, 0.30, 0.58, 0.70, 0.72, isDark() ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.95)', 16);
+    var pill = isDark() ? 'rgba(220,140,190,.85)' : 'rgba(230,140,180,.9)';
+    facePatch(gx, gy, 0.76, 16, 0.34, 0.60, 0.44, 0.70, pill, 16);
+    facePatch(gx, gy, 0.76, 16, 0.48, 0.60, 0.56, 0.70, isDark() ? 'rgba(120,200,230,.8)' : 'rgba(110,180,220,.85)', 16);
+    boxAt(gx, gy - 0.02, 0.30, 4, isDark() ? ['#3a3238', '#282229', '#211c22'] : ['#5c525a', '#453d44', '#383039'], 20);
+  }
+  function drawDevStation(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.46, G.th * 0.48);
+    var top = indP('it');
+    legs(gx, gy, 0.34, 22, DESK_LEG());
+    boxAt(gx, gy, 0.96, 6, top, 22);
+    var glow = nightish() ? 'rgba(150,225,255,.92)' : 'rgba(110,170,215,.55)';
+    monitorScreen(gx - 0.26, gy - 0.14, 0.28, 15, glow, 28);
+    monitorScreen(gx + 0.14, gy + 0.10, 0.28, 15, glow, 28);
+    boxAt(gx + 0.02, gy + 0.34, 0.14, 20, isDark() ? ['#2c3138', '#1e2228', '#171b20'] : ['#565f6b', '#3f4753', '#333a45']);
+    facePatch(gx + 0.02, gy + 0.34, 0.14, 20, 0.2, 0.2, 0.8, 0.7, isDark() ? 'rgba(120,235,180,.7)' : 'rgba(90,200,150,.6)');
+  }
+  function drawGrinderBar(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.42, G.th * 0.44);
+    var body = indP('cafe');
+    boxAt(gx, gy, 0.80, 12, body);
+    facePatch(gx, gy, 0.80, 12, 0.06, 0.5, 0.94, 0.56, isDark() ? 'rgba(0,0,0,.3)' : 'rgba(110,70,40,.25)');
+    boxAt(gx - 0.10, gy - 0.06, 0.24, 18, isDark() ? ['#43484e', '#2f3338', '#282b30'] : ['#6d747c', '#535a62', '#464c53'], 12);
+    facePatch(gx - 0.10, gy - 0.06, 0.24, 18, 0.1, 0.12, 0.9, 0.34, isDark() ? 'rgba(190,160,120,.8)' : 'rgba(120,85,50,.85)', 12);
+    boxAt(gx + 0.24, gy + 0.16, 0.10, 7, isDark() ? ['#f0e6d8', '#d7c9b6', '#c3b4a0'] : ['#ffffff', '#f1e6d6', '#dfd1bd'], 12);
+  }
+  function drawColorCart(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.30, G.th * 0.34);
+    var steel = STEEL();
+    boxAt(gx, gy, 0.44, 4, steel, 0);
+    boxAt(gx, gy - 0.04, 0.42, 4, steel, 12);
+    var cols = isDark() ? ['#9d5f7d', '#3f7f8f', '#a88b3c'] : ['#d0709c', '#4f9fb0', '#d8b04f'];
+    for (var i = 0; i < 3; i++) {
+      boxAt(gx - 0.14 + i * 0.14, gy + 0.14 - i * 0.12, 0.09, 9, [cols[i], cols[i], cols[i]], 16);
+    }
+    boxAt(gx + 0.2, gy - 0.2, 0.06, 14, steel, 4);
+  }
+  function drawKettleRack(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.36, G.th * 0.4);
+    boxAt(gx, gy, 0.70, 4, indP('fitness'), 0);
+    var kb = isDark() ? ['#3d434a', '#2b3036', '#242930'] : ['#5f666e', '#494f56', '#3d424a'];
+    for (var i = 0; i < 3; i++) {
+      var ox = -0.22 + i * 0.22;
+      boxAt(gx + ox, gy + ox * 0.2, 0.16, 9 + i * 2, kb, 4);
+      circle(px(gx + ox, gy + ox * 0.2), py(gx + ox, gy + ox * 0.2) - 20 - i * 2, 4 + i, kb[0]);
+    }
+  }
+  function drawFreezerCase(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.44, G.th * 0.46);
+    boxAt(gx, gy, 0.88, 16, indP('retail'));
+    facePatch(gx, gy, 0.88, 16, 0.06, 0.10, 0.94, 0.88, isDark() ? 'rgba(140,205,230,.28)' : 'rgba(200,235,250,.7)', 16);
+    var goods = isDark() ? ['#5a8fae', '#7aa06a', '#c08e5a'] : ['#79b7d4', '#93bd7e', '#e0ab72'];
+    for (var i = 0; i < 3; i++) {
+      facePatch(gx, gy, 0.88, 16, 0.10 + i * 0.28, 0.5, 0.30 + i * 0.28, 0.84, goods[i], 16);
+    }
+    facePatch(gx, gy, 0.88, 16, 0.06, 0.12, 0.94, 0.20, isDark() ? 'rgba(255,255,255,.25)' : 'rgba(255,255,255,.6)', 16);
+  }
+  function drawCncMill(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.42, G.th * 0.44);
+    var body = indP('factory');
+    boxAt(gx, gy, 0.84, 26, body);
+    facePatch(gx, gy, 0.84, 26, 0.08, 0.18, 0.60, 0.80, isDark() ? 'rgba(50,60,70,.85)' : 'rgba(120,140,155,.5)', 26);
+    boxAt(gx - 0.10, gy - 0.06, 0.10, 18, STEEL(), 26);
+    facePatch(gx, gy, 0.84, 26, 0.64, 0.25, 0.92, 0.45, isDark() ? 'rgba(120,225,180,.8)' : 'rgba(70,190,150,.75)', 26);
+    facePatch(gx, gy, 0.84, 26, 0.68, 0.55, 0.88, 0.62, isDark() ? 'rgba(240,200,120,.85)' : 'rgba(230,180,90,.85)', 26);
+  }
+  function drawTrainingRoom(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.44, G.th * 0.46);
+    legs(gx, gy, 0.34, 14, DESK_LEG());
+    boxAt(gx, gy, 0.92, 5, isDark() ? ['#7c6a58', '#5c4d3f', '#4c3f33'] : ['#d9c2a3', '#bda184', '#a98d70'], 14);
+    boxAt(gx - 0.28, gy + 0.30, 0.20, 10, indP('design'), 6);
+    boxAt(gx + 0.28, gy + 0.30, 0.20, 10, indP('design'), 6);
+    boxAt(gx, gy - 0.30, 0.10, 18, STEEL(), 14);
+    boxAt(gx, gy - 0.30, 0.40, 10, isDark() ? ['#2a2f36', '#1c2026', '#15191e'] : ['#454c55', '#30363e', '#262b32'], 30);
+    facePatch(gx, gy - 0.30, 0.40, 10, 0.1, 0.2, 0.9, 0.8, isDark() ? 'rgba(130,200,240,.6)' : 'rgba(110,170,215,.5)', 30);
+  }
+  function drawMarketingBanner(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.24, G.th * 0.28);
+    boxAt(gx, gy, 0.16, 4, isDark() ? ['#4a4f58', '#33373e', '#2b2f35'] : ['#6b727c', '#535a63', '#464c55']);
+    boxAt(gx, gy, 0.46, 40, isDark() ? ['#c0563f', '#9a4230', '#853726'] : ['#ef8a5c', '#d96f45', '#c25e38'], 4);
+    facePatch(gx, gy, 0.46, 40, 0.12, 0.12, 0.88, 0.22, isDark() ? 'rgba(255,240,220,.85)' : 'rgba(255,255,255,.9)', 4);
+    facePatch(gx, gy, 0.46, 40, 0.16, 0.32, 0.70, 0.40, isDark() ? 'rgba(255,240,220,.6)' : 'rgba(255,255,255,.7)', 4);
+    facePatch(gx, gy, 0.46, 40, 0.16, 0.50, 0.60, 0.58, isDark() ? 'rgba(255,240,220,.5)' : 'rgba(255,255,255,.6)', 4);
+    facePatch(gx, gy, 0.46, 40, 0.22, 0.70, 0.78, 0.86, isDark() ? 'rgba(255,235,170,.85)' : 'rgba(255,244,200,.95)', 4);
+  }
+  function drawQualityBoard(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.30, G.th * 0.34);
+    boxAt(gx, gy, 0.20, 8, STEEL());
+    boxAt(gx, gy, 0.62, 30, isDark() ? ['#2a2f36', '#1c2026', '#15191e'] : ['#414750', '#2f343b', '#272b31'], 8);
+    facePatch(gx, gy, 0.62, 30, 0.10, 0.10, 0.90, 0.90, isDark() ? 'rgba(235,240,245,.9)' : 'rgba(252,253,255,.96)', 8);
+    var p = pt(gx, gy);
+    if (ctx.fillText) {
+      ctx.save();
+      ctx.font = '15px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#d9a22e';
+      ctx.fillText('★', p.x, p.y - 22);
+      ctx.restore();
+    }
+  }
+  function drawLounge(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.46, G.th * 0.48);
+    var sofa = isDark() ? ['#6a5347', '#4c3b32', '#3f3129'] : ['#d8b79a', '#b99577', '#a58266'];
+    boxAt(gx, gy, 0.92, 12, sofa);
+    boxAt(gx, gy - 0.02, 0.86, 8, isDark() ? ['#82695a', '#5f4a3e', '#4f3d33'] : ['#f0d6bd', '#d2b394', '#bfa082'], 12);
+    boxAt(gx - 0.26, gy - 0.22, 0.30, 6, isDark() ? ['#8b7360', '#674f40', '#573f33'] : ['#f7e2c9', '#dcc0a0', '#c9ab8c'], 20);
+    boxAt(gx + 0.04, gy + 0.26, 0.30, 4, DESK_LEG(), 0);
+  }
+  function drawShowroom(ix, iy, P) {
+    var gx = ix + 0.5, gy = iy + 0.5;
+    var c = pt(gx, gy);
+    shadowAt(c.x, c.y + 1, G.tw * 0.46, G.th * 0.48);
+    boxAt(gx, gy, 0.94, 8, indP('retail'));
+    facePatch(gx, gy, 0.94, 8, 0.06, 0.3, 0.94, 0.5, isDark() ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.4)');
+    boxAt(gx, gy, 0.42, 16, isDark() ? ['#3c4250', '#2a2f3a', '#232730'] : ['#b8c3d4', '#97a4b8', '#8392a7'], 8);
+    facePatch(gx, gy, 0.42, 16, 0.12, 0.15, 0.88, 0.5, isDark() ? 'rgba(140,190,230,.55)' : 'rgba(180,215,245,.85)', 8);
+    boxAt(gx + 0.30, gy - 0.24, 0.10, 6, STEEL(), 8);
+  }
+
   function drawGenericItem(ix, iy, P, id) {
     var it = FURN[id];
     if (!it) return;
@@ -5498,14 +6222,25 @@
     team_whiteboard: drawWhiteboard, office_coffee: drawEspressoBar, cafe_table: drawTable,
     server_wall: drawServerRack, copier: drawFridge, reception_counter: drawCounter,
     office_plant: drawPlant,
-    yoga_mat: drawRug, gym_rack: drawServerRack, treadmill: drawDesk, recovery_bed: drawBed,
-    styling_chair: drawDesk, beauty_mirror: drawMirror, beauty_trolley: drawDesk,
-    dryer_station: drawCounter, washing_basin: drawCounter,
-    retail_shelf: drawBookshelf, pos_counter: drawCounter, warehouse_rack: drawBigBookshelf,
-    workbench: drawTable, conveyor: drawTable, robot_arm: drawServerRack, qa_station: drawDesk,
-    bank_desk: drawCounter, safe: drawFridge, atm: drawCounter, bank_server: drawServerRack,
-    training_room: drawTable, marketing_banner: drawWhiteboard, quality_board: drawWhiteboard,
-    lounge: drawSofa, showroom: drawCounter
+    /* 운동 */
+    yoga_mat: drawYogaMat, gym_rack: drawGymRack, treadmill: drawTreadmill, recovery_bed: drawRecoveryBed,
+    /* 미용 */
+    styling_chair: drawStylingChair, beauty_mirror: drawBeautyMirror, beauty_trolley: drawBeautyTrolley,
+    dryer_station: drawDryerStation, washing_basin: drawWashBasin,
+    /* 유통 */
+    retail_shelf: drawRetailShelf, pos_counter: drawPosCounter, warehouse_rack: drawWarehouseRack,
+    show_window: drawShowWindow, delivery_van: drawDeliveryVan, freezer_case: drawFreezerCase,
+    /* 생산 */
+    workbench: drawWorkbench, conveyor: drawConveyor, robot_arm: drawRobotArm, qa_station: drawQaStation,
+    cnc_mill: drawCncMill,
+    /* 금융 */
+    bank_desk: drawBankDesk, safe: drawSafe, atm: drawAtm, bank_server: drawBankServer,
+    queue_kiosk: drawQueueKiosk,
+    /* 카페 · 디자인 · IT · 사업장 */
+    training_room: drawTrainingRoom, marketing_banner: drawMarketingBanner, quality_board: drawQualityBoard,
+    lounge: drawLounge, showroom: drawShowroom,
+    grinder_bar: drawGrinderBar, color_cart: drawColorCart, kettle_rack: drawKettleRack,
+    proof_printer: drawProofPrinter, dev_station: drawDevStation
   };
 
   /* =========================================================
@@ -6085,6 +6820,7 @@
       run: function () {
         var gain = 3 + treeFx('fitGain') + fitFurnBonus();
         var g = addFit(gain);
+        addVigor(2);
         addStat('energy', -14);
         addStat('mood', 6);
         addStat('hunger', -6);
@@ -6092,7 +6828,7 @@
         gainXp(8);
         sfx('ok');
         float('💪', 'money');
-        return '운동 완료 · 운동 능력 +' + Math.round(g) + ' → 최대 체력 ' + needMax('energy') + ' · 수면 ' + sleepHours() + '시간';
+        return '운동 완료 · 운동 능력 +' + Math.round(g) + ' → 최대 체력 ' + needMax('energy') + ' (운동 보너스 +' + vigorMax() + ') · 수면 ' + sleepHours() + '시간';
       }
     });
   }
@@ -6732,7 +7468,9 @@
     var lv = myLevel();
     $('moneyPill').textContent = won(S.wallet.money);
     var period = periodOf(S.clock.hour);
-    $('clockPill').textContent = PERIOD_ICON[period] + ' Day ' + S.clock.day + ' · ' + PERIOD_LABEL[period] + ' ' + fmtTime(S.clock.hour);
+    $('clockPill').textContent = PERIOD_ICON[period] + ' ' + clockText();
+    var dayPill = $('dayPill');
+    if (dayPill) dayPill.textContent = '📅 Day ' + S.clock.day + ' · ' + weekdayName(S.clock.day);
     var job = currentJob();
     $('jobPill').textContent = job.name;
     $('lvPill').textContent = 'Lv.' + lv;
@@ -6743,13 +7481,17 @@
       var key = nodes[i].getAttribute('data-need');
       var v = Math.round(S.stats[key]);
       var mx = needMax(key);
+      var pct = mx > 0 ? clamp((S.stats[key] / mx) * 100, 0, 100) : 0;
       var num = nodes[i].querySelector('.num');
       var fill = nodes[i].querySelector('.bar i');
-      num.textContent = String(v) + (mx > NEED_MAX ? '/' + mx : '');
-      fill.style.width = clamp((v / mx) * 100, 0, 100) + '%';
-      fill.style.background = needColor((v / mx) * 100);
-      nodes[i].classList.toggle('low', v < 30);
+      var raw = $('raw_' + key);
+      num.textContent = (pct >= 100 ? '100' : (pct >= 10 ? Math.round(pct) : Math.round(pct * 10) / 10)) + '%';
+      if (raw) raw.textContent = v + '/' + mx;
+      fill.style.width = pct + '%';
+      fill.style.background = needColor(pct);
+      nodes[i].classList.toggle('low', pct < 30);
     }
+    updateSpeedBar();
     updateProfitBar();
     updateAutoButton();
   }
@@ -6848,20 +7590,23 @@
     html += '</div>';
 
     /* 휴식 */
-    html += '<div class="sec-title">🛁 휴식·위생</div><div class="opts three">' +
-      tile({ do: 'sleep', lv: 1, title: '🛏️ 잠자기', sub: sleepHours() + '시간 · ⚡ +' + (sleepRecover() + sumFx('sleep')) + ' / ' + needMax('energy') }) +
-      tile({ do: 'shower', lv: 1, title: '🚿 샤워', sub: '1시간 · 🧼 +' + (48 + sumFx('hygiene')) }) +
-      tile({ do: 'walk', lv: 1, title: '🚶 산책', sub: '1시간 · 😊 +12' }) +
+    var sleepGain = sleepRecover() + sumFx('sleep');
+    var showerGain = 48 + sumFx('hygiene');
+    html += '<div class="sec-title">🛁 휴식·위생 <span class="hint">상태는 %로 표시</span></div><div class="opts three">' +
+      tile({ do: 'sleep', lv: 1, title: '🛏️ 잠자기', sub: sleepHours() + '시간 · ⚡ ' + sleepGain + ' · ' + Math.round(needPctAfter('energy', sleepGain)) + '%' }) +
+      tile({ do: 'shower', lv: 1, title: '🚿 샤워', sub: '1시간 · 🧼 ' + showerGain + ' · ' + Math.round(needPctAfter('hygiene', showerGain)) + '%' }) +
+      tile({ do: 'walk', lv: 1, title: '🚶 산책', sub: '1시간 · 😊 +12 · ' + Math.round(needPctAfter('mood', 12)) + '%' }) +
       '</div>';
 
     /* 운동 */
     html += '<div class="sec-title">💪 운동 <span class="hint">운동 능력 → 최대 체력·수면</span></div>' +
       '<div class="card"><div class="card-head">' +
       '<div class="ico-box">💪</div>' +
-      '<div class="card-tt"><b>운동 능력 ' + Math.round(fitVal()) + ' / 100</b><span>최대 체력 ' + needMax('energy') + ' · 수면 ' + sleepHours() + '시간 · 회복 +' + sleepRecover() + '</span></div>' +
+      '<div class="card-tt"><b>운동 능력 ' + Math.round(fitVal()) + ' / 100</b><span>최대 체력 ' + needMax('energy') + ' (운동 보너스 +' + vigorMax() + ') · 수면 ' + sleepHours() + '시간 · 회복 +' + sleepRecover() + '</span></div>' +
       '<button class="btn ' + (S.stats.energy < 12 ? 'dim' : 'soft') + '" data-do="exercise">운동하기</button>' +
       '</div><div class="effects">' +
       '<span class="fx good">운동 +' + (3 + treeFx('fitGain') + fitFurnBonus()) + '</span>' +
+      '<span class="fx good">최대 체력 +2</span>' +
       '<span class="fx bad">⚡ -14</span><span class="fx good">😊 +6</span><span class="fx good">경력 +8</span>' +
       '</div><div class="mini-link"><button class="linkbtn" data-do="tab" data-kind="shop">운동 장비 보기 ›</button></div></div>';
 
@@ -6916,7 +7661,7 @@
         '<div class="sbar"><i style="width:' + v + '%;background:' + sk.color + '"></i></div></div></div>';
     }
     html += '<div class="skrow"><div class="sic">' + FIT.icon + '</div>' +
-      '<div class="sinfo"><div class="sline"><b>' + FIT.name + '</b><span>' + Math.round(fitVal()) + ' / 100 · 최대 체력 ' + needMax('energy') + ' · 수면 ' + sleepHours() + '시간</span></div>' +
+      '<div class="sinfo"><div class="sline"><b>' + FIT.name + '</b><span>' + Math.round(fitVal()) + ' / 100 · 최대 체력 ' + needMax('energy') + ' (+' + vigorMax() + ') · 수면 ' + sleepHours() + '시간</span></div>' +
       '<div class="sbar"><i style="width:' + Math.round(fitVal()) + '%;background:' + FIT.color + '"></i></div></div></div>';
 
     /* 능력치 트리 */
@@ -7025,7 +7770,10 @@
       var lvLocked = (it.reqLv || 1) > lv;
       var pct = shopDiscountPct(it.cat);
       var catName = '';
-      for (var q = 0; q < CATS.length; q++) { if (CATS[q].id === it.cat) catName = CATS[q].name; }
+      var catStyle = '';
+      for (var q = 0; q < CATS.length; q++) {
+        if (CATS[q].id === it.cat) { catName = CATS[q].name; catStyle = CATS[q].style || ''; }
+      }
       html += '<div class="shop-card">' +
         (owned(id) > 0 ? '<span class="badge' + (free > 0 ? '' : ' calm') + '">' + (free > 0 ? free + '개 여유' : '배치됨') + '</span>' : '') +
         '<div class="ico-box">' + it.icon + '</div>' +
@@ -7034,6 +7782,7 @@
         (it.reqLv ? '<span class="tag">Lv.' + it.reqLv + '</span>' : '') +
         (it.reqGrade ? '<span class="tag">등급 ' + it.reqGrade + '</span>' : '') +
         (it.reqJob ? '<span class="tag">' + (JOBS[it.reqJob.id] ? JOBS[it.reqJob.id].short : '직업') + ' Lv.' + it.reqJob.lv + '</span>' : '') +
+        (catStyle && it.office ? '<span class="tag">' + catStyle + '</span>' : '') +
         '</div>' +
         '<div class="sfx">' + furnEffects(it) + '</div>' +
         '<div class="sprice">' + (it.price > 0 ? won(price) + (pct ? ' <span style="color:var(--mint);font-size:8.5px">-' + Math.min(70, pct) + '%</span>' : '') : '기본 제공') + '</div>' +
@@ -7099,31 +7848,86 @@
     return html;
   }
 
-  function renderStaff() {
-    if (!officeUnlocked()) {
-      return '<div class="tip">아직 <b>사무실</b>이 없어요.<br><b>직업</b> 탭에서 사업가로 <b>창업</b>하면 사무실과 직원 고용이 열립니다.</div>' +
-        '<div class="opts"><button class="opt" data-do="tab" data-kind="career"><b>💼 직업·창업 보기</b><span>창업 조건 확인하기</span></button></div>' +
-        '<p class="muted" style="margin:12px 2px 0">디저트 카페, 디자인 스튜디오, 로스터리, 마케팅 대행사, 개발 에이전시, 앱 스튜디오, 스타트업 대표가 창업 직업이에요.</p>';
+  /* ---- 직원 탭: [👥 직원 관리] / [📋 고용·지원자] 두 화면으로 나눈다 ---- */
+  var staffTab = 'roster';       /* roster | hire */
+  var staffSiteView = 'all';     /* all | 사업장 id — 직원 관리에서 사업장별로 보기 */
+  var hireSiteSel = null;        /* 고용할 사업장 (null이면 지금 사업장) */
+
+  function hireTargetId() {
+    if (hireSiteSel && siteById(hireSiteSel)) return hireSiteSel;
+    return activeSiteId();
+  }
+  function staffSubTabs() {
+    return '<div class="subtabs">' +
+      '<button class="' + (staffTab === 'roster' ? 'on' : '') + '" data-do="staffTab" data-kind="roster">👥 직원 관리<em>' + S.staff.length + '명</em></button>' +
+      '<button class="' + (staffTab === 'hire' ? 'on' : '') + '" data-do="staffTab" data-kind="hire">📋 고용·지원자<em>' + S.applicants.length + '명</em></button>' +
+      '</div>';
+  }
+  function siteOpenText(siteId) {
+    var sh = shiftForSite(siteId);
+    return pad2(sh.s) + ':00~' + pad2(sh.e % 24) + ':00';
+  }
+  function siteIndustryName(siteId) {
+    var site = siteById(siteId);
+    var line = site ? jobLineOf(site.jobId) : 'office';
+    return (LINES[line] ? LINES[line].name : '사무실');
+  }
+  function siteFilterChips() {
+    if (S.sites.length < 2) return '';
+    var cur = (staffSiteView === 'all') ? 'all' : staffSiteView;
+    var html = '<div class="sitechips" style="margin-bottom:6px">' +
+      '<button class="' + (cur === 'all' ? 'on' : '') + '" data-do="staffFilter" data-kind="all">🗂 전체<em>' + S.staff.length + '명</em></button>';
+    for (var i = 0; i < S.sites.length; i++) {
+      var s2 = S.sites[i];
+      html += '<button class="' + (cur === s2.id ? 'on' : '') + '" data-do="staffFilter" data-kind="' + escHtml(s2.id) + '">' +
+        (s2.icon || '🏢') + ' 사무실' + (i + 1) + '<em>' + siteStaffCount(s2.id) + '명</em></button>';
     }
-    ensureApplicants(false);
+    html += '</div>';
+    return html;
+  }
+  function staffCardHtml(st) {
+    var role = ROLES[st.role];
+    var tr = TRAITS[st.trait];
+    var rev = staffRevenueOf(st);
+    var wage = staffWageOf(st);
+    var cc = st.cond >= 55 ? '#5f9e7f' : (st.cond >= 30 ? '#e0a03c' : '#d15f52');
+    var tasks = '';
+    for (var ti = 0; ti < TASK_ORDER.length; ti++) {
+      var tk = TASK_ORDER[ti];
+      tasks += '<button class="' + (st.task === tk ? 'on' : '') + '" data-do="task" data-id="' + st.id + '" data-kind="' + tk + '">' +
+        TASKS[tk].icon + '<br>' + TASKS[tk].short + '</button>';
+    }
+    var home = staffSiteId(st);
+    return '<div class="staffcard">' +
+      '<div class="stafftop"><div class="staffav">' + role.icon + '</div>' +
+      '<div class="stafftt"><b>' + escHtml(st.name) + ' <em>' + role.name + '</em>' +
+      '<span class="sitebadge">Lv.' + staffLv(st) + '</span>' +
+      (S.sites.length > 1 ? '<span class="sitebadge">' + (siteById(home) ? siteById(home).icon : '🏢') + ' ' + escHtml(siteNameOf(home)) + '</span>' : '') +
+      '</b>' +
+      '<span>' + skillShort(role.skill) + ' ' + Math.round(st.skill) + ' · ' + tr.name + ' · 일급 ' + won(wage) + '</span></div>' +
+      '<span class="jpay">' + won(rev) + '<em>하루 매출</em></span></div>' +
+      '<div class="shiftline">🕘 <b>' + shiftTextOf(st) + '</b>' + shiftBadge(st) +
+      '<span style="margin-left:auto">컨디션 ' + Math.round(st.cond) + '%</span></div>' +
+      '<div class="condbar"><i style="width:' + Math.round(st.cond) + '%;background:' + cc + '"></i></div>' +
+      '<div class="staffbtns">' +
+      '<button class="btn sm soft" data-do="seat" data-id="' + st.id + '">' + (st.seat ? '자리 변경' : '자리 지정') + '</button>' +
+      '<button class="btn sm soft" data-do="train" data-id="' + st.id + '">🎓 교육 ' + won(staffTrainCost(st)) + '</button>' +
+      (S.sites.length > 1 ? '<button class="btn sm" data-do="staffSite" data-id="' + st.id + '">소속</button>' : '') +
+      '<button class="btn sm" data-do="fire" data-id="' + st.id + '">해고</button>' +
+      '<span class="muted" style="margin-left:auto;white-space:nowrap">' + (st.seat ? ('🪑 좌석 (' + st.seat + ')') : '⚠️ 자리 없음 -50%') + '</span></div>' +
+      '<div class="taskrow">' + tasks + '</div></div>';
+  }
+
+  function rosterView() {
     var sid = activeSiteId();
     var cap = officeCapacity(sid);
     var here = siteStaffCount(sid);
     var est = staffTeamEstimate();
     var siteEst = staffTeamEstimate(sid);
-    var jb = currentJob();
     var unSeated = unassignedStaff();
-    var html = '';
-    /* 사업장이 둘 이상이면 작업장 전환 칩 */
-    if (S.sites.length > 1) {
-      html += '<div class="sitechips">';
-      for (var si = 0; si < S.sites.length; si++) {
-        var s2 = S.sites[si];
-        html += '<button data-space="office" data-site="' + escHtml(s2.id) + '" class="' + (s2.id === sid ? 'on' : '') + '">' +
-          (s2.icon || '🏢') + ' 사무실' + (si + 1) + ' <em>' + escHtml(siteNameOf(s2.id)) + ' · ' + siteStaffCount(s2.id) + '명</em></button>';
-      }
-      html += '</div>';
-    }
+    var site = activeSite();
+    var html = siteFilterChips();
+
     if (unSeated.length) {
       var freeAll = 0;
       for (var fs = 0; fs < S.sites.length; fs++) freeAll += seatTotalFree(S.sites[fs].id);
@@ -7131,29 +7935,33 @@
         '<span>자리가 없으면 매출이 절반이에요' + (freeAll > 0 ? ' · 빈자리 ' + freeAll + '개' : ' · 자리 가구를 놓아 주세요') + '</span></div>' +
         '<button class="btn sm primary" data-do="seatAll">바로 배정하기</button></div>';
     }
+
+    var g = siteGrade(site);
     html += '<div class="lvcard">' +
-      '<div class="lvhead"><b>🏢 ' + escHtml(siteNameOf(sid)) + ' 운영 <span class="gradepill">등급 ' + siteGrade(activeSite()) + '</span></b><span>정원 ' + here + ' / ' + cap + '</span></div>' +
+      '<div class="lvhead"><b>🏢 ' + escHtml(siteNameOf(sid)) + ' 운영 <span class="gradepill">등급 ' + g + '</span></b><span>정원 ' + here + ' / ' + cap + '</span></div>' +
       '<div class="xpbig"><i style="width:' + (cap ? Math.min(100, (here / cap) * 100).toFixed(0) : 0) + '%"></i></div>' +
-      '<div class="lvsub">이 사업장 하루 예상 <b>' + (siteEst.profit >= 0 ? '+' : '') + won(siteEst.profit) + '</b> · 매출 ' + won(siteEst.rev) + ' − 일급 ' + won(siteEst.wage) +
+      '<div class="lvsub">등급 <b>' + g + ' · ' + siteGradeName(g) + '</b> · ' + siteIndustryName(sid) + ' 직원 출퇴근 <b>' + siteOpenText(sid) + '</b>' +
+      '<br>이 사업장 하루 예상 <b>' + (siteEst.profit >= 0 ? '+' : '') + won(siteEst.profit) + '</b> · 매출 ' + won(siteEst.rev) + ' − 일급 ' + won(siteEst.wage) +
       (S.sites.length > 1 ? '<br>전체 ' + S.sites.length + '사업장 합산 <b>' + (est.profit >= 0 ? '+' : '') + won(est.profit) + '</b> · 매출 ' + won(est.rev) + ' − 일급 ' + won(est.wage) : '') +
-      '<br>평판 <b>' + Math.round(siteRep(activeSite())) + '</b> · 사업장 보정 <b>' + (function () { var v = siteRevPct(activeSite()); return (v >= 0 ? '+' : '') + Math.round(v) + '%'; })() + '</b>' +
-      (siteBoostPct(activeSite()) ? ' · 📣 홍보 ' + siteBoostPct(activeSite()) + '% (' + activeSite().boostDays + '일)' : '') +
+      '<br>평판 <b>' + Math.round(siteRep(site)) + '</b> · 사업장 보정 <b>' + (function () { var v = siteRevPct(site); return (v >= 0 ? '+' : '') + Math.round(v) + '%'; })() + '</b>' +
+      (siteBoostPct(site) ? ' · 📣 홍보 ' + siteBoostPct(site) + '% (' + site.boostDays + '일)' : '') +
       '<br>일이 끝나 하루가 바뀔 때 <b>모든 사업장</b>의 직원 매출과 일급, 세금이 함께 정산돼요.</div>' +
       '<div class="mini-link"><button class="linkbtn" data-do="space" data-kind="office">사업장 보기 ›</button></div></div>';
 
-    /* 사업장 수익 상승 수단 */
-    html += '<div class="sec-title">📈 사업장 성장 <span class="hint">설비 · 홍보 · 평판</span></div>';
+    /* 사업장 성장 — 단계 상한 없이 계속 */
+    html += '<div class="sec-title">📈 사업장 성장 <span class="hint">설비 · 홍보 · 평판 · 단계 제한 없음</span></div>';
     html += '<div class="upggrid">';
     for (var ui = 0; ui < UPG_ORDER.length; ui++) {
       var uk = UPG_ORDER[ui];
       var ut = SITE_UPG[uk];
-      var ulv = siteUpgLv(activeSite(), uk);
-      var ucost = upgradeCost(activeSite(), uk);
-      html += '<div class="upg"><b>' + ut.icon + ' ' + ut.name + ' ' + ulv + '/5</b><span>' + ut.desc + '</span>' +
-        '<button class="btn ' + (ulv >= 5 ? 'dim' : (S.wallet.money >= ucost ? 'soft' : 'dim')) + '" data-do="upgrade" data-kind="' + uk + '">' +
-        (ulv >= 5 ? '최고 단계' : ('업그레이드 ' + won(ucost))) + '</button></div>';
+      var ulv = siteUpgLv(site, uk);
+      var ucost = upgradeCost(site, uk);
+      html += '<div class="upg"><b>' + ut.icon + ' ' + ut.name + ' <em>' + ulv + '단계</em></b><span>' + ut.desc + '</span>' +
+        '<button class="btn ' + (S.wallet.money >= ucost ? 'soft' : 'dim') + '" data-do="upgrade" data-kind="' + uk + '">' +
+        ('다음 ' + (ulv + 1) + '단계 · ' + won(ucost)) + '</button></div>';
     }
     html += '</div>';
+    html += '<div class="lvsub" style="margin:6px 2px 0">다음 등급(' + (g + 1) + ' · ' + siteGradeName(g + 1) + ')까지 업그레이드 <b>' + nextGradeNeed(site) + '단계</b> 남았어요 · 업그레이드는 계속 올릴 수 있어요.</div>';
     html += '<div class="opts three" style="margin-top:6px">';
     for (var ci = 0; ci < CAMPAIGN_ORDER.length; ci++) {
       var ck = CAMPAIGN_ORDER[ci];
@@ -7177,86 +7985,146 @@
       if (rep.sites && rep.sites.length > 1) {
         for (var ps = 0; ps < rep.sites.length; ps++) {
           var pn = rep.sites[ps];
-          html += '<br>· ' + escHtml(pn.name) + ' ' + (pn.profit >= 0 ? '+' : '') + won(pn.profit);
+          html += '<br>· ' + escHtml(pn.name) + ' ' + (pn.profit >= 0 ? '+' : '') + won(pn.profit) + (pn.shift ? ' (' + pn.shift + ')' : '');
         }
       }
       html += '</div>';
     }
 
-    html += '<div class="sec-title">👥 직원 <span class="hint">업무를 지시하세요</span></div>';
+    /* 직원 목록 — 사업장별로 묶어서 */
+    html += '<div class="sec-title">👥 직원 <span class="hint">' + (staffSiteView === 'all' ? '사업장별로 구분' : '선택한 사업장만') + '</span></div>';
     if (!S.staff.length) {
-      html += '<div class="empty">아직 직원이 없어요.<br>아래 지원자를 고용해 보세요.</div>';
+      html += '<div class="empty">아직 직원이 없어요.<br><b>📋 고용·지원자</b> 화면에서 지원자를 고용해 보세요.</div>';
     }
-    var staffCardHtml = function (st) {
-      var role = ROLES[st.role];
-      var tr = TRAITS[st.trait];
-      var rev = staffRevenueOf(st);
-      var wage = staffWageOf(st);
-      var cc = st.cond >= 55 ? '#5f9e7f' : (st.cond >= 30 ? '#e0a03c' : '#d15f52');
-      var tasks = '';
-      for (var ti = 0; ti < TASK_ORDER.length; ti++) {
-        var tk = TASK_ORDER[ti];
-        tasks += '<button class="' + (st.task === tk ? 'on' : '') + '" data-do="task" data-id="' + st.id + '" data-kind="' + tk + '">' +
-          TASKS[tk].icon + '<br>' + TASKS[tk].short + '</button>';
-      }
-      var home = staffSiteId(st);
-      return '<div class="staffcard">' +
-        '<div class="stafftop"><div class="staffav">' + role.icon + '</div>' +
-        '<div class="stafftt"><b>' + st.name + ' <em>' + role.name + '</em>' +
-        '<span class="sitebadge">Lv.' + staffLv(st) + '</span>' +
-        (S.sites.length > 1 ? '<span class="sitebadge">' + (siteById(home) ? siteById(home).icon : '🏢') + ' ' + escHtml(siteNameOf(home)) + '</span>' : '') + '</b>' +
-        '<span>' + skillShort(role.skill) + ' ' + Math.round(st.skill) + ' · ' + tr.name + ' · 일급 ' + won(wage) + '</span></div>' +
-        '<span class="jpay">' + won(rev) + '<em>하루 매출</em></span></div>' +
-        '<div class="condbar"><i style="width:' + Math.round(st.cond) + '%;background:' + cc + '"></i></div>' +
-        '<div class="staffbtns">' +
-        '<button class="btn sm soft" data-do="seat" data-id="' + st.id + '">' + (st.seat ? '자리 변경' : '자리 지정') + '</button>' +
-        '<button class="btn sm soft" data-do="train" data-id="' + st.id + '">🎓 교육 ' + won(staffTrainCost(st)) + '</button>' +
-        (S.sites.length > 1 ? '<button class="btn sm" data-do="staffSite" data-id="' + st.id + '">소속</button>' : '') +
-        '<button class="btn sm" data-do="fire" data-id="' + st.id + '">해고</button>' +
-        '<span class="muted" style="margin-left:auto;white-space:nowrap">' + (st.seat ? ('🪑 좌석 (' + st.seat + ')') : '⚠️ 자리 없음 -50%') + '</span></div>' +
-        '<div class="taskrow">' + tasks + '</div></div>';
-    };
+    var view = (staffSiteView === 'all' || !siteById(staffSiteView)) ? null : staffSiteView;
     if (S.sites.length > 1) {
-      /* 사업장별로 묶어서 보여준다 (지금 사업장이 먼저) */
-      var order = [sid];
-      for (var os = 0; os < S.sites.length; os++) { if (S.sites[os].id !== sid) order.push(S.sites[os].id); }
+      var order = [];
+      if (view) order.push(view);
+      else {
+        order.push(sid);
+        for (var os = 0; os < S.sites.length; os++) { if (S.sites[os].id !== sid) order.push(S.sites[os].id); }
+      }
       for (var oi = 0; oi < order.length; oi++) {
         var group = siteStaff(order[oi]);
-        if (!group.length) continue;
+        if (!group.length && !view) continue;
         var gs = siteById(order[oi]);
-        html += '<div class="muted" style="margin:2px 2px 5px;font-weight:800">' +
+        var gEst = staffTeamEstimate(order[oi]);
+        html += '<div class="sitesum"><b>' +
           (gs ? gs.icon : '🏢') + ' 사무실' + (siteIndex(gs) + 1) + ' · ' + escHtml(siteNameOf(order[oi])) +
-          ' <span style="font-weight:600">' + group.length + '명</span></div>';
+          ' <span style="font-weight:600">' + group.length + '명</span>' +
+          '<span class="sgv">' + (gEst.profit >= 0 ? '+' : '') + won(gEst.profit) + '</span></b>' +
+          '<span>정원 ' + officeCapacity(order[oi]) + ' · 출퇴근 <b>' + siteOpenText(order[oi]) + '</b> · ' + siteIndustryName(order[oi]) +
+          ' · 하루 매출 ' + won(gEst.rev) + ' − 일급 ' + won(gEst.wage) + '</span></div>';
+        if (!group.length) html += '<div class="empty">이 사업장에 아직 직원이 없어요.</div>';
         for (var gi = 0; gi < group.length; gi++) html += staffCardHtml(group[gi]);
       }
     } else {
       S.staff.forEach(function (st) { html += staffCardHtml(st); });
     }
+    html += '<div class="mini-link"><button class="linkbtn" data-do="staffTab" data-kind="hire">📋 고용·지원자 보기 (' + S.applicants.length + '명) ›</button></div>';
+    html += '<p class="muted" style="margin:10px 2px 0">직원마다 업종에 맞는 <b>출퇴근 시간</b>이 있어요(은행 09:00~16:00 · 카페 08:00~17:00 · 미용 10:00~20:00 · IT/사무 09:00~18:00 등). 카드의 상태가 <b>근무 중 / 출근 전 / 퇴근</b>으로 바뀌고, 고용한 날은 남은 근무 시간만큼만 그날 매출·일급이 정산돼요. 사업장에 놓은 사무실 가구(직원용 워크데스크·회의 테이블·응대 카운터)만큼 자리가 늘어나요.</p>';
+    return html;
+  }
 
-    html += '<div class="sec-title">📋 지원자 <span class="hint">자리가 남아야 고용</span></div>';
+  function hireView() {
+    ensureApplicants(false);
+    var tid = hireTargetId();
+    var tsite = siteById(tid);
+    var cap = officeCapacity(tid);
+    var here = siteStaffCount(tid);
+    var free = seatTotalFree(tid);
+    var html = '';
+
+    /* 고용할 사업장 고르기 */
+    if (S.sites.length > 1) {
+      html += '<div class="sec-title">🏢 고용할 사업장 <span class="hint">지원자는 고른 사업장 소속이 돼요</span></div>';
+      html += '<div class="sitechips">';
+      for (var i = 0; i < S.sites.length; i++) {
+        var s2 = S.sites[i];
+        html += '<button class="' + (s2.id === tid ? 'on' : '') + '" data-do="hireSite" data-kind="' + escHtml(s2.id) + '">' +
+          (s2.icon || '🏢') + ' 사무실' + (i + 1) + ' <em>' + escHtml(siteNameOf(s2.id)) + ' · ' + siteStaffCount(s2.id) + '/' + officeCapacity(s2.id) + '</em></button>';
+      }
+      html += '</div>';
+    }
+    html += '<div class="sitesum"><b>' + (tsite ? tsite.icon : '🏢') + ' ' + escHtml(siteNameOf(tid)) + ' 에 고용' +
+      '<span class="sgv">' + here + ' / ' + cap + '명</span></b>' +
+      '<span>업종 <b>' + siteIndustryName(tid) + '</b> · 출퇴근 <b>' + siteOpenText(tid) + '</b> · 빈자리 ' + free + '개</span>' +
+      '<span>' + (free > 0 ? '고용하면 빈자리에 바로 앉아요.' : '⚠️ 빈자리가 없어요 — 상점에서 책상·카운터를 먼저 놓아 주세요.') + '</span></div>';
+
+    html += '<div class="sec-title">📋 지원자 <span class="hint">고용비를 내고 채용</span></div>';
     if (!S.applicants.length) {
-      html += '<div class="empty">지원자가 없어요. 새로 불러와 보세요.</div>';
+      html += '<div class="empty">지원자가 없어요. 아래에서 새로 불러와 보세요.</div>';
     }
     S.applicants.forEach(function (a) {
       var role = ROLES[a.role];
       var tr = TRAITS[a.trait];
+      var sh = shiftForSite(tid);
       var can = here < cap && S.wallet.money >= a.hire;
-      html += '<div class="apply"><div class="staffav">' + role.icon + '</div>' +
-        '<div class="stafftt"><b>' + a.name + '</b>' +
-        '<span>' + role.name + ' · ' + skillShort(role.skill) + ' ' + a.skill + ' · ' + tr.name + '</span>' +
-        '<span>고용비 ' + won(a.hire) + ' · 일급 ' + won(Math.round(a.wage * (1 - staffWageCut() / 100))) +
-        (S.sites.length > 1 ? ' · → ' + escHtml(siteNameOf(sid)) : '') + '</span></div>' +
+      var why = (here >= cap) ? '자리 부족' : (S.wallet.money < a.hire ? won(a.hire - S.wallet.money) + ' 부족' : '');
+      html += '<div class="apply hirecard"><div class="staffav">' + role.icon + '</div>' +
+        '<div class="stafftt"><b>' + escHtml(a.name) + '</b>' +
+        '<span>' + role.name + ' · ' + skillShort(role.skill) + ' ' + a.skill + ' · 특기 ' + tr.name + ' (매출 ' + (tr.out >= 0 ? '+' : '') + tr.out + '%)</span>' +
+        '<span>고용비 <b>' + won(a.hire) + '</b> · 일급 ' + won(Math.round(a.wage * (1 - staffWageCut() / 100))) + '</span>' +
+        '<span>🕘 근무 ' + pad2(sh.s) + ':00~' + pad2(sh.e % 24) + ':00 · → ' + escHtml(siteNameOf(tid)) + (why ? ' · ' + why : '') + '</span></div>' +
         '<button class="btn sm ' + (can ? 'primary' : 'dim') + '" data-do="hire" data-id="' + a.id + '">고용</button></div>';
     });
     html += '<div class="mini-link"><button class="linkbtn" data-do="refreshStaff">지원자 새로 보기 ›</button></div>';
-    html += '<p class="muted" style="margin:10px 2px 0">사업장에 놓은 사무실 가구(직원용 워크데스크·회의 테이블·응대 카운터)만큼 직원 자리가 늘어나요. [자리 지정]을 누르면 <b>사업장별 좌석 목록에서 한 번에</b> 고를 수 있고, 다른 사업장 좌석을 고르면 그 사업장으로 소속이 옮겨져요. 자리가 없는 직원은 매출이 절반으로 줄고, 휴식은 매출 없이 컨디션을 회복해요.</p>';
+    html += '<p class="muted" style="margin:10px 2px 0">지원자는 업종별 <b>출퇴근 시간</b>을 받고 들어와요. 출퇴근 시간이 지난 뒤 고용하면 그날은 남은 근무 시간만큼만 정산돼요. 사업장 정원(직원 자리)이 남아야 고용할 수 있어요.</p>';
     return html;
+  }
+
+  function renderStaff() {
+    if (!officeUnlocked()) {
+      return '<div class="tip">아직 <b>사무실</b>이 없어요.<br><b>직업</b> 탭에서 사업가로 <b>창업</b>하면 사무실과 직원 고용이 열립니다.</div>' +
+        '<div class="opts"><button class="opt" data-do="tab" data-kind="career"><b>💼 직업·창업 보기</b><span>창업 조건 확인하기</span></button></div>' +
+        '<p class="muted" style="margin:12px 2px 0">디저트 카페, 디자인 스튜디오, 로스터리, 마케팅 대행사, 개발 에이전시, 앱 스튜디오, 스타트업 대표가 창업 직업이에요.</p>';
+    }
+    ensureApplicants(false);
+    if (staffSiteView !== 'all' && !siteById(staffSiteView)) staffSiteView = 'all';
+    if (hireSiteSel && !siteById(hireSiteSel)) hireSiteSel = null;
+    var head = staffSubTabs();
+    return head + (staffTab === 'hire' ? hireView() : rosterView());
+  }
+
+  function setStaffTab(kind) {
+    staffTab = (kind === 'hire') ? 'hire' : 'roster';
+    sfx('tap');
+    renderPanes();
+  }
+  function setStaffFilter(kind) {
+    staffSiteView = (kind && siteById(kind)) ? kind : 'all';
+    sfx('tap');
+    renderPanes();
+  }
+  function setHireSite(kind) {
+    hireSiteSel = siteById(kind) ? kind : null;
+    sfx('tap');
+    renderPanes();
+  }
+
+  function mallPerkText(it) {
+    var out = [];
+    if (!it) return '';
+    if (it.fit) out.push('💪 운동+' + it.fit);
+    if (it.sk) {
+      for (var k in it.sk) {
+        if (!Object.prototype.hasOwnProperty.call(it.sk, k)) continue;
+        out.push(skillIcon(k) + ' ' + skillShort(k) + ' +' + it.sk[k]);
+      }
+    }
+    if (it.jx) {
+      for (var j in it.jx) {
+        if (!Object.prototype.hasOwnProperty.call(it.jx, j)) continue;
+        out.push('🥇 ' + (JOBS[j] ? JOBS[j].short : j) + ' 경험 +' + it.jx[j]);
+      }
+    }
+    return out.join(' · ');
   }
 
   function renderMall() {
     var html = '<div class="mallhead"><div class="mtt"><b>🛒 쇼핑몰 · 만족도 ' + Math.round(mallSat()) + '</b>' +
       '수집 <b>' + mallCollCount() + '종</b> · 근로소득 보너스 +' + mallWorkPct() + '%' +
-      '<br><span style="color:var(--ink2)">사면 기분·체력·만족도가 올라요. 수집 1종·만족도가 수입 보너스가 돼요 (최대 +15%)</span></div>' +
+      '<br><span style="color:var(--ink2)">사면 기분·체력·만족도가 오르고, <b>연관 업종의 스킬·직업 경험치</b>도 올라요 (최대 +15%)</span></div>' +
       '<button class="btn sm soft" data-do="tab" data-kind="bank">🏦 은행</button></div>';
 
     html += '<div class="mallcat">';
@@ -7294,17 +8162,19 @@
       }
       if (it.fit) dtext.push('💪+' + it.fit);
       if (it.coll) dtext.push('수집 +1');
+      var perkText = mallPerkText(it);
       html += '<div class="mallitem' + ((lock || soldout) ? ' locked' : '') + '">' +
         '<div class="mico">' + it.icon + '</div>' +
         '<div class="mtt"><b>' + it.name + (soldout ? ' ✓' : '') + '</b><span>' + dtext.join(' ') +
-        (lock ? ' · 🔒 ' + lock : '') + '</span></div>' +
+        (lock ? ' · 🔒 ' + lock : '') + '</span>' +
+        (perkText ? '<span class="mallskill">' + perkText + '</span>' : '') + '</div>' +
         '<div class="mprice">' + won(price) + (pct ? '<em>-' + Math.min(70, pct) + '%</em>' : '') + '</div>' +
         (soldout
           ? '<span class="btn dim sm">보유</span>'
           : '<button class="btn sm ' + ((lock || !can) ? 'dim' : 'primary') + '" data-do="mallBuy" data-id="' + id + '">' + (lock ? '🔒' : '구매') + '</button>') +
         '</div>';
     }
-    html += '<p class="muted" style="margin:10px 2px 0">쇼핑몰 소비는 기분·체력·청결과 만족도를 채우고, 수집한 상품은 수입 보너스가 돼요. 직업별로 다른 카테고리 할인이 적용돼요.</p>';
+    html += '<p class="muted" style="margin:10px 2px 0">쇼핑몰 소비는 기분·체력·청결과 만족도를 채우고, 수집한 상품은 수입 보너스가 돼요. 상품마다 <b>관련 업종</b>이 있어 그 스킬·직업 경험치가 실제로 올라요(예: 초경량 노트북 → 코딩 +4 · 웹개발 경험 +30). 직업별로 다른 카테고리 할인이 적용돼요.</p>';
     return html;
   }
 
@@ -7538,7 +8408,26 @@
   }
   function needMax(k) {
     if (k !== 'energy') return NEED_MAX;
-    return NEED_MAX + Math.floor(fitVal() / 20) * 10 + treeFx('maxEnergy');
+    return NEED_MAX + Math.floor(fitVal() / 20) * 10 + treeFx('maxEnergy') + vigorMax();
+  }
+  /* 운동으로 늘린 "더 깊은 체력" — 운동할 때마다 최대 체력이 계속 자란다(상한 없음) */
+  function vigorMax() {
+    var v = Number(S.career && S.career.vigor);
+    return (isFinite(v) && v > 0) ? Math.round(v) : 0;
+  }
+  function addVigor(n) {
+    if (!(n > 0)) return 0;
+    if (typeof S.career.vigor !== 'number' || !isFinite(S.career.vigor)) S.career.vigor = 0;
+    S.career.vigor = clamp(S.career.vigor + n, 0, 100000);
+    return n;
+  }
+  function needPct(k) {
+    var mx = needMax(k);
+    return mx > 0 ? clamp((S.stats[k] || 0) / mx * 100, 0, 100) : 0;
+  }
+  function needPctAfter(k, gain) {
+    var mx = needMax(k);
+    return mx > 0 ? clamp(((S.stats[k] || 0) + gain) / mx * 100, 0, 100) : 0;
   }
   function sleepHours() {
     return 7 + (fitVal() >= 40 ? 1 : 0) + (fitVal() >= 80 ? 1 : 0) + treeFx('sleepH');
@@ -7853,21 +8742,29 @@
   function siteUpgLv(site, key) {
     if (!site || !site.upg) return 0;
     var v = site.upg[key];
-    return (typeof v === 'number' && isFinite(v) && v > 0) ? Math.floor(v) : 0;
+    return (typeof v === 'number' && isFinite(v) && v > 0) ? clamp(Math.floor(v), 0, UPG_MAX) : 0;
   }
   function siteUpgSum(site) {
     return siteUpgLv(site, 'facility') + siteUpgLv(site, 'marketing') + siteUpgLv(site, 'quality');
   }
+  /* 등급: 1~5는 기존 구간 그대로, 그 위로는 3단계마다 +1 (상한 없음) */
   function siteGrade(site) {
     var t = siteUpgSum(site);
-    return t >= 11 ? 5 : (t >= 8 ? 4 : (t >= 5 ? 3 : (t >= 2 ? 2 : 1)));
+    if (t >= 11) return 5 + Math.floor((t - 11) / 3);
+    return t >= 8 ? 4 : (t >= 5 ? 3 : (t >= 2 ? 2 : 1));
   }
   function siteRep(site) {
     if (!site) return 50;
-    return (typeof site.rep === 'number' && isFinite(site.rep)) ? clamp(site.rep, 0, 100) : 50;
+    return (typeof site.rep === 'number' && isFinite(site.rep)) ? clamp(site.rep, 0, REP_MAX) : 50;
   }
   function siteBoostPct(site) {
     return (site && site.boostDays > 0) ? (site.boostPct || 0) : 0;
+  }
+  /* 다음 등급까지 남은 업그레이드 단계 */
+  function nextGradeNeed(site) {
+    var t = siteUpgSum(site), g = siteGrade(site);
+    var need = (g >= 5) ? (11 + (g - 4) * 3) : (g === 4 ? 8 : (g === 3 ? 5 : (g === 2 ? 2 : 2)));
+    return Math.max(1, need - t);
   }
   function siteRevPct(site) {
     if (!site) return 0;
@@ -7878,8 +8775,16 @@
     var t = SITE_UPG[key];
     if (!t) return 0;
     var lv = siteUpgLv(site, key);
-    if (lv >= 5) return 0;
-    return t.costs[Math.min(lv, t.costs.length - 1)];
+    if (lv >= UPG_MAX) return 0;
+    if (lv < t.costs.length) return t.costs[lv];
+    var base = t.costs[t.costs.length - 1];
+    var extra = lv - t.costs.length + 1;
+    return round1000(base * Math.pow(t.growth, extra));
+  }
+  function upgradeCostTotal(site) {
+    var n = 0;
+    for (var i = 0; i < UPG_ORDER.length; i++) n += upgradeCost(site, UPG_ORDER[i]);
+    return n;
   }
   function upgradeSite(key) {
     var site = activeSite();
@@ -7887,18 +8792,18 @@
     var t = SITE_UPG[key];
     if (!t) return;
     var lv = siteUpgLv(site, key);
-    if (lv >= 5) { toast('이미 최고 단계예요'); sfx('no'); return; }
+    if (lv >= UPG_MAX) { toast('더 올릴 수 없어요'); sfx('no'); return; }
     var cost = upgradeCost(site, key);
     if (S.wallet.money < cost) { toast(won(cost) + '이(가) 필요해요 · ' + won(cost - S.wallet.money) + ' 부족'); sfx('no'); return; }
     S.wallet.money -= cost;
     site.upg[key] = lv + 1;
-    if (key === 'marketing') site.rep = clamp(siteRep(site) + 3, 0, 100);
-    if (key === 'quality') site.rep = clamp(siteRep(site) + 6, 0, 100);
+    if (key === 'marketing') site.rep = clamp(siteRep(site) + 3, 0, REP_MAX);
+    if (key === 'quality') site.rep = clamp(siteRep(site) + 6, 0, REP_MAX);
     saveAll();
     updateHUD();
     renderPanes();
     sfx('coin');
-    toast(t.icon + ' ' + t.name + ' ' + (lv + 1) + '단계! 사업장 등급 ' + siteGrade(site) + ' · 매출 +' + Math.round(siteRevPct(site)) + '%');
+    toast(t.icon + ' ' + t.name + ' ' + (lv + 1) + '단계! 사업장 등급 ' + siteGrade(site) + ' (' + siteGradeName(siteGrade(site)) + ') · 매출 +' + Math.round(siteRevPct(site)) + '%');
   }
   function runCampaign(key) {
     var c = CAMPAIGNS[key];
@@ -7908,7 +8813,7 @@
     S.wallet.money -= c.cost;
     site.boostPct = Math.min(120, (site.boostDays > 0 ? (site.boostPct || 0) : 0) + c.pct);
     site.boostDays = Math.max(site.boostDays || 0, c.days);
-    site.rep = clamp(siteRep(site) + c.rep, 0, 100);
+    site.rep = clamp(siteRep(site) + c.rep, 0, REP_MAX);
     saveAll();
     updateHUD();
     renderPanes();
@@ -7920,9 +8825,9 @@
     if (!site) { toast('사업장이 없어요'); sfx('no'); return; }
     var cost = 25000;
     if (S.wallet.money < cost) { toast(won(cost) + '이(가) 필요해요'); sfx('no'); return; }
-    if (siteRep(site) >= 100) { toast('평판이 이미 최고예요'); sfx('no'); return; }
+    if (siteRep(site) >= REP_MAX) { toast('평판이 이미 최고예요'); sfx('no'); return; }
     S.wallet.money -= cost;
-    site.rep = clamp(siteRep(site) + 5, 0, 100);
+    site.rep = clamp(siteRep(site) + 5, 0, REP_MAX);
     saveAll();
     updateHUD();
     renderPanes();
@@ -8032,6 +8937,21 @@
       }
     }
     if (it.fit) { addFit(it.fit); gained.push('💪+' + it.fit); }
+    /* 구매한 아이템이 관련 업종의 스킬·직업 경험치를 올린다 */
+    if (it.sk) {
+      for (var skk in it.sk) {
+        if (!Object.prototype.hasOwnProperty.call(it.sk, skk)) continue;
+        var skg = addSkill(skk, it.sk[skk]);
+        if (skg > 0) gained.push(skillIcon(skk) + ' ' + skillShort(skk) + '+' + Math.round(skg));
+      }
+    }
+    if (it.jx) {
+      for (var jid in it.jx) {
+        if (!Object.prototype.hasOwnProperty.call(it.jx, jid)) continue;
+        addJobXp(jid, it.jx[jid]);
+        gained.push('🥇 ' + (JOBS[jid] ? JOBS[jid].short : jid) + ' 경험 +' + it.jx[jid]);
+      }
+    }
     clampStats();
     updateHUD();
     renderPanes();
@@ -8478,6 +9398,10 @@
     if (doAttr === 'investSell') { openSellMenu(kind); return; }
     if (doAttr === 'job') { openJobModal(id); return; }
     if (doAttr === 'tab') { setTab(kind); return; }
+    if (doAttr === 'speed') { setSpeed(kind); return; }
+    if (doAttr === 'staffTab') { setStaffTab(kind); return; }
+    if (doAttr === 'staffFilter') { setStaffFilter(kind); return; }
+    if (doAttr === 'hireSite') { setHireSite(kind); return; }
     if (doAttr === 'space') { setSpace(kind); return; }
     if (doAttr === 'buy') { buy(id); return; }
     if (doAttr === 'hire') { hireApplicant(id); return; }
@@ -8731,6 +9655,29 @@
     });
   }
 
+  function updateNotice9() {
+    var lv = myLevel();
+    openModal({
+      badge: '⏩',
+      title: '휴먼라이프 업데이트 — 시간이 흐릅니다',
+      kind: 'update',
+      body: '· <b>게임 시간</b>이 현실 시간에 맞춰 흘러요. <b>1배속 = 현실 1분에 게임 1시간</b>이고, 캔버스 오른쪽 위 <b>1x · 5x · 10x</b> 버튼으로 빨리 돌릴 수 있어요.<br>' +
+        '· 상단에 <b>시각(HH:MM)과 요일·일차</b>가 표시돼요. Day 1은 월요일이에요.<br>' +
+        '· 직원마다 업종별 <b>출퇴근 시간</b>이 생겼어요(은행 09:00~16:00 · 카페 08:00~17:00 · 미용 10:00~20:00 · IT/사무 09:00~18:00 …). 카드에 <b>근무 중 / 출근 전 / 퇴근</b>이 보이고, 고용한 날은 남은 근무 시간만큼만 정산돼요.<br>' +
+        '· <b>직원 관리</b>와 <b>고용·지원자</b> 화면을 나눴고, 직원은 <b>사업장별로</b> 묶어 볼 수 있어요.<br>' +
+        '· 사업장 <b>설비·마케팅·품질</b> 업그레이드와 <b>등급</b>의 상한을 없앴어요 — 계속 키울 수 있어요.<br>' +
+        '· 상태(체력·기분·청결·배고픔)를 <b>%</b>로 보여 주고, 운동으로 <b>최대 체력이 100을 넘어 계속</b> 자라요.<br>' +
+        '· 상점 인테리어가 <b>업종별 디자인</b>(카페·미용·운동·유통·생산·금융·IT·디자인)으로 바뀌었어요.<br>' +
+        '· 쇼핑몰 상품을 사면 <b>연관 업종 스킬·직업 경험치</b>가 올라요.<br>' +
+        '· 이벤트·미션 창은 이제 <b>오토모드도 대신 누르지 않아요</b> — 직접 고를 때까지 기다려요.<br><br>' +
+        '지금 <b>Lv.' + lv + '</b> · <b>Day ' + S.clock.day + ' ' + weekdayName(S.clock.day) + '</b> ' + clockText(),
+      actions: [{ label: '해볼게요', kind: 'primary', run: function () {
+        S.settings.ver = 9;
+        save(KEY.settings, S.settings);
+      } }]
+    });
+  }
+
   function welcome() {
     openModal({
       badge: '🏠',
@@ -8744,7 +9691,7 @@
       kind: 'welcome',
       actions: [{ label: '시작하기', kind: 'primary', run: function () {
         S.settings.seen = true;
-        S.settings.ver = 8;
+        S.settings.ver = 9;
         save(KEY.settings, S.settings);
       } }]
     });
@@ -8759,6 +9706,7 @@
     lastFrame = t;
     if (dt > 0.08) dt = 0.08;
     updateChar(dt);
+    clockTick(dt);
     drawScene();
     requestAnimationFrame(loop);
   }
@@ -8784,6 +9732,8 @@
     placeCharHome();
     if (autoModeOn()) autoDeadline = Date.now() + autoEvery();
     updateHUD();
+    updateSpeedBar();
+    timeShiftMark = staffShiftMark();
     updateSpaceSwitch();
     if (officeUnlocked()) {
       ensureApplicants(false);
@@ -8831,6 +9781,7 @@
         ]
       });
     }, 800);
+    else if ((S.settings.ver || 0) < 9) setTimeout(updateNotice9, 850);
     requestAnimationFrame(loop);
   }
 
@@ -8859,6 +9810,28 @@
     },
     /* 확장: 운동 · 트리 · 직업 레벨/계열 */
     fit: fitVal, addFit: addFit, needMax: needMax, sleepHours: sleepHours, sleepRecover: sleepRecover,
+    vigorMax: vigorMax, addVigor: addVigor, needPct: needPct, needPctAfter: needPctAfter,
+    /* ⏩ 게임 시간 · 배속 */
+    time: {
+      speed: speedOf, setSpeed: setSpeed, tick: clockTick, advance: advanceClock,
+      weekday: weekdayOf, weekdayName: weekdayName, clock: clockText,
+      acc: function () { return timeAcc; },
+      reset: function () { timeAcc = 0; timeSaveSec = 0; },
+      perSec: GAME_MIN_PER_SEC, speeds: [1, 5, 10]
+    },
+    /* 🕘 업종별 출퇴근 */
+    shift: {
+      data: SHIFTS, of: shiftOf, text: shiftTextOf, status: shiftStatus, state: shiftStateName,
+      hours: shiftHoursOf, attendance: shiftAttendance, badge: shiftBadge,
+      forSite: shiftForSite, lineOf: jobLineOf
+    },
+    staffTab: function () { return staffTab; }, setStaffTab: setStaffTab,
+    staffFilter: function () { return staffSiteView; }, setStaffFilter: setStaffFilter,
+    setHireSite: setHireSite, rosterHtml: rosterView, hireHtml: hireView,
+    siteGradeName: siteGradeName, nextGradeNeed: nextGradeNeed, upgradeCostTotal: upgradeCostTotal,
+    UPG_MAX: UPG_MAX, REP_MAX: REP_MAX,
+    mallPerkText: mallPerkText, CATS: CATS, SHOP_ORDER: SHOP_ORDER, MALL: MALL,
+    DRAW: DRAW, genericDraw: drawGenericItem, indP: indP, INDPAL: INDPAL,
     tree: {
       data: TREE, order: TREE_ORDER, node: nodeById, rank: nodeRank, points: treePoints,
       earned: treeEarned, spent: treeSpent, fx: treeFx, buy: buyNode, open: openTree,
@@ -8986,6 +9959,8 @@
       execute: autoExecute,
       tick: autoTick,
       answer: autoChoiceIdx,
+      suggested: autoChoiceIdx,
+      waitOnModal: autoShouldWaitModal,
       bestMeal: autoBestMeal,
       label: function () { return $('autoLabel') ? $('autoLabel').textContent : ''; },
       runs: function () { return autoRuns; },
